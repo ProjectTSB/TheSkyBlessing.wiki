@@ -116,6 +116,7 @@ $ git config --global user.email <メールアドレス>
 1. [2回目以降の場合] 画像の横三点リーダーをクリック -> `プル、プッシュ` -> `指定元からプル...` -> `origin` -> `origin/master`
 
    これでブランチを最新の状態に更新できるよ。基本的に各開発前にするようにしようね
+
    ![image](https://user-images.githubusercontent.com/46134240/99550627-41f5ec80-29fe-11eb-955d-b5942f40bc0b.png)
 
 1. 機能の開発やバグ修正を行う
@@ -125,6 +126,7 @@ $ git config --global user.email <メールアドレス>
 1. 編集したファイルをコミットする
 
    1. サイドバーからソース管理に移動する(画像参照)
+
       ![image](https://user-images.githubusercontent.com/46134240/99489683-a89dea80-29ab-11eb-8ec3-fdd36682372b.png)
 
    1. メッセージ欄に開発の概要を書き込む
@@ -138,12 +140,15 @@ $ git config --global user.email <メールアドレス>
    1. メッセージ欄の上にあるチェックマークのボタン押してコミット
 
 1. ステータスバー左下のブランチ名が書かれているところの一つ右にあるマークをクリックしてリモートリポジトリにプッシュ(画像参照)
+
    ![image](https://user-images.githubusercontent.com/46134240/99546584-e9245500-29f9-11eb-87c9-663f6bb7e14c.png)
 
 1. GitHubのリポジトリにアクセスすると画像のような表示が出ているはずなので`Compare & pull request`をクリック
+
    ![image](https://user-images.githubusercontent.com/46134240/99546046-5edbf100-29f9-11eb-9980-68539ea687f7.png)
 
 1. 次のような画面になるのでタイトルと必要があればコメントを書いて`Create pull request`をクリックしてプルリクエストは完了だよ
+
    ![image](https://user-images.githubusercontent.com/46134240/99545777-16243800-29f9-11eb-8505-1e919c2234ca.png)
 
 ---
