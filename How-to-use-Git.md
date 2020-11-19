@@ -147,6 +147,10 @@ $ git config --global user.email <メールアドレス>
 
    ![image](https://user-images.githubusercontent.com/46134240/99546046-5edbf100-29f9-11eb-9980-68539ea687f7.png)
 
+   [出てなかった場合] `Pull requests`のタブへ行き`New pull request`を押す
+
+   [base: master ▼] <- [compare: master ▼] みたいになっている場所があるからcompareに自分のブランチを指定してね
+
 1. 次のような画面になるのでタイトルと必要があればコメントを書いて`Create pull request`をクリックしてプルリクエストは完了だよ
 
    ![image](https://user-images.githubusercontent.com/46134240/99545777-16243800-29f9-11eb-8505-1e919c2234ca.png)
