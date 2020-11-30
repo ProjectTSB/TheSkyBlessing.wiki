@@ -1,3 +1,90 @@
 # 神器の作り方
 
-今作ってるからもうちょい待ってね...
+1. [事前に済ませてね](#事前に済ませてね)
+1. [テンプレートを作成する](#テンプレートを作成する)
+    * [神器名の命名規則](#神器名の命名規則)
+1. [神器の基本情報の設定](#神器の基本情報の設定)
+    * [トリガーのリスト](#トリガーのリスト)
+    * [信仰のリスト](#信仰のリスト)
+    * [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
+1. [神器の処理の記述](#神器の処理の記述)
+
+## 事前に済ませてね
+* [TSBリポジトリのクローン](How-to-use-Git)
+* 推奨拡張機能の導入
+
+## テンプレートを作成する
+まずは[MCDatapackUtility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用して神器アセットのテンプレートを作成します。
+
+`Datapack: Create Datapack template`を実行してね。デフォルトだと`Shift + Alt + D -> Shift + Alt + T`を押すと動作するよ。
+
+すると下記の画像みたいなメニューが出てくるから`データパックにテンプレートを追加する`を選択してね。
+
+![image](https://user-images.githubusercontent.com/46134240/100603659-c3c40f00-3348-11eb-9c6b-a190e83f1dc1.png)
+
+出てきたダイアログでデータパックを選択できるから`Asset`フォルダを指定するよ。
+
+次にテンプレートを生成する名前空間を選択できるから下記の命名規則に沿って名前を入力してね。
+
+> #### 神器名の命名規則
+> * `<四桁のID>.<神器名(snake_case)>`で名前を記述してね
+> * 神器名は基本的に英語に翻訳したものを使うよ (英語が出来ない場合は[Google翻訳](https://translate.google.co.jp/?hl=ja&tab=wT)や[みらい翻訳](https://miraitranslate.com/trial), [DeepL](https://www.deepl.com/ja/translator)とか使ってみてね)
+> * 各単語を`_`区切ってね
+> * 英語に翻訳できないような物はローマ字にしてね
+>   ローマ字にしたときに表記ゆれがあるような物は[ヘボン式](https://www.ezairyu.mofa.go.jp/passport/hebon.html)に従ってね
+
+神器名を入力すると生成するテンプレートを選ぶメニューが出るから、神器に合わせたトリガーにチェックを付けて`OK`を押してね。
+
+![image](https://user-images.githubusercontent.com/46134240/100609016-abf08900-3350-11eb-824e-6d15a3d20237.png)
+
+これでテンプレートが`Asset/data/asset/functions/sacred_treasure/<神器名>/~`に生成されてるはずだよ。
+
+## 神器の基本情報の設定
+> 注: ここから先基本的にfunction名は下記のような省略した形で記載するよ
+>
+> `Asset/data/asset/functions/sacred_treasure/<神器名>/_.give.mcfunction` -> `~/_.give.mcf`
+
+生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだから下記の説明を読みながらその中身を記載してね
+
+|設定名          |必須 |設定する型              |説明                                                      |例                                                                     |
+|:--------------:|:---:|:----------------------:|:-------------------------------------------------------- |:--------------------------------------------------------------------- |
+| ID             | [x] | Int                    | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
+| Item           | [x] | ItemID                 | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
+| Name           | [x] | TextComponent          | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
+| Lore           | [x] | TextComponent[]        | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
+| CostText       | [ ] | TextComponent          | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
+| RemainingCount | [ ] | Int                    | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
+| Trigger        | [x] | String(下記参照)       | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
+| MPCost         | [x] | Int                    | MP消費量                                                 | `… value 10`                                                         |
+| MPRequire      | [ ] | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
+| CanUsedGod     | [x] | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
+
+> #### トリガーのリスト
+> |ID        |トリガー    |
+> |:--------:|:---------- |
+> | onClick  | 右クリック |
+> | shot     | 発射       |
+> | itemUse  | 使用       |
+> | passive  | パッシブ   |
+> | onAttack | 攻撃       |
+> | onDamage | 被ダメージ |
+> | sneak    | スニーク   |
+
+> #### 信仰のリスト
+> |ID       |神          |
+> |:-------:|:---------- |
+> | Flora   | フローラ   |
+> | Urban   | ウルバン   |
+> | Nyaptov | ニャプトフ |
+> | Wi-ki   | ウィ=キ    |
+> | Rumor   | ルーモア   |
+
+> #### 消費アイテムに関する説明の形式
+> `アイテム x個数`の形式で書いてね
+>
+> 基本的にアイテム名はtranslateで記載してね `{"translate":"item.minecraft.<itemID>"}`
+>
+> 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
+
+## 神器の処理の記述
+Work In Progress...
