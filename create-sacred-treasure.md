@@ -46,18 +46,18 @@
 
 生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだから下記の説明を読みながらその中身を記載してね
 
-|設定名          |必須 |設定する型              |説明                                                      |例                                                                     |
-|:--------------:|:---:|:----------------------:|:-------------------------------------------------------- |:--------------------------------------------------------------------- |
-| ID             | [x] | Int                    | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
-| Item           | [x] | ItemID                 | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
-| Name           | [x] | TextComponent          | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
-| Lore           | [x] | TextComponent[]        | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
-| CostText       | [ ] | TextComponent          | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount | [ ] | Int                    | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
-| Trigger        | [x] | String(下記参照)       | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
-| MPCost         | [x] | Int                    | MP消費量                                                 | `… value 10`                                                         |
-| MPRequire      | [ ] | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
-| CanUsedGod     | [x] | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
+|設定名         |必須|設定する型              |説明                                                      |例                                                                     |
+|:--------------:|:-:|:----------------------:|:-------------------------------------------------------- |:--------------------------------------------------------------------- |
+| ID             | y | Int                    | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
+| Item           | y | ItemID                 | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
+| Name           | y | TextComponent          | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
+| Lore           | y | TextComponent[]        | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
+| CostText       | n | TextComponent          | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
+| RemainingCount | y | Int                    | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
+| Trigger        | y | String(下記参照)       | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
+| MPCost         | y | Int                    | MP消費量                                                 | `… value 10`                                                         |
+| MPRequire      | n | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
+| CanUsedGod     | y | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
 
 > #### トリガーのリスト
 > |ID        |トリガー    |
