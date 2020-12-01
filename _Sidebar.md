@@ -4,5 +4,5 @@
 * Mobの作り方(開発中)
 
 #### 公開APIの情報
-* [DamageAPI](Damage)
-* [HealAPI](Heal)
+* [DamageAPI](DamageAPI)
+* [HealAPI](HealAPI)
