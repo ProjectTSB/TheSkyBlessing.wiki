@@ -8,6 +8,13 @@
     * [信仰のリスト](#信仰のリスト)
     * [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
 1. [神器の処理の記述](#神器の処理の記述)
+    * [トリガーのイベントを受け取る](#トリガーのイベントを受け取る)
+        * [SlotIDについて](#SlotIDについて)
+    * [発動条件をチェックする](#発動条件をチェックする)
+    * [神器の効果を作る](#神器の効果を作る)
+        * [基本的な情報](#基本的な情報)
+        * [対象にダメージを与える](#対象にダメージを与える)
+        * [対象を回復する](#対象を回復する)
 
 ## 事前に済ませてね
 * [TSBリポジトリのクローン](How-to-use-Git)
@@ -44,20 +51,24 @@
 >
 > `Asset/data/asset/functions/sacred_treasure/<神器名>/_.give.mcfunction` -> `~/_.give.mcf`
 
-生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだから下記の説明を読みながらその中身を記載してね
+生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-|設定名         |必須|設定する型              |説明                                                      |例                                                                     |
-|:--------------:|:-:|:----------------------:|:-------------------------------------------------------- |:--------------------------------------------------------------------- |
-| ID             | y | Int                    | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
-| Item           | y | ItemID                 | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
-| Name           | y | TextComponent          | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
-| Lore           | y | TextComponent[]        | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
-| CostText       | n | TextComponent          | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount | y | Int                    | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
-| Trigger        | y | String(下記参照)       | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
-| MPCost         | y | Int                    | MP消費量                                                 | `… value 10`                                                         |
-| MPRequire      | n | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
-| CanUsedGod     | y | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
+![image](https://user-images.githubusercontent.com/46134240/100761790-a0778d80-3436-11eb-8870-ecded323b2a5.png)
+
+下記の説明を読みながら11~30行の`… set value ～`の部分を記載してね
+
+|設定名          |必須|設定する型              |説明                                                      |例                                                                     |
+|:--------------:|:--:|:----------------------:|:-------------------------------------------------------- |:--------------------------------------------------------------------- |
+| ID             | ✓ | Int                    | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
+| Item           | ✓ | ItemID                 | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
+| Name           | ✓ | TextComponent          | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
+| Lore           | ✓ | TextComponent[]        | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
+| CostText       |    | TextComponent          | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
+| RemainingCount | ✓ | Int                    | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
+| Trigger        | ✓ | String(下記参照)       | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
+| MPCost         | ✓ | Int                    | MP消費量                                                 | `… value 10`                                                         |
+| MPRequire      |    | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
+| CanUsedGod     | ✓ | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
 
 > #### トリガーのリスト
 > |ID        |トリガー    |
@@ -82,9 +93,69 @@
 > #### 消費アイテムに関する説明の形式
 > `アイテム x個数`の形式で書いてね
 >
-> 基本的にアイテム名はtranslateで記載してね `{"translate":"item.minecraft.<itemID>"}`
+> 要求するアイテムがバニラアイテムの場合、translateを使って記載してね `{"translate":"item.minecraft.<itemID>"}`
 >
 > 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
 
 ## 神器の処理の記述
-Work In Progress...
+### トリガーのイベントを受け取る
+テンプレートでトリガーを指定したと思うんだけど実はそれだけじゃまだ動かないんだよね。
+
+だからトリガーイベントを受け取って処理する部分を作るよ。
+
+テンプレートの中に`~/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+
+![image](https://user-images.githubusercontent.com/46134240/100762129-f8ae8f80-3436-11eb-9fbd-9719e515d2e3.png)
+
+このファイルの実装時にstorage: `asset:id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/2.check_condition.mcf`を実行してね。
+
+そのためにこのファイルの8行目、`{slot:id}`を以下の形式で書き換えてね。
+
+slot: slotIDを記入してね
+
+id: `~/_.give.mcf`で定義したID
+
+> #### SlotIDについて
+> 他の場所でも使われるけどIDはこの6つのみだよ
+> | ID       | 対応する場所 |
+> |:--------:|:------------:|
+> | mainhand | メインハンド |
+> | offhand  | オフハンド   |
+> | feet     | 足防具       |
+> | legs     | 脚防具       |
+> | chest    | 胸防具       |
+> | head     | 頭防具       |
+
+### 発動条件をチェックする
+テンプレートの中に`~/2.check_condition.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+
+![image](https://user-images.githubusercontent.com/46134240/100782466-d1b08780-344f-11eb-8ee5-878c8d8e9b52.png)
+
+このfunctionでMPを持ってるかとかアイテムを持ってるかとかそもそも信仰があってるかとかを検査するよん。
+
+8行目の最後にslotIDを記入してね
+
+ここのファイルはアイテムを要求したりとか、特定の条件がないならslot以外記入する必要がないよ。
+
+書く場合は10行目からの部分に書いてね。発動条件が満たされてない場合はCanUsedタグをremoveするように処理するといいよ。
+
+### 神器の効果を作る
+テンプレートの中に`~/3.main.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+
+![image](https://user-images.githubusercontent.com/46134240/100782563-f3117380-344f-11eb-898e-cbd19446643e.png)
+
+8行目の最後にslotIDを記入してね
+
+このfunctionに神器の効果を書いていくよ。まぁ、コメントの通りだね。
+
+#### 基本的な情報
+* 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
+
+  ※最後にresetを必ずしてね
+
+* 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
+
+  ※これも最後にresetを必ずしてね
+
+#### 対象にダメージを与える
+  [DamageAPI](API/Damage)を参照してね
