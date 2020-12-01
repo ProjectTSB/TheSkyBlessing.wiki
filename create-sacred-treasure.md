@@ -158,4 +158,4 @@ id: `~/_.give.mcf`で定義したID
   ※これも最後にresetを必ずしてね
 
 #### 対象にダメージを与える
-  [DamageAPI](API/Damage)を参照してね
+  [DamageAPI](Damage)を参照してね
