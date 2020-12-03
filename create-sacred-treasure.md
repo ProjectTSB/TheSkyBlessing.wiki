@@ -151,8 +151,6 @@ id: `~/_.give.mcf`で定義したID
 #### 基本的な情報
 * 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
 
-  ※最後にresetを必ずしてね
-
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
 
   ※これも最後にresetを必ずしてね
