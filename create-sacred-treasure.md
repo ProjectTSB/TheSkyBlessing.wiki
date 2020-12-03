@@ -149,6 +149,7 @@ id: `~/_.give.mcf`で定義したID
 このfunctionに神器の効果を書いていくよ。まぁ、コメントの通りだね。
 
 #### 基本的な情報
+* [コーディング規則](convetion)にしたがってね
 * 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
 
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
