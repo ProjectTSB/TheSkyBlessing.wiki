@@ -142,7 +142,7 @@ id: `~/_.give.mcf`で定義したID
 
 ![image](https://user-images.githubusercontent.com/46134240/102341504-469cc900-3fdb-11eb-9d8f-b24b84f06f6c.png)
 
-このfunctionでMPを持ってるかとかアイテムを持ってるかとかそもそも信仰があってるかとかを検査するよん。
+このfunctionでMPを持ってるかとかアイテムを持ってるかとかそもそも信仰があってるかとかを検査するよ。
 
 8行目の最後にslotIDを記入してね
 
@@ -161,14 +161,31 @@ id: `~/_.give.mcf`で定義したID
 
 #### 基本的な情報
 * [コーディング規則](convetion)にしたがってね
+
 * 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
 
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
 
   ※これも最後にresetを必ずしてね
 
+#### テスト方法
+1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね
+
+2. 本来の方法で神器を使ってね。
+
 #### 対象にダメージを与える
   [DamageAPI](DamageAPI)を参照してね
 
 #### 対象を回復する
   [HealAPI](HealAPI)を参照してね
+
+### Q & A
+#### Q. 神器が動かないんだけど:anger:
+A. いろいろな理由があるけど、とりあえずgame outputを確認してみて
+
+game outputはランチャーの設定から`ゲーム開始時に出力ログを開く(en: Open output log when games start)`にチェックをつけることで確認できるよ。
+
+エラーが出てたらそれの通りに従ってみてね。エラーの意味が分からないときはちぇんにメンション飛ばして聞いてみてね。
+
+#### Q. 情報が足りないんだけど:anger:
+A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。
