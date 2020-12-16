@@ -54,7 +54,7 @@
 
 生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/100761790-a0778d80-3436-11eb-8870-ecded323b2a5.png)
+![image](https://user-images.githubusercontent.com/46134240/102341688-89f73780-3fdb-11eb-8327-bec6c2e63590.png)
 
 下記の説明を読みながら11~30行の`… set value ～`の部分を記載してね
 
@@ -108,7 +108,7 @@
 
 テンプレートの中に`~/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/100762129-f8ae8f80-3436-11eb-9fbd-9719e515d2e3.png)
+![image](https://user-images.githubusercontent.com/46134240/102341431-2d941800-3fdb-11eb-8093-487bd46e7a25.png)
 
 このファイルが呼び出された時にstorage: `asset:id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/2.check_condition.mcf`を実行してね。
 
@@ -140,7 +140,7 @@ id: `~/_.give.mcf`で定義したID
 ### 発動条件をチェックする
 テンプレートの中に`~/2.check_condition.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/100782466-d1b08780-344f-11eb-8ee5-878c8d8e9b52.png)
+![image](https://user-images.githubusercontent.com/46134240/102341504-469cc900-3fdb-11eb-9d8f-b24b84f06f6c.png)
 
 このfunctionでMPを持ってるかとかアイテムを持ってるかとかそもそも信仰があってるかとかを検査するよん。
 
@@ -153,7 +153,7 @@ id: `~/_.give.mcf`で定義したID
 ### 神器の効果を作る
 テンプレートの中に`~/3.main.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/100782563-f3117380-344f-11eb-898e-cbd19446643e.png)
+![image](https://user-images.githubusercontent.com/46134240/102341559-59af9900-3fdb-11eb-9bcf-c925255faaba.png)
 
 8行目の最後にslotIDを記入してね
 
