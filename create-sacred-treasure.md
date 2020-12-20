@@ -119,7 +119,7 @@
 
 slot: slotIDを記入してね
 
-id: `~/_.give.mcf`で定義したID
+id: `~/_.give.mcf`の12行目で定義した神器ID
 
 > #### SlotIDについて
 > 他の場所でも使われるけどIDはこの6つのみだよ
@@ -167,20 +167,31 @@ id: `~/_.give.mcf`で定義したID
 
 * 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
 
+  ※最後にresetを必ずしてね
+
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
 
-  ※これも最後にresetを必ずしてね
+  衝突防止のために神器IDを最初のcompoundを使ってね(e.g. `data get storage asset:temp <神器ID>.foo.bar`)
+
+  ※これも最後にremoveを必ずしてね
+
+* 何らかの要因でforceloadチャンクを利用したい場合、100000 2 100000 ~ 100016 255 100016の範囲を使ってね。
+
+  100000 0(1) 100000にはシャルカーボックスがあるので注意。
 
 #### テスト方法
-1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね
+1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
 
 2. 本来の方法で神器を使ってね。
 
 #### 対象にダメージを与える
-  [DamageAPI](DamageAPI)を参照してね
+[DamageAPI](DamageAPI)を参照してね
 
 #### 対象を回復する
-  [HealAPI](HealAPI)を参照してね
+[HealAPI](HealAPI)を参照してね
+
+#### 対象のMPを回復する
+[MPAPI](MPAPI)を参照する
 
 ## Q & A
 ### Q. 神器が動かないんだけど:anger:
@@ -189,6 +200,9 @@ A. いろいろな理由があるけど、とりあえずgame outputを確認し
 game outputはランチャーの設定から`ゲーム開始時に出力ログを開く(en: Open output log when games start)`にチェックをつけることで確認できるよ。
 
 エラーが出てたらそれの通りに従ってみてね。エラーの意味が分からないときはちぇんにメンション飛ばして聞いてみてね。
+
+### Q. GitEmojiの使い方わからない><
+A. PullRequestをmasterにmergeするときにこっちでつけるから使わなくても大丈夫。
 
 ### Q. 情報が足りないんだけど:anger:
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。

@@ -9,3 +9,4 @@
 #### 公開APIの情報
 * [DamageAPI](DamageAPI)
 * [HealAPI](HealAPI)
+* [MPAPI](MPAPI)
