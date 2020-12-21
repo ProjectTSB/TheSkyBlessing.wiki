@@ -182,7 +182,9 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 #### テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
 
-2. 本来の方法で神器を使ってね。
+1. `function player_manager:believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
+
+1. 本来の方法で神器を使ってね。
 
 #### 対象にダメージを与える
 [DamageAPI](DamageAPI)を参照してね
