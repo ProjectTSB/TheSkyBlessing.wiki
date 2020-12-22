@@ -120,11 +120,17 @@ IMP-Docはfunctionの1行目に特定の記述をすることで使えるよう�
 
 ### declareの書き方
 ```mcfunction
-#>
+#> tempとかprivateとかそういう感じの適当な名前
 # %アクセス修飾子%
     #declare <type> <value>
 ```
-例: `#declare score_holder $test`
+例:
+```
+#> temp
+# @private
+    #declare score_holder $test
+    #declare tag TestTag
+```
 
 詳しい説明は[ここ](https://github.com/ChenCMD/datapack-helper-plus-JP/wiki/Declare-Comment)見てね
 
