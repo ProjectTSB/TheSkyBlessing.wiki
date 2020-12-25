@@ -52,7 +52,7 @@ Work In Progress...
 ### 1. MP増減
 任意の数値MPを増減させます。
 
-#### 使い方
+#### 例
 ```
 scoreboard players set $Fluctuation lib NUMBER
 execute as PLAYER run function player_manager:mp/fluctuation
@@ -67,7 +67,7 @@ execute as PLAYER run function player_manager:mp/fluctuation
 ### 2. MPチェック
 指定した数値より現在MPが多いか確認します。
 
-#### 使い方
+#### 例
 ```
 scoreboard players set $CheckMP Lib NUMBER
 execute as PLAYER store success score ENTITY OBJECTIVE run function player_manager:mp/check
