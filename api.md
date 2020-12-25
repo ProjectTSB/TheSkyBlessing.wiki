@@ -46,7 +46,44 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 Work In Progress...
 
 ## MPAPI
-Write In Progress...
+対象プレイヤーのMPの確認及び、増減ができます。
+
+
+### MP増減
+任意の数値MPを増減させます。
+
+#### 使い方
+```
+scoreboard players set $Fluctuation lib NUMBER
+execute as PLAYER run function player_manager:mp/fluctuation
+```
+
+#### 実行に必要な入力
+|データ名|種別|入力内容|要否|
+|:------|:-- |:------ |:-- |
+|PLAYER|実行エンティティ|MPを増減させるプレイヤー|必須|
+|NUMBER|スコア|MPの増減量|必須|
+
+### MPチェック
+指定した数値より現在MPが多いか確認します。
+
+#### 使い方
+```
+scoreboard players set $CheckMP Lib NUMBER
+execute as PLAYER store success score ENTITY OBJECTIVE run function player_manager:mp/check
+```
+
+#### 実行に必要な入力
+|データ名|種別|入力内容|要否|
+|:------|:-- |:------ |:-- |
+|PLAYER|実行エンティティ|MPをチェックするプレイヤー|必須|
+|NUMBER|スコア|MPのしきい値|必須|
+
+#### 実行後の結果
+実行コマンドのstore resultに書いたスコアボードに結果が入る
+|スコア保持エンティティ名|スコアボード名|値|
+|:------|:-- |:- |
+|ENTITY|MOBJECTIVE|0:MPを保持していない<br>1:MPを保持している|
 
 ## EntityLinkAPI
 Work In Progress...
