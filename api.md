@@ -49,7 +49,7 @@ Work In Progress...
 対象プレイヤーのMPの確認及び、増減ができます。
 
 
-### MP増減
+### 1. MP増減
 任意の数値MPを増減させます。
 
 #### 使い方
@@ -64,7 +64,7 @@ execute as PLAYER run function player_manager:mp/fluctuation
 |PLAYER|実行エンティティ|MPを増減させるプレイヤー|必須|
 |NUMBER|スコア|MPの増減量|必須|
 
-### MPチェック
+### 2. MPチェック
 指定した数値より現在MPが多いか確認します。
 
 #### 使い方
