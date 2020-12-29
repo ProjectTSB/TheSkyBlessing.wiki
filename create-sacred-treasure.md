@@ -57,7 +57,7 @@
 
 生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/102341688-89f73780-3fdb-11eb-8327-bec6c2e63590.png)
+![image](https://user-images.githubusercontent.com/46134240/103298845-85506b80-4a3e-11eb-993c-c36650dc65b2.png)
 
 下記の説明を読みながら11~30行の`… set value ～`の部分を記載してね
 
@@ -73,6 +73,7 @@
 | MPCost         | ✓ | Int                    | MP消費量                                                 | `… value 10`                                                         |
 | MPRequire      |    | Int                    | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
 | CanUsedGod     | ✓ | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
+| CustomNBT      |    | NBTCompound            | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ  | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`             |
 
 > #### トリガーのリスト
 > |ID        |トリガー    |
