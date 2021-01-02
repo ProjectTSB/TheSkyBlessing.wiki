@@ -54,7 +54,7 @@ Work In Progress...
 
 #### 例
 ```
-scoreboard players set $Fluctuation lib NUMBER
+scoreboard players set $Fluctuation Lib NUMBER
 execute as PLAYER run function player_manager:mp/fluctuation
 ```
 
