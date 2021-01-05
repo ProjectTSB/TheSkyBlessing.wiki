@@ -55,7 +55,7 @@ Work In Progress...
 #### 例
 ```
 scoreboard players set $Fluctuation Lib NUMBER
-execute as PLAYER run function player_manager:mp/fluctuation
+execute as PLAYER run function lib:mp/fluctuation
 ```
 
 #### 実行に必要な入力
@@ -70,7 +70,7 @@ execute as PLAYER run function player_manager:mp/fluctuation
 #### 例
 ```
 scoreboard players set $CheckMP Lib NUMBER
-execute as PLAYER store success score ENTITY OBJECTIVE run function player_manager:mp/check
+execute as PLAYER store success score ENTITY OBJECTIVE run function lib:mp/check
 ```
 
 #### 実行に必要な入力
