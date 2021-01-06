@@ -11,7 +11,7 @@ storage `lib:`に引数を入れ、ダメージを与えたい対象を実行者
 |NBTPath                 |型                                     |説明                           |
 |:---------------------- |:------------------------------------- |:----------------------------- |
 |Argument.Damage         |float                                  |与えるダメージ                 |
-|Argument.ArrakType      |`"Physical"`/`"Magic"`                 |ダメージの第一属性             |
+|Argument.AttackType     |`"Physical"`/`"Magic"`                 |ダメージの第一属性             |
 |Argument.ElementType    |`"None"`/`"Fire"`/`"Water"`/`"Thunder"`|ダメージの第二属性             |
 |Argument.DisableParticle|boolean                                |パーティクルを無効化するか否か |
 |Argument.BypassArmor    |boolean                                |防御力/防具強度を無視するか否か|
@@ -83,7 +83,7 @@ execute as PLAYER store success score ENTITY OBJECTIVE run function lib:mp/check
 実行コマンドのstore resultに書いたスコアボードに結果が入る
 |スコア保持エンティティ名|スコアボード名|値|
 |:------|:-- |:- |
-|ENTITY|MOBJECTIVE|0:MPを保持していない<br>1:MPを保持している|
+| - | - |0:MPを保持していない<br>1:MPを保持している|
 
 ## EntityLinkAPI
 Work In Progress...
