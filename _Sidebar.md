@@ -9,3 +9,5 @@
 * [ライブラリ](libraries)
 ---
 * [コーディング規則](convetion)
+---
+* [EntityStorageの構造について](EntityStorageStructure)
