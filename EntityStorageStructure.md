@@ -15,4 +15,6 @@ root : player
   ├ SelectedItem : Item
   └ Inventory : Item[]
 ```
-> note: ここでは通称としてEntityStorageと呼んでいるが、正式名称はOhMyDatである。
+> note:
+> * ここでは通称としてEntityStorageと呼んでいるが、正式名称はOhMyDatである。
+> * ここに記載されている情報は`dev/chen`ブランチを主として記載しているため、`master`ブランチとは差異がある場合があります。
