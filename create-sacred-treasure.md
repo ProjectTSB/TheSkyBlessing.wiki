@@ -98,7 +98,11 @@
 > #### 消費アイテムに関する説明の形式
 > `アイテム x個数`の形式で書いてね
 >
-> 要求するアイテムがバニラアイテムの場合、translateを使って記載してね `{"translate":"item.minecraft.<itemID>"}`
+> 要求するアイテムがバニラアイテムの場合、translateを使って記載してね
+>
+> アイテム: `{"translate":"item.minecraft.<itemID>"}`
+>
+> ブロック: `{"translate":"block.minecraft.<itemID>"}`
 >
 > 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
 
