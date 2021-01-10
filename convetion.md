@@ -31,6 +31,8 @@
 
 * functions/?/_index.d.mcfunctionにまとめてそのディレクトリ以下のdeclareコメントを記載してね
 
+  ただし特定のfunction内で完結する場合はそのfunctionのIMP-Docの下に`@private`で記載してね
+
 * スコアを使うときは最初に必ず上書き操作(`execute store`, `players set`, `operation =`)をしてね。それをしないとき挙動を保証しないよ
 
 * スコアを使うときは最後に必ず使ったscore_holderをリセットしてね
