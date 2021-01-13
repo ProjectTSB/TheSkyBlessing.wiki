@@ -174,6 +174,8 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
   ※最後にresetを必ずしてね
 
+<!-- * tickを跨ぐスコアを使いたい場合は -->
+
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
 
   衝突防止のために神器IDを最初のcompoundを使ってね(e.g. `data get storage asset:temp <神器ID>.foo.bar`)
@@ -184,10 +186,14 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
   10000 0(1) 10000にはシャルカーボックスがあるので注意。
 
+* -1 -1 ~ 0 0はロードされてるけど描画に影響する物には使わないでね
+
 #### テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
 
 1. `function player_manager:believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
+
+  その他の方法: `lib:debug/debug_privilege/`を実行してね。MPと信仰を無視して神器が使えるよ。
 
 1. 本来の方法で神器を使ってね。
 
