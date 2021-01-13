@@ -1,15 +1,19 @@
 - [DamageAPI](#damageapi)
+  - [非軽減貫通ダメージ](#非軽減貫通ダメージ)
     - [引数](#引数)
     - [例](#例)
+  - [軽減貫通ダメージ](#軽減貫通ダメージ)
+    - [引数](#引数-1)
+    - [例](#例-1)
 - [HealAPI](#healapi)
 - [MPAPI](#mpapi)
   - [MP増減](#mp増減)
-    - [引数](#引数-1)
-    - [例](#例-1)
-  - [MPチェック](#mpチェック)
     - [引数](#引数-2)
-    - [返り値](#返り値)
     - [例](#例-2)
+  - [MPチェック](#mpチェック)
+    - [引数](#引数-3)
+    - [返り値](#返り値)
+    - [例](#例-3)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
@@ -17,6 +21,7 @@
 
 実行者はHealthを持つEntityである必要があります。
 
+### 非軽減貫通ダメージ
 #### 引数
 | 要求データ               | 必須  | 型                                      | 説明                            |
 | :----------------------- | :---: | :-------------------------------------- | :------------------------------ |
@@ -52,12 +57,34 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
     data remove storage lib: Argument
 ```
 
+### 軽減貫通ダメージ
+#### 引数
+| 要求データ               | 必須  | 型                                      | 説明                            |
+| :----------------------- | :---: | :-------------------------------------- | :------------------------------ |
+| Argument.Damage          |   o   | float                                   | 与えるダメージ                  |
+
+Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
+
+リセット方法は例を参照。
+
+#### 例
+```mcfunction
+# 引数の設定
+    # 与えるダメージ = 7.5
+        data modify storage lib: Argument.Damage set value 7.5f
+# 範囲5m以内のゾンビを対象に
+    execute at @s as @e[type=zombie,distance=..5] run function lib:damage/simple
+# リセット
+    data remove storage lib: Argument
+```
+
+
 ## HealAPI
 Work In Progress...
 
+
 ## MPAPI
 対象プレイヤーのMPの確認及び、増減ができます。
-
 
 ### MP増減
 任意の数値MPを増減させます。
@@ -70,8 +97,8 @@ Work In Progress...
 
 #### 例
 ```mcfunction
-scoreboard players set $Fluctuation Lib NUMBER
-execute as PLAYER run function lib:mp/fluctuation
+scoreboard players set $Fluctuation Lib <number>
+execute as <selector> run function lib:mp/fluctuation
 ```
 
 ### MPチェック
@@ -86,13 +113,14 @@ execute as PLAYER run function lib:mp/fluctuation
 #### 返り値
 | データ | 想定される値 | 型         | 説明                       |
 | :----- | :----------: | :--------- | :------------------------- |
-| N/A    |     0,1      | Scoreboard | 対象がMPを持っているか否か |
+| Result |     0,1      | Scoreboard | 対象がMPを持っているか否か |
 
 #### 例
 ```mcfunction
-scoreboard players set $CheckMP Lib NUMBER
-execute as PLAYER store success score ENTITY OBJECTIVE run function lib:mp/check
+scoreboard players set $CheckMP Lib <number>
+execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/check
 ```
+
 
 ## EntityLinkAPI
 Work In Progress...
