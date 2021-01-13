@@ -96,7 +96,7 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 | 要求データ    | 必須  | 型     | 説明             |
 | :------------ | :---: | :----- | :--------------- |
 | 実行者        |   o   | Player | 回復を与える対象 |
-| Argument.Heal |   o   | float  | 与えるダメージ   |
+| Argument.Heal |   o   | float  | 回復する量   |
 
 Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
 
