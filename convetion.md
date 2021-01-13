@@ -1,22 +1,21 @@
-# コーディング規則
+- [1. なぜ決めるの？](#1-なぜ決めるの)
+  - [1.1. コーディング規約](#11-コーディング規約)
+  - [1.2. 命名規則](#12-命名規則)
+  - [1.3. コメント規則](#13-コメント規則)
+- [2. 細かい説明](#2-細かい説明)
+  - [2.1. IMP-Docの書き方](#21-imp-docの書き方)
+    - [2.1.1. アクセス修飾子](#211-アクセス修飾子)
+  - [2.2. declareの書き方](#22-declareの書き方)
+  - [2.3. ChainedPascalCase](#23-chainedpascalcase)
 
-* [なぜ決めるの？](#なぜ決めるの)
-* [コーディング規約](#コーディング規約)
-* [命名規則](#命名規則)
-* [コメント規則](#コメント規則)
-* [細かい説明](#細かい説明)
-  * [IMP-Docの書き方](#IMP-Docの書き方)
-    * [アクセス修飾子](#アクセス修飾子)
-  * [ChainedPascalCase](#ChainedPascalCase)
-
-## なぜ決めるの？
+## 1. なぜ決めるの？
 * 可読性を向上させるため
 
 * 慣れた際のコーディングを楽にするため
 
 * バグを未然に防止するため
 
-### コーディング規約
+### 1.1. コーディング規約
 * Data-pack Helper PlusのError, Warning, Informationには原則として従ってね ただしDHP側のバグの場合はその限りじゃないよ
 
 * 全てのfunctionにはfunctionの説明、アクセス修飾子を記載してね
@@ -37,7 +36,7 @@
 
 * スコアを使うときは最後に必ず使ったscore_holderをリセットしてね
 
-### 命名規則
+### 1.2. 命名規則
 * 1tick内に削除される一時保存用のstorageの名前空間は_index.dのディレクトリ名を利用してね assetはその限りじゃないよ
 
 * object, tag, score_holderの命名にはChainedPascalCaseを使用してね (2文字以下の略称の場合UPPERCASEを使用してね)
@@ -48,15 +47,15 @@
 
 * CustomNBT, teamの命名にはPascalCaseを使用してね
 
-### コメント規則
+### 1.3. コメント規則
 * 簡潔でも良いから各所にコメントを記載してね
 
 * コメントは#の後に1スペースを空けて記載してね
 
 * コメントの表す処理部はスペース4のインデントをしてね
 
-## 細かい説明
-### IMP-Docの書き方
+## 2. 細かい説明
+### 2.1. IMP-Docの書き方
 IMP-Docはfunctionの1行目に特定の記述をすることで使えるようになるよ
 
 これを書くとfunction名をホバーしたときにそれが表示されてわかりやすくなるんだよね
@@ -73,7 +72,7 @@ IMP-Docはfunctionの1行目に特定の記述をすることで使えるよう�
 
 詳しい説明は[ここ](https://github.com/ChenCMD/datapack-helper-plus-JP/wiki/IMP-Doc)見てね
 
-#### アクセス修飾子
+#### 2.1.1. アクセス修飾子
 アクセス修飾子を設定すると条件に一致しないファイルから呼び出そうとするとエラーが表示されるようになるよ
 
 基本的な書き方は
@@ -120,7 +119,7 @@ IMP-Docはfunctionの1行目に特定の記述をすることで使えるよう�
 
 詳しい説明は[ここ](https://github.com/ChenCMD/datapack-helper-plus-JP/wiki/Access-Modifiers)見てね
 
-### declareの書き方
+### 2.2. declareの書き方
 ```mcfunction
 #> tempとかprivateとかそういう感じの適当な名前
 # %アクセス修飾子%
@@ -136,7 +135,7 @@ IMP-Docはfunctionの1行目に特定の記述をすることで使えるよう�
 
 詳しい説明は[ここ](https://github.com/ChenCMD/datapack-helper-plus-JP/wiki/Declare-Comment)見てね
 
-### ChainedPascalCase
+### 2.3. ChainedPascalCase
 基本的にはPascalCaseだよ
 
 違う点として親を持たせたいときとかにメソッドチェーンのような書き方が許されるよ
