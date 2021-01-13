@@ -1,22 +1,75 @@
 - [乱数ライブラリ](#乱数ライブラリ)
   - [疑似乱数生成](#疑似乱数生成)
+    - [使い方](#使い方)
+    - [例](#例)
   - [固定確率predicates](#固定確率predicates)
+    - [使い方](#使い方-1)
+    - [例](#例-1)
 - [死亡チェックpredicate](#死亡チェックpredicate)
+    - [使い方](#使い方-2)
+    - [例](#例-2)
 - [天候チェックpredicate](#天候チェックpredicate)
+    - [使い方](#使い方-3)
+    - [例](#例-3)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
-Write In Progress...
+乱数を取得します
+
+#### 使い方
+`execute store result ... run function lib:random/`
+
+> 乱数として生成される値は`0`~`65535`までの範囲です。
+
+#### 例
+```
+# 30%の確率で「pass!」と出力するコマンド
+    execute if predicate lib:random_pass_per/30 run say pass!
+```
 
 ### 固定確率predicates
-Write In Progress...
+指定した確率でtrueを返すpredicateです。
+
+#### 使い方
+`execute if predicate lib:random_pass_per/<確率>`
+
+`@a[predicate=lib:random_pass_per/<確率>`
+
+> 確率に指定可能な値は`1` ~ `99`までの範囲です。
+
+#### 例
+```
+# 30%の確率で「pass!」と出力するコマンド
+    execute if predicate lib:random_pass_per/30 run say pass!
+```
 
 ## 死亡チェックpredicate
-Write In Progress...
+対象のプレイヤーが死亡中の場合trueを返すpredicateです。
+
+#### 使い方
+`execute if predicate lib:is_death`
+
+`@a[predicate=lib:is_death`
+
+#### 例
+```
+# 生存者のみが「alive!」と出力するコマンド
+    execute as @a unless predicate lib:is_death run say alive!
+    execute as @a[predicate=!lib:is_death] run say alive!
+```
 
 ## 天候チェックpredicate
-Write In Progress...
+天候が指定した天候の場合trueを返すpredicateです。
+
+#### 使い方
+`execute if predicate lib:weather/is_<sunny|raining|thundering>`
+
+#### 例
+```
+# 天候が雨の場合のみ「rain!」と出力するコマンド
+    execute if predicate lib:weather/is_raining run say rain!
+```
 
 ## ディメンションチェックpredicate
 Work In Progress...
