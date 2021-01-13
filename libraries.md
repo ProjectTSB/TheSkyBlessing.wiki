@@ -23,7 +23,7 @@
 > 乱数として生成される値は`0`~`65535`までの範囲です。
 
 #### 例
-```
+```mcfunction
 # 30%の確率で「pass!」と出力するコマンド
     execute if predicate lib:random_pass_per/30 run say pass!
 ```
@@ -39,7 +39,7 @@
 > 確率に指定可能な値は`1` ~ `99`までの範囲です。
 
 #### 例
-```
+```mcfunction
 # 30%の確率で「pass!」と出力するコマンド
     execute if predicate lib:random_pass_per/30 run say pass!
 ```
@@ -53,7 +53,7 @@
 `@a[predicate=lib:is_death`
 
 #### 例
-```
+```mcfunction
 # 生存者のみが「alive!」と出力するコマンド
     execute as @a unless predicate lib:is_death run say alive!
     execute as @a[predicate=!lib:is_death] run say alive!
@@ -66,7 +66,7 @@
 `execute if predicate lib:weather/is_<sunny|raining|thundering>`
 
 #### 例
-```
+```mcfunction
 # 天候が雨の場合のみ「rain!」と出力するコマンド
     execute if predicate lib:weather/is_raining run say rain!
 ```
