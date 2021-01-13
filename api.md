@@ -6,14 +6,16 @@
     - [引数](#引数-1)
     - [例](#例-1)
 - [HealAPI](#healapi)
-- [MPAPI](#mpapi)
-  - [MP増減](#mp増減)
     - [引数](#引数-2)
     - [例](#例-2)
-  - [MPチェック](#mpチェック)
+- [MPAPI](#mpapi)
+  - [MP増減](#mp増減)
     - [引数](#引数-3)
-    - [返り値](#返り値)
     - [例](#例-3)
+  - [MPチェック](#mpチェック)
+    - [引数](#引数-4)
+    - [返り値](#返り値)
+    - [例](#例-4)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
@@ -25,6 +27,7 @@
 #### 引数
 | 要求データ               | 必須  | 型                                      | 説明                            |
 | :----------------------- | :---: | :-------------------------------------- | :------------------------------ |
+| 実行者                   |   o   | Entity                                  | ダメージを与える対象            |
 | Argument.Damage          |   o   | float                                   | 与えるダメージ                  |
 | Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              |
 | Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              |
@@ -59,9 +62,10 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 
 ### 軽減貫通ダメージ
 #### 引数
-| 要求データ               | 必須  | 型                                      | 説明                            |
-| :----------------------- | :---: | :-------------------------------------- | :------------------------------ |
-| Argument.Damage          |   o   | float                                   | 与えるダメージ                  |
+| 要求データ      | 必須  | 型     | 説明                 |
+| :-------------- | :---: | :----- | :------------------- |
+| 実行者          |   o   | Entity | ダメージを与える対象 |
+| Argument.Damage |   o   | float  | 与えるダメージ       |
 
 Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
 
@@ -80,8 +84,30 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 
 
 ## HealAPI
-Work In Progress...
+実行者のエンティティを回復させます。
 
+実行者はHealthを持つEntityである必要があります。
+
+#### 引数
+| 要求データ    | 必須  | 型     | 説明             |
+| :------------ | :---: | :----- | :--------------- |
+| 実行者        |   o   | Player | 回復を与える対象 |
+| Argument.Heal |   o   | float  | 与えるダメージ   |
+
+Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
+
+リセット方法は例を参照。
+
+#### 例
+```mcfunction
+# 引数の設定
+    # 回復する量 = 7.5
+        data modify storage lib: Argument.Heal set value 7.5f
+# 範囲5m以内のプレイヤーを対象に
+    execute at @s as @a[distance=..5] run function lib:heal/
+# リセット
+    data remove storage lib: Argument
+```
 
 ## MPAPI
 対象プレイヤーのMPの確認及び、増減ができます。
