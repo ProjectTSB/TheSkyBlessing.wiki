@@ -6,6 +6,7 @@
   - [4.2. 発動条件をチェックする](#42-発動条件をチェックする)
   - [4.3. 神器の効果を作る](#43-神器の効果を作る)
 - [5. 基本的な情報](#5-基本的な情報)
+  - [storage: `asset:context`に入っている情報](#storage-assetcontextに入っている情報)
   - [5.1. テスト方法](#51-テスト方法)
   - [5.2. 対象に～する](#52-対象にする)
   - [5.3. いろいろ作りたくない！ coreになんかないの？](#53-いろいろ作りたくない-coreになんかないの)
@@ -52,21 +53,25 @@
 
 生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/103298845-85506b80-4a3e-11eb-993c-c36650dc65b2.png)
+![image](https://user-images.githubusercontent.com/46134240/104893390-b7f2e180-59b6-11eb-858f-a6d1b6de87ef.png)
 
-下記の説明を読みながら11~30行の`… set value ～`の部分を記載してね
+下記の説明を読みながら11~40行の`… set value ～`の部分を記載してね
 
 |     設定名     | 必須  |       設定する型       | 説明                                                     | 例                                                                   |
 | :------------: | :---: | :--------------------: | :------------------------------------------------------- | :------------------------------------------------------------------- |
-|       ID       |   o   |          Int           | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
+|       ID       |   o   |        Integer         | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                          |
 |      Item      |   o   |         ItemID         | 元となるアイテムのID                                     | `… value "minecraft:glass"`                                          |
 |      Name      |   o   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ              | `… value '{"text":"神器名","color":"green"}'`                        |
 |      Lore      |   o   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ     | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
 |    CostText    |   x   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照       | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount |   o   |          Int           | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
-|    Trigger     |   o   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照           | `… value "onClick"`                                                  |
-|     MPCost     |   o   |          Int           | MP消費量                                                 | `… value 10`                                                         |
-|   MPRequire    |   x   |          Int           | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
+| RemainingCount |   o   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ     | `… value 5`                                                          |
+|      Slot      |   o   |    String(下記参照)    | 発動する際のスロット<br>記述はトリガーのリスト参照       | `… value "auto"`                                                     |
+|    Trigger     |   o   |    String(下記参照)    | 発動するトリガー<br>記述はSlotIDについて参照             | `… value "onClick"`                                                  |
+|   Condiotion   |   x   |     TextComponent      | 発動する条件                                             | `… value '{"text":"スニーク"}'`                                      |
+|     MPCost     |   o   |        Integer         | MP消費量                                                 | `… value 10`                                                         |
+|   MPRequire    |   x   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ       | `… value 50`                                                         |
+| LocalCooldown  |   x   |        Integer         | 神器のクールダウン<br>tickで指定してね                   | `… value 80`                                                         |
+| GlobalCooldown |   x   |        Integer         | グローバルクールダウン<br>tickで指定してね               | `… value 20`                                                         |
 |   CanUsedGod   |   o   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照       | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
 |   CustomNBT    |   x   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ  | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`             |
 
@@ -80,6 +85,25 @@
 > | onAttack | 攻撃       |
 > | onDamage | 被ダメージ |
 > | sneak    | スニーク   |
+
+> #### SlotIDについて
+> 他の場所でも使われるけどIDはこの6つのみだよ
+> | ID       | 対応する場所 |
+> |:--------:|:------------:|
+> | mainhand | メインハンド |
+> | offhand  | オフハンド   |
+> | feet     | 足防具       |
+> | legs     | 脚防具       |
+> | chest    | 胸防具       |
+> | head     | 頭防具       |
+> | auto     | 自動判定     |
+>
+> #### slot: autoについて
+> autoは一部のトリガーの時、神器のスロットを自動で判別してくれるよ (例えば食べ物とか人参棒とか...)
+>
+> autoを使えるのはこのトリガーの一覧の物だけだよ これ以外のトリガーで使うとエラーを出力するから安心だね。
+> * 人参棒クリック
+> * 飲食
 
 > #### 信仰のリスト
 > |ID       |神          |
@@ -111,34 +135,15 @@
 
 テンプレートの中に`~/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-![image](https://user-images.githubusercontent.com/46134240/102341431-2d941800-3fdb-11eb-8093-487bd46e7a25.png)
+![image](https://user-images.githubusercontent.com/46134240/104895951-dad2c500-59b9-11eb-836c-1b49fe13fe9a.png)
 
-このファイルが呼び出された時にstorage: `asset:id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/2.check_condition.mcf`を実行してね。
+このファイルが呼び出された時にstorage: `asset:context`の`id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/2.check_condition.mcf`を実行してね。
 
-そのためにこのファイルの8行目、`{<slot>:<id>}`を以下の形式で書き換えてね。
+そのためにこのファイルの8行目、`id{<slot>:<id>}`を以下の形式で書き換えてね。
 
 slot: slotIDを記入してね
 
 id: `~/_.give.mcf`の12行目で定義した神器ID
-
-> #### SlotIDについて
-> 他の場所でも使われるけどIDはこの6つのみだよ
-> | ID       | 対応する場所 |
-> |:--------:|:------------:|
-> | mainhand | メインハンド |
-> | offhand  | オフハンド   |
-> | feet     | 足防具       |
-> | legs     | 脚防具       |
-> | chest    | 胸防具       |
-> | head     | 頭防具       |
-> | auto     | 自動判定     |
->
-> #### slot: autoについて
-> autoは一部のトリガーの時、神器のスロットを自動で判別してくれるよ (例えば食べ物とか人参棒とか...)
->
-> autoを使えるのはこのトリガーの一覧の物だけだよ これ以外のトリガーで使うとエラーを出力するから安心だね。
-> * 人参棒クリック
-> * 飲食
 
 ### 4.2. 発動条件をチェックする
 テンプレートの中に`~/2.check_condition.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
@@ -182,6 +187,29 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
   10000 0(1) 10000にはシャルカーボックスがあるので注意。
 
 * -1 -1 ~ 0 0はロードされてるけど描画に影響する物には使わないでね
+
+### storage: `asset:context`に入っている情報
+  `asset:context Items:…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能です。必要に応じて使用してください。
+  ```
+  asset:context
+  ├ id
+  │ ├ auto : int
+  │ ├ mainhand : int
+  │ ├ offhand : int
+  │ ├ head : int
+  │ ├ chest : int
+  │ ├ legs : int
+  │ └ feet : int
+  │
+  └ Items
+    ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
+    ├ mainhand : Item
+    ├ offhand : Item
+    ├ head : Item
+    ├ chest : Item
+    ├ legs : Item
+    └ feet : Item
+  ```
 
 ### 5.1. テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
