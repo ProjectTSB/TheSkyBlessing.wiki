@@ -5,12 +5,15 @@
   - [固定確率predicates](#固定確率predicates)
     - [使い方](#使い方-1)
     - [例](#例-1)
+- [攻撃元Entity探索実装](#攻撃元entity探索実装)
+  - [使い方](#使い方-2)
+  - [例](#例-2)
 - [死亡チェックpredicate](#死亡チェックpredicate)
-    - [使い方](#使い方-2)
-    - [例](#例-2)
-- [天候チェックpredicate](#天候チェックpredicate)
     - [使い方](#使い方-3)
     - [例](#例-3)
+- [天候チェックpredicate](#天候チェックpredicate)
+    - [使い方](#使い方-4)
+    - [例](#例-4)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
 
 ## 乱数ライブラリ
@@ -42,6 +45,20 @@
 ```mcfunction
 # 30%の確率で「pass!」と出力するコマンド
     execute if predicate lib:random_pass_per/30 run say pass!
+```
+
+## 攻撃元Entity探索実装
+そのtickにそのプレイヤーを攻撃したEntityを特定する実装です。
+
+### 使い方
+```mcfunction
+execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity
+```
+
+### 例
+```mcfunction
+# 攻撃してきたEntityが「attack!」と出力するコマンド
+    execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity run say attack!
 ```
 
 ## 死亡チェックpredicate
