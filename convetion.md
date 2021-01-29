@@ -20,11 +20,11 @@
 
 * 全てのfunctionにはfunctionの説明、アクセス修飾子を記載してね
 
-  -> [IMP-Docの書き方](#IMP-Docの書き方)
+  -> [IMP-Docの書き方](#21-imp-docの書き方)
 
 * #declareのされてないtag, storage等を使用しないでね
 
-  -> [declareの書き方](#declareの書き方)
+  -> [declareの書き方](#22-declareの書き方)
 
 * functionアクセス修飾子は最低限のスコープで記載してね
 
@@ -41,7 +41,7 @@
 
 * object, tag, score_holderの命名にはChainedPascalCaseを使用してね (2文字以下の略称の場合UPPERCASEを使用してね)
 
-  -> [ChainedPascalCase](#ChainedPascalCase)
+  -> [ChainedPascalCase](#23-chainedpascalcase)
 
 * score_holderは先頭に`$`を付けてね
 
