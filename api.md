@@ -57,7 +57,7 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
     # 耐性エフェクトを無視するか否か
         data modify storage lib: Argument.BypassResist set value false
 # 範囲5m以内のゾンビを対象に
-    execute at @s as @e[type=zombie,distance=..5] run function lib:damage/
+    execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
     data remove storage lib: Argument
 ```
@@ -81,7 +81,7 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
 # 範囲5m以内のゾンビを対象に
-    execute at @s as @e[type=zombie,distance=..5] run function lib:damage/simple
+    execute as @e[type=zombie,distance=..5] run function lib:damage/simple
 # リセット
     data remove storage lib: Argument
 ```
@@ -108,7 +108,7 @@ Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentは�
     # 回復する量 = 7.5
         data modify storage lib: Argument.Heal set value 7.5f
 # 範囲5m以内のプレイヤーを対象に
-    execute at @s as @a[distance=..5] run function lib:heal/
+    execute as @a[distance=..5] run function lib:heal/
 # リセット
     data remove storage lib: Argument
 ```
