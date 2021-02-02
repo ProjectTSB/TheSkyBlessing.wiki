@@ -27,15 +27,15 @@
 防具や属性耐性、エフェクトで軽減されるダメージを与えます。
 
 #### 引数
-| 要求データ               | 必須  | 型                                      | 説明                            |
-| :----------------------- | :---: | :-------------------------------------- | :------------------------------ |
-| 実行者                   |   o   | Entity                                  | ダメージを与える対象            |
-| Argument.Damage          |   o   | float                                   | 与えるダメージ                  |
-| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              |
-| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              |
-| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  |
-| Argument.BypassArmor     |   x   | boolean                                 | 防御力/防具強度を無視するか否か |
-| Argument.BypassResist    |   x   | boolean                                 | 耐性エフェクトを無視するか否か  |
+| 要求データ               | 必須  | 型                                      | 説明                            | デフォルト |
+| :----------------------- | :---: | :-------------------------------------- | :------------------------------ | :--------: |
+| 実行者                   |   o   | Entity                                  | ダメージを与える対象            | - |
+| Argument.Damage          |   o   | float                                   | 与えるダメージ                  | - |
+| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              | - |
+| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              | `"None"` |
+| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  | false |
+| Argument.BypassArmor     |   x   | boolean                                 | 防御力/防具強度を無視するか否か | false |
+| Argument.BypassResist    |   x   | boolean                                 | 耐性エフェクトを無視するか否か  | false |
 
 Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
 
