@@ -69,7 +69,7 @@
 |      Name       |   o   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ                                                | `… value '{"text":"神器名","color":"green"}'`                        |
 |      Lore       |   o   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ                                       | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
 |    CostText     |   x   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照                                         | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount  |   o   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                          |
+| RemainingCount  |   x   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                          |
 |      Slot       |   o   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                     |
 |     Trigger     |   o   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                  |
 |   Condiotion    |   x   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                      |
