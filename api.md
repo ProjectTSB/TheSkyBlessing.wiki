@@ -23,19 +23,21 @@
 
 実行者はHealthを持つEntityである必要があります。
 
+固定ダメージでない場合は、補正function(`lib:damage/modifier`)を実行すること
+
 ### 非軽減貫通ダメージ
 防具や属性耐性、エフェクトで軽減されるダメージを与えます。
 
 #### 引数
 | 要求データ               | 必須  | 型                                      | 説明                            | デフォルト |
 | :----------------------- | :---: | :-------------------------------------- | :------------------------------ | :--------: |
-| 実行者                   |   o   | Entity                                  | ダメージを与える対象            | - |
-| Argument.Damage          |   o   | float                                   | 与えるダメージ                  | - |
-| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              | - |
-| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              | `"None"` |
-| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  | false |
-| Argument.BypassArmor     |   x   | boolean                                 | 防御力/防具強度を無視するか否か | false |
-| Argument.BypassResist    |   x   | boolean                                 | 耐性エフェクトを無視するか否か  | false |
+| 実行者                   |   o   | Entity                                  | ダメージを与える対象            |     -      |
+| Argument.Damage          |   o   | float                                   | 与えるダメージ                  |     -      |
+| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              |     -      |
+| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              |  `"None"`  |
+| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  |   false    |
+| Argument.BypassArmor     |   x   | boolean                                 | 防御力/防具強度を無視するか否か |   false    |
+| Argument.BypassResist    |   x   | boolean                                 | 耐性エフェクトを無視するか否か  |   false    |
 
 Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
 
@@ -56,6 +58,8 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
         data modify storage lib: Argument.BypassArmor set value false
     # 耐性エフェクトを無視するか否か
         data modify storage lib: Argument.BypassResist set value false
+# 補正functionを実行
+    function lib:damage/modifier
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
@@ -80,6 +84,8 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 # 引数の設定
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
+# 補正function
+    function lib:damage/modifier
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/simple
 # リセット
@@ -92,11 +98,13 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 
 実行者はHealthを持つEntityである必要があります。
 
+回復量が固定でない場合は、補正function(`lib:heal/modifier`)を実行すること
+
 #### 引数
 | 要求データ    | 必須  | 型     | 説明             |
 | :------------ | :---: | :----- | :--------------- |
 | 実行者        |   o   | Player | 回復を与える対象 |
-| Argument.Heal |   o   | float  | 回復する量   |
+| Argument.Heal |   o   | float  | 回復する量       |
 
 Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
 
@@ -107,6 +115,8 @@ Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentは�
 # 引数の設定
     # 回復する量 = 7.5
         data modify storage lib: Argument.Heal set value 7.5f
+# 補正function
+    function lib:heal/modifier
 # 範囲5m以内のプレイヤーを対象に
     execute as @a[distance=..5] run function lib:heal/
 # リセット

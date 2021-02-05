@@ -194,27 +194,29 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 * -1 -1 ~ 0 0はロードされてるけど描画に影響する物には使わないでね
 
 ### 5.1. storage: `asset:context`に入っている情報
-  `asset:context Items:…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能です。必要に応じて使用してください。
-  ```
-  asset:context
-  ├ id
-  │ ├ auto : int
-  │ ├ mainhand : int
-  │ ├ offhand : int
-  │ ├ head : int
-  │ ├ chest : int
-  │ ├ legs : int
-  │ └ feet : int
-  │
-  └ Items
-    ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
-    ├ mainhand : Item
-    ├ offhand : Item
-    ├ head : Item
-    ├ chest : Item
-    ├ legs : Item
-    └ feet : Item
-  ```
+`asset:context Items.…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能です。必要に応じて使用してください。
+```
+asset:context
+├ id
+│ ├ auto : int
+│ ├ mainhand : int
+│ ├ offhand : int
+│ ├ head : int
+│ ├ chest : int
+│ ├ legs : int
+│ └ feet : int
+│
+├ Items
+│ ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
+│ ├ mainhand : Item
+│ ├ offhand : Item
+│ ├ head : Item
+│ ├ chest : Item
+│ ├ legs : Item
+│ └ feet : Item
+│
+└ Inventory : Readonly Item[]
+```
 
 ### 5.2. テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
