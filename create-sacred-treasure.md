@@ -64,35 +64,35 @@
 
 |     設定名      | 必須  |       設定する型       | 説明                                                                                       | 例                                                                   |
 | :-------------: | :---: | :--------------------: | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-|       ID        |   o   |        Integer         | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね                                   | `… value 1`                                                          |
-|      Item       |   o   |         ItemID         | 元となるアイテムのID                                                                       | `… value "minecraft:glass"`                                          |
-|      Name       |   o   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ                                                | `… value '{"text":"神器名","color":"green"}'`                        |
-|      Lore       |   o   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ                                       | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
-|    CostText     |   x   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照                                         | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount  |   x   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                          |
-|      Slot       |   o   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                     |
-|     Trigger     |   o   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                  |
-|   Condiotion    |   x   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                      |
-|     MPCost      |   o   |        Integer         | MP消費量                                                                                   | `… value 10`                                                         |
-|    MPRequire    |   x   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                         |
-|  LocalCooldown  |   x   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                         |
-| SpecialCooldown |   x   |        Integer         | 特殊クールダウン<br>これが設定されいる神器は共通のクールダウンを持つよ<br>tickで指定してね | `… value 20`                                                         |
-|   CanUsedGod    |   o   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照                                         | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
-|    CustomNBT    |   x   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`             |
+|       ID        |   ○   |        Integer         | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね                                   | `… value 1`                                                          |
+|      Item       |   ○   |         ItemID         | 元となるアイテムのID                                                                       | `… value "minecraft:glass"`                                          |
+|      Name       |   ○   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ                                                | `… value '{"text":"神器名","color":"green"}'`                        |
+|      Lore       |   ○   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ                                       | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
+|    CostText     |   ×   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照                                         | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
+| RemainingCount  |   ×   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                          |
+|      Slot       |   ○   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                     |
+|     Trigger     |   ○   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                  |
+|   Condiotion    |   ×   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                      |
+|     MPCost      |   ○   |        Integer         | MP消費量                                                                                   | `… value 10`                                                         |
+|    MPRequire    |   ×   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                         |
+|  LocalCooldown  |   ×   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                         |
+| SpecialCooldown |   ×   |        Integer         | 特殊クールダウン<br>これが設定されいる神器は共通のクールダウンを持つよ<br>tickで指定してね | `… value 20`                                                         |
+|   CanUsedGod    |   ○   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照                                         | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
+|    CustomNBT    |   ×   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`             |
 
 #### SlotIDについて
 他の場所でも使われるけどIDはこの6つのみだよ
-|     ID     | 対応する場所 |
-| :--------: | :----------: |
-|  mainhand  | メインハンド |
-|  offhand   |  オフハンド  |
-|    feet    |    足防具    |
-|    legs    |    脚防具    |
-|   chest    |    胸防具    |
-|    head    |    頭防具    |
-| inventory  | インベントリ |
-|   hotbar   |  ホットバー  |
-|    auto    |   自動判定   |
+|    ID     | 対応する場所 |
+| :-------: | :----------: |
+| mainhand  | メインハンド |
+|  offhand  |  オフハンド  |
+|   feet    |    足防具    |
+|   legs    |    脚防具    |
+|   chest   |    胸防具    |
+|   head    |    頭防具    |
+| inventory | インベントリ |
+|  hotbar   |  ホットバー  |
+|   auto    |   自動判定   |
 
 #### slot: autoについて
 autoは一部のトリガーの時、神器のスロットを自動で判別してくれるよ (例えば食べ物とか人参棒とか...)
@@ -102,38 +102,24 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 * 飲食
 
 #### トリガーのリスト
-|           ID           | トリガー                 |
-| :--------------------: | :----------------------- |
-|        onClick         | 右クリック               |
-|          shot          | 発射                     |
-|        itemUse         | 使用                     |
-|        passive         | パッシブ                 |
-|        onAttack        | Entityを攻撃             |
-|     onAttackByMelee    | Entityを近接攻撃         |
-|  onAttackByProjectile  | Entityを遠距離攻撃       |
-|        onDamage        | 被ダメージ               |
-|   onDamageFromExplode  | 被爆発ダメージ           |
-|    onDamageFromBurn    | 被延焼ダメージ           |
-|   onDamageFromEntity   | 被攻撃ダメージ           |
-|   onDamageFromMelee    | 被近接ダメージ           |
-| onDamageFromProjectile | 被遠距離ダメージ         |
-|       onKilled         | Entityを殺害             |
-|     onKilledByMelee    | Entityを近接攻撃で殺害   |
-|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |
-|         sneak          | スニーク                 |
-|        sneak1s         | 1秒間スニーク            |
-|        sneak2s         | 2秒間スニーク            |
-|        sneak3s         | 3秒間スニーク            |
-|        sneak4s         | 4秒間スニーク            |
-|        sneak5s         | 5秒間スニーク            |
-|        sneak10s        | 10秒間スニーク           |
-|       keepSneak        | 0秒以上スニーク          |
-|       keepSneak1s      | 1秒間以上スニーク        |
-|       keepSneak2s      | 2秒間以上スニーク        |
-|       keepSneak3s      | 3秒間以上スニーク        |
-|       keepSneak4s      | 4秒間以上スニーク        |
-|       keepSneak5s      | 5秒間以上スニーク        |
-|       keepSneak10s     | 10秒間以上スニーク       |
+|           ID           | トリガー                 | 実装済 |      ID      | トリガー           | 実装済 |
+| :--------------------: | :----------------------- | :----: | :----------: | :----------------- | :----: |
+|        onClick         | 右クリック               |   ○    |    sneak     | スニーク           |   △    |
+|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   △    |
+|        itemUse         | 使用                     |   ○    |   sneak2s    | 2秒間スニーク      |   △    |
+|        onAttack        | Entityを攻撃             |   ○    |   sneak3s    | 3秒間スニーク      |   △    |
+|    onAttackByMelee     | Entityを近接攻撃         |   ○    |   sneak4s    | 4秒間スニーク      |   △    |
+|  onAttackByProjectile  | Entityを遠距離攻撃       |   ○    |   sneak5s    | 5秒間スニーク      |   △    |
+|        onDamage        | 被ダメージ               |   ○    |   sneak10s   | 10秒間スニーク     |   △    |
+|  onDamageFromExplode   | 被爆発ダメージ           |   ○    |  keepSneak   | 0秒以上スニーク    |   △    |
+|    onDamageFromBurn    | 被延焼ダメージ           |   ○    | keepSneak1s  | 1秒間以上スニーク  |   △    |
+|   onDamageFromEntity   | 被攻撃ダメージ           |   ○    | keepSneak2s  | 2秒間以上スニーク  |   △    |
+|   onDamageFromMelee    | 被近接ダメージ           |   ○    | keepSneak3s  | 3秒間以上スニーク  |   △    |
+| onDamageFromProjectile | 被遠距離ダメージ         |   ○    | keepSneak4s  | 4秒間以上スニーク  |   △    |
+|        onKilled        | Entityを殺害             |   ○    | keepSneak5s  | 5秒間以上スニーク  |   △    |
+|    onKilledByMelee     | Entityを近接攻撃で殺害   |   ○    | keepSneak10s | 10秒間以上スニーク |   △    |
+|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   ○    |   passive    | 常時               |   ○    |
+
 
 #### 信仰のリスト
 |   ID    | 神         |
