@@ -102,15 +102,38 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 * 飲食
 
 #### トリガーのリスト
-|       ID       | トリガー   |
-| :------------: | :--------- |
-|    onClick     | 右クリック |
-|      shot      | 発射       |
-|    itemUse     | 使用       |
-|    passive     | パッシブ   |
-|    onAttack    | 攻撃       |
-|    onDamage    | 被ダメージ |
-|     sneak      | スニーク   |
+|           ID           | トリガー                 |
+| :--------------------: | :----------------------- |
+|        onClick         | 右クリック               |
+|          shot          | 発射                     |
+|        itemUse         | 使用                     |
+|        passive         | パッシブ                 |
+|        onAttack        | Entityを攻撃             |
+|     onAttackByMelee    | Entityを近接攻撃         |
+|  onAttackByProjectile  | Entityを遠距離攻撃       |
+|        onDamage        | 被ダメージ               |
+|   onDamageFromExplode  | 被爆発ダメージ           |
+|    onDamageFromBurn    | 被延焼ダメージ           |
+|   onDamageFromEntity   | 被攻撃ダメージ           |
+|   onDamageFromMelee    | 被近接ダメージ           |
+| onDamageFromProjectile | 被遠距離ダメージ         |
+|       onKilled         | Entityを殺害             |
+|     onKilledByMelee    | Entityを近接攻撃で殺害   |
+|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |
+|         sneak          | スニーク                 |
+|        sneak1s         | 1秒間スニーク            |
+|        sneak2s         | 2秒間スニーク            |
+|        sneak3s         | 3秒間スニーク            |
+|        sneak4s         | 4秒間スニーク            |
+|        sneak5s         | 5秒間スニーク            |
+|        sneak10s        | 10秒間スニーク           |
+|       keepSneak        | 0秒以上スニーク          |
+|       keepSneak1s      | 1秒間以上スニーク        |
+|       keepSneak2s      | 2秒間以上スニーク        |
+|       keepSneak3s      | 3秒間以上スニーク        |
+|       keepSneak4s      | 4秒間以上スニーク        |
+|       keepSneak5s      | 5秒間以上スニーク        |
+|       keepSneak10s     | 10秒間以上スニーク       |
 
 #### 信仰のリスト
 |   ID    | 神         |
