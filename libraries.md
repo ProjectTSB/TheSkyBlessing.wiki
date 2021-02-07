@@ -31,7 +31,7 @@
 ```mcfunction
 # 25%の確率で「excellent!」,50%の確率で「great」,25%の確率で「miss」と出力するコマンド
     # 疑似乱数取得
-        execute store result $Random Temporary run function lib:random/
+        execute store result score $Random Temporary run function lib:random/
     # ほしい範囲に剰余算
         scoreboard players operation $Random Temporary %= $100 Const
     # メッセージ出力
