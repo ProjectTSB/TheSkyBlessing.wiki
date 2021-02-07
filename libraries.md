@@ -27,8 +27,17 @@
 
 #### 例
 ```mcfunction
-# 30%の確率で「pass!」と出力するコマンド
-    execute if predicate lib:random_pass_per/30 run say pass!
+# 25%の確率で「excellent!」,50%の確率で「great」,25%の確率で「miss」と出力するコマンド
+    # 疑似乱数取得
+        execute store result $Random Temporary run function lib:random/
+    # ほしい範囲に剰余算
+        scoreboard players operation $Random Temporary %= $100 Const
+    # メッセージ出力
+        execute if score $Random Temporary 00..24 run say excellent!
+        execute if score $Random Temporary 25..74 run say great
+        execute if score $Random Temporary 75..99 run say miss
+    # リセット
+        scoreboard players reset $Random Temporary
 ```
 
 ### 固定確率predicates
