@@ -35,9 +35,9 @@
     # ほしい範囲に剰余算
         scoreboard players operation $Random Temporary %= $100 Const
     # メッセージ出力
-        execute if score $Random Temporary 00..24 run say excellent!
-        execute if score $Random Temporary 25..74 run say great
-        execute if score $Random Temporary 75..99 run say miss
+        execute if score $Random Temporary matches 00..24 run say excellent!
+        execute if score $Random Temporary matches 25..74 run say great
+        execute if score $Random Temporary matches 75..99 run say miss
     # リセット
         scoreboard players reset $Random Temporary
 ```
