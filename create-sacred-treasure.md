@@ -6,6 +6,7 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
+    - [AttributeModifiersのUUIDの形式](#AttributeModifiersのUUIDの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
   - [4.2. 発動条件をチェックする](#42-発動条件をチェックする)
@@ -140,6 +141,20 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 ブロック: `{"translate":"block.minecraft.<itemID>"}`
 
 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
+
+#### AttributeModifiersのUUIDの形式
+`UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね
+
+|   Slot    | SlotNo |
+| :-------: | :----- |
+| mainhand  | 1      |
+|  offhand  | 2      |
+|   feet    | 3      |
+|   legs    | 4      |
+|   chest   | 5      |
+|   head    | 6      |
+
+例: `'{AttributeName:"generic.max_health",Name:"generic.max_health",Amount:0.2,Operation:1,UUID:[I;1,1,164,2],Slot:"offhand"}'`
 
 ## 4. 神器の処理の記述
 ### 4.1. トリガーのイベントを受け取る
