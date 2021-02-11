@@ -154,7 +154,7 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 |   chest   | 5      |
 |   head    | 6      |
 
-例: `'{AttributeName:"generic.max_health",Name:"generic.max_health",Amount:0.2,Operation:1,UUID:[I;1,1,164,2],Slot:"offhand"}'`
+例: `'{...,UUID:[I;1,1,164,2],Slot:"offhand"}'`
 
 ## 4. 神器の処理の記述
 ### 4.1. トリガーのイベントを受け取る
