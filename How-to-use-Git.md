@@ -162,6 +162,14 @@ $ git config --global user.email <メールアドレス>
 
    ![image](https://user-images.githubusercontent.com/46134240/99545777-16243800-29f9-11eb-8505-1e919c2234ca.png)
 
+1. プルリクエストが`Change Required`の状態になることがあるよ
+
+   これはそのプルリクエストでの変更に問題があるから修正してねって状態だよ 問題点は列挙されてると思うからそれに沿って修正してね
+
+   修正した後は画面右にあるサイクルマークを押して`Re-request review`してね(画像参照)
+
+   ![image](https://user-images.githubusercontent.com/46134240/107644943-73a7e800-6cbb-11eb-87c6-a350d5948b2a.png)
+
 ---
 参考にさせていただいたページ
 * https://qiita.com/gold-kou/items/7f6a3b46e2781b0dd4a0
