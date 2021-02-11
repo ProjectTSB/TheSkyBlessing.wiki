@@ -12,10 +12,21 @@
   - [MP増減](#mp増減)
     - [引数](#引数-3)
     - [例](#例-3)
-  - [MPチェック](#mpチェック)
+  - [MP設定](#mp設定)
     - [引数](#引数-4)
-    - [返り値](#返り値)
     - [例](#例-4)
+  - [MPチェック](#mpチェック)
+    - [引数](#引数-5)
+    - [返り値](#返り値)
+    - [例](#例-5)
+  - [MP取得](#mp取得)
+    - [引数](#引数-6)
+    - [返り値](#返り値-1)
+    - [例](#例-6)
+  - [MP最大値取得](#mp最大値取得)
+    - [引数](#引数-7)
+    - [返り値](#返り値-2)
+    - [例](#例-7)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
@@ -124,7 +135,7 @@ Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentは�
 ```
 
 ## MPAPI
-対象プレイヤーのMPの確認及び、増減ができます。
+対象プレイヤーのMPに関する処理ができます。
 
 ### MP増減
 任意の数値MPを増減させます。
@@ -139,6 +150,21 @@ Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentは�
 ```mcfunction
 scoreboard players set $Fluctuation Lib <number>
 execute as <selector> run function lib:mp/fluctuation
+```
+
+### MP設定
+任意の数値MPをその値に設定します。
+
+#### 引数
+| 要求データ | 必須  | 型         | 説明                   |
+| :--------- | :---: | :--------- | :--------------------- |
+| 実行者     |   o   | Player     | MPを設定するプレイヤー |
+| `$Set`     |   o   | Scoreboard | MPの設定値             |
+
+#### 例
+```mcfunction
+scoreboard players set $Set Lib <number>
+execute as <selector> run function lib:mp/set
 ```
 
 ### MPチェック
@@ -161,6 +187,46 @@ execute as <selector> run function lib:mp/fluctuation
 ```mcfunction
 scoreboard players set $CheckMP Lib <number>
 execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/check
+```
+
+### MP取得
+MPの現在値を取得します。
+
+注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
+
+#### 引数
+| 要求データ | 必須  | 型     | 説明                           |
+| :--------- | :---: | :----- | :----------------------------- |
+| 実行者     |   o   | Player | MPの現在値を取得するプレイヤー |
+
+#### 返り値
+| データ | 想定される値 | 型         | 説明             |
+| :----- | :----------: | :--------- | :--------------- |
+| Result |     0..      | Scoreboard | 対象のMPの現在値 |
+
+#### 例
+```mcfunction
+execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/get
+```
+
+### MP最大値取得
+MPの最大値を取得します。
+
+注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
+
+#### 引数
+| 要求データ | 必須  | 型     | 説明                           |
+| :--------- | :---: | :----- | :----------------------------- |
+| 実行者     |   o   | Player | MPの最大値を取得するプレイヤー |
+
+#### 返り値
+| データ | 想定される値 | 型         | 説明             |
+| :----- | :----------: | :--------- | :--------------- |
+| Result |     0..      | Scoreboard | 対象のMPの最大値 |
+
+#### 例
+```mcfunction
+execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/get_max
 ```
 
 
