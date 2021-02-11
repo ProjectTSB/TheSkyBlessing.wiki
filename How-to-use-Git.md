@@ -124,7 +124,7 @@ $ git config --global user.email <メールアドレス>
 
    1. 新しいブランチ名を入力することができるので神器の場合は`dev/<自分の名前>_<神器ID>`と入力する
 
-      e.g. `dev/chen_001`, `dev/haru_256`
+      e.g. `dev/chen_0001`, `dev/haru_0256`
 
 1. 機能の開発やバグ修正を行う
 
