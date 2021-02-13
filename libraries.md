@@ -8,12 +8,15 @@
 - [攻撃元Entity探索実装](#攻撃元entity探索実装)
   - [使い方](#使い方-2)
   - [例](#例-2)
+- [攻撃先Entity探索実装](#攻撃先entity探索実装)
+  - [使い方](#使い方-3)
+  - [例](#例-3)
 - [死亡チェックpredicate](#死亡チェックpredicate)
-    - [使い方](#使い方-3)
-    - [例](#例-3)
-- [天候チェックpredicate](#天候チェックpredicate)
     - [使い方](#使い方-4)
     - [例](#例-4)
+- [天候チェックpredicate](#天候チェックpredicate)
+    - [使い方](#使い方-5)
+    - [例](#例-5)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
 
 ## 乱数ライブラリ
@@ -59,7 +62,21 @@
 ```
 
 ## 攻撃元Entity探索実装
-そのtickにそのプレイヤーを攻撃したEntityを特定する実装です。
+そのtickにそのプレイヤー**を**攻撃したEntityを特定する実装です。
+
+### 使い方
+```mcfunction
+execute as @e[type=#lib:living,type=!player,tag=AttackingEntity,distance=..150] if score @s AttackingEntity = @a[tag=this,limit=1] AttackingEntity
+```
+
+### 例
+```mcfunction
+# 攻撃してきたEntityが「attack!」と出力するコマンド
+    execute as @e[type=#lib:living,type=!player,tag=Attackeingntity,distance=..150] if score @s AttackingEntity = @a[tag=this,limit=1] AttackingEntity run say attack!
+```
+
+## 攻撃先Entity探索実装
+そのtickにそのプレイヤー**が**攻撃したEntityを特定する実装です。
 
 ### 使い方
 ```mcfunction

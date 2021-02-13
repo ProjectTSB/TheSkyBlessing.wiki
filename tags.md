@@ -1,22 +1,9 @@
-- [HurtEntity](#HurtEntity)
-  - [例](#例)
-- [OnGround](#OnGround)
-  - [例](#例-1)
-- [未実装の敵用タグ](#未実装の仲間用タグ)
-  - [例](#例-2)
+- [OnGround](#onground)
+    - [例](#例)
 - [未実装の仲間用タグ](#未実装の仲間用タグ)
-  - [例](#例-3)
-
-## HurtEntity
-ダメージを受けたEntityに付与されるタグです。
-
-使用の際はdistanceをつける事を推奨。
-
-#### 例
-```mcfunction
-# 100ブロック以内のダメージを受けたモブとして"Ouch!"と出力する
-    execute at @a as @e[tag=HurtEntity,distance=..100] run say Ouch! 
-```
+    - [例](#例-1)
+- [未実装の敵用タグ](#未実装の敵用タグ)
+    - [例](#例-2)
 
 ## OnGround
 ブロックの上に立っているプレイヤーに付与されるタグです。
@@ -37,7 +24,7 @@
 #### 例
 ```mcfunction
 # 10ブロック以内の仲間扱いEntityとして"Friend!"と出力
-    execute at @a as @e[tag=未実装の仲間用タグ,distance=..10] run say Friend! 
+    execute at @a as @e[tag=未実装の仲間用タグ,distance=..10] run say Friend!
 ```
 
 ## 未実装の敵用タグ
