@@ -10,14 +10,7 @@ root : entity
 
 root : player
 ├ Name : String
-├ LostItems : Item[]
-└ SneakData : Compound
-  ├ mainhand : Item
-  ├ offhand : Item
-  ├ head : Item
-  ├ chest : Item
-  ├ legs : Item
-  └ feet : Item
+└ LostItems : Item[]
 ```
 > note:
 > * ここでは通称としてEntityStorageと呼んでいるが、正式名称はOhMyDatである。
