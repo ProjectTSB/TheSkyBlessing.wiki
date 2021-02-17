@@ -85,8 +85,8 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 
 ### 例
 ```mcfunction
-# 攻撃してきたEntityが「attack!」と出力するコマンド
-    execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity run say attack!
+# 攻撃してEntityが「hurt!」と出力するコマンド
+    execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity run say hurt!
 ```
 
 ## 死亡チェックpredicate
