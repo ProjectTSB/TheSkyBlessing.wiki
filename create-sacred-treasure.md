@@ -241,7 +241,7 @@ tickをまたぐ処理を実装したくなることがあると思うんだけ�
 # ここから先は神器側の効果の処理を書く
     summon falling_block ~ ~ ~ {Tags:["example"],BlockState:{Name:"minecraft:smoker",Properties:{lit:"true"}},Time:1}
 # 煙を吐く
-    function asset:sacred_treasure/example/3.main
+    function asset:sacred_treasure/example/3.1.smoke
 ```
 
 ```mcfunction
