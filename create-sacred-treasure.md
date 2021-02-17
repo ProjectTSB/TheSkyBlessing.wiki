@@ -6,20 +6,21 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
-    - [AttributeModifiersのUUIDの形式](#AttributeModifiersのUUIDの形式)
+    - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
   - [4.2. 発動条件をチェックする](#42-発動条件をチェックする)
   - [4.3. 神器の効果を作る](#43-神器の効果を作る)
 - [5. 基本的な情報](#5-基本的な情報)
-  - [5.1. storage: `asset:context`に入っている情報](#51-storage-assetcontextに入っている情報)
-  - [5.2. テスト方法](#52-テスト方法)
-  - [5.3. 対象に～する](#53-対象にする)
-  - [5.4. いろいろ作りたくない！ coreになんかないの？](#54-いろいろ作りたくない-coreになんかないの)
+  - [tickをまたぐ処理の実装の仕方](#tickをまたぐ処理の実装の仕方)
+  - [storage: `asset:context`に入っている情報](#storage-assetcontextに入っている情報)
+  - [テスト方法](#テスト方法)
+  - [対象に～する](#対象にする)
+  - [いろいろ作りたくない！ coreになんかないの？](#いろいろ作りたくない-coreになんかないの)
 - [6. Q & A](#6-q--a)
-  - [6.1. Q. 神器が動かないんだけど:anger:](#61-q-神器が動かないんだけどanger)
-  - [6.2. Q. GitEmojiの使い方わからない><](#62-q-gitemojiの使い方わからない)
-  - [6.3. Q. 情報が足りないんだけど:anger:](#63-q-情報が足りないんだけどanger)
+  - [Q. 神器が動かないんだけど:anger:](#q-神器が動かないんだけどanger)
+  - [Q. GitEmojiの使い方わからない><](#q-gitemojiの使い方わからない)
+  - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
 
 ## 1. 事前に済ませて
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
@@ -105,20 +106,20 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 #### トリガーのリスト
 |           ID           | トリガー                 | 実装済 |      ID      | トリガー           | 実装済 |
 | :--------------------: | :----------------------- | :----: | :----------: | :----------------- | :----: |
-|        onClick         | 右クリック               |   ○    |    sneak     | スニーク           |   △    |
-|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   △    |
-|        itemUse         | 使用                     |   ○    |   sneak2s    | 2秒間スニーク      |   △    |
-|        onAttack        | Entityを攻撃             |   ○    |   sneak3s    | 3秒間スニーク      |   △    |
-|    onAttackByMelee     | Entityを近接攻撃         |   ○    |   sneak4s    | 4秒間スニーク      |   △    |
-|  onAttackByProjectile  | Entityを遠距離攻撃       |   ○    |   sneak5s    | 5秒間スニーク      |   △    |
-|        onDamage        | 被ダメージ               |   ○    |   sneak10s   | 10秒間スニーク     |   △    |
-|  onDamageFromExplode   | 被爆発ダメージ           |   ○    |  keepSneak   | 0秒以上スニーク    |   △    |
-|    onDamageFromBurn    | 被延焼ダメージ           |   ○    | keepSneak1s  | 1秒間以上スニーク  |   △    |
-|   onDamageFromEntity   | 被攻撃ダメージ           |   ○    | keepSneak2s  | 2秒間以上スニーク  |   △    |
-|   onDamageFromMelee    | 被近接ダメージ           |   ○    | keepSneak3s  | 3秒間以上スニーク  |   △    |
-| onDamageFromProjectile | 被遠距離ダメージ         |   ○    | keepSneak4s  | 4秒間以上スニーク  |   △    |
-|        onKilled        | Entityを殺害             |   ○    | keepSneak5s  | 5秒間以上スニーク  |   △    |
-|    onKilledByMelee     | Entityを近接攻撃で殺害   |   ○    | keepSneak10s | 10秒間以上スニーク |   △    |
+|        onClick         | 右クリック               |   ○    |    sneak     | スニーク           |   ○    |
+|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   ○    |
+|        itemUse         | 使用                     |   ○    |   sneak2s    | 2秒間スニーク      |   ○    |
+|        onAttack        | Entityを攻撃             |   ○    |   sneak3s    | 3秒間スニーク      |   ○    |
+|    onAttackByMelee     | Entityを近接攻撃         |   ○    |   sneak4s    | 4秒間スニーク      |   ○    |
+|  onAttackByProjectile  | Entityを遠距離攻撃       |   ○    |   sneak5s    | 5秒間スニーク      |   ○    |
+|        onDamage        | 被ダメージ               |   ○    |   sneak10s   | 10秒間スニーク     |   ○    |
+|  onDamageFromExplode   | 被爆発ダメージ           |   ○    |  keepSneak   | 0秒以上スニーク    |   ○    |
+|    onDamageFromBurn    | 被延焼ダメージ           |   ○    | keepSneak1s  | 1秒間以上スニーク  |   ○    |
+|   onDamageFromEntity   | 被攻撃ダメージ           |   ○    | keepSneak2s  | 2秒間以上スニーク  |   ○    |
+|   onDamageFromMelee    | 被近接ダメージ           |   ○    | keepSneak3s  | 3秒間以上スニーク  |   ○    |
+| onDamageFromProjectile | 被遠距離ダメージ         |   ○    | keepSneak4s  | 4秒間以上スニーク  |   ○    |
+|        onKilled        | Entityを殺害             |   ○    | keepSneak5s  | 5秒間以上スニーク  |   ○    |
+|    onKilledByMelee     | Entityを近接攻撃で殺害   |   ○    | keepSneak10s | 10秒間以上スニーク |   ○    |
 |  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   ○    |   passive    | 常時               |   ○    |
 
 
@@ -145,14 +146,14 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 #### AttributeModifiersのUUIDの形式
 `UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね
 
-|   Slot    | SlotNo |
-| :-------: | :----- |
-| mainhand  | 1      |
-|  offhand  | 2      |
-|   feet    | 3      |
-|   legs    | 4      |
-|   chest   | 5      |
-|   head    | 6      |
+|   Slot   | SlotNo |
+| :------: | :----- |
+| mainhand | 1      |
+| offhand  | 2      |
+|   feet   | 3      |
+|   legs   | 4      |
+|  chest   | 5      |
+|   head   | 6      |
 
 例: `'{…,UUID:[I;1,1,164,2],Slot:"offhand"}'`
 
@@ -223,8 +224,44 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
 * -1 -1 ~ 0 0はロードされてるけど描画に影響する物には使わないでね
 
-### 5.1. storage: `asset:context`に入っている情報
-`asset:context Items.…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能です。必要に応じて使用してください。
+### tickをまたぐ処理の実装の仕方
+tickをまたぐ処理を実装したくなることがあると思うんだけど、そういう時は必ず1tickループのscheduleを使用してね
+
+例:
+```mcfunction
+#> asset:sacred_treasure/example/3.main
+#
+# 神器のメイン処理部
+#
+# @within function asset:sacred_treasure/example/2.check_condition
+
+# 基本的な使用時の処理(MP消費や使用回数の処理など)を行う auto/feet/legs/chest/head/mainhand/offhandを記載してね
+    function asset:sacred_treasure/lib/use/auto
+
+# ここから先は神器側の効果の処理を書く
+    summon falling_block ~ ~ ~ {Tags:["example"],BlockState:{Name:"minecraft:smoker",Properties:{lit:"true"}},Time:1}
+# 煙を吐く
+    function asset:sacred_treasure/example/3.main
+```
+
+```mcfunction
+#> asset:sacred_treasure/example/3.1.smoke
+#
+# 煙を吐く
+#
+# @within function
+#   asset:sacred_treasure/example/3.main
+#   asset:sacred_treasure/example/3.1.smoke
+
+# 喫煙者から煙を吐く
+    execute as @e[type=falling_block,tag=example] at @s run particle smoke ~ ~ ~ 1 1 1 0.5 50
+# 次tickの予約 //limit=1を付けることでif entityは軽量化が可能
+    execute if entity @e[type=falling_block,tag=example,limit=1] run schedule function asset:sacred_treasure/example/3.1.smoke 1t
+```
+
+
+### storage: `asset:context`に入っている情報
+`asset:context Items.…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能だよ、必要に応じて使用してね。
 ```
 asset:context
 ├ id
@@ -248,7 +285,7 @@ asset:context
 └ Inventory : Readonly Item[]
 ```
 
-### 5.2. テスト方法
+### テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
 
 1. `function player_manager:believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
@@ -257,22 +294,22 @@ asset:context
 
 1. 本来の方法で神器を使ってね。
 
-### 5.3. 対象に～する
+### 対象に～する
 [API](api)のページを参照してね。
 
-### 5.4. いろいろ作りたくない！ coreになんかないの？
+### いろいろ作りたくない！ coreになんかないの？
 [Libraries](libraries)のページを参照してみてね。無かったらちぇんにメンション飛ばしてくれたら実装するかも。
 
 ## 6. Q & A
-### 6.1. Q. 神器が動かないんだけど:anger:
+### Q. 神器が動かないんだけど:anger:
 A. いろいろな理由があるけど、とりあえずgame outputを確認してみて
 
 game outputはランチャーの設定から`ゲーム開始時に出力ログを開く(en: Open output log when games start)`にチェックをつけることで確認できるよ。
 
-エラーが出てたらそれの通りに従ってみてね。エラーの意味が分からないときはちぇんにメンション飛ばして聞いてみてね。
+エラーが出てたらそれの通りに従ってみてね。エラーが出てなかったり、エラーの意味が分からないときはちぇんにメンション飛ばして聞いてみてね。
 
-### 6.2. Q. GitEmojiの使い方わからない><
+### Q. GitEmojiの使い方わからない><
 A. PullRequestをmasterにmergeするときにこっちでつけるから使わなくても大丈夫。
 
-### 6.3. Q. 情報が足りないんだけど:anger:
+### Q. 情報が足りないんだけど:anger:
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。
