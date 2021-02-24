@@ -124,7 +124,7 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 Work In Progress...
 
 ## MotionLib
-実行Entity(type=!player)の視点方向に$VectorMagnitude*0.01Block分のMotionを付与します
+実行Entity(type=!player)の視点方向に$VectorMagnitude*0.01Block分のMotionを付与します。    
 at,rotatedと併用してください
 
 #### 使い方
