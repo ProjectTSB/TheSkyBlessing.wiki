@@ -14,10 +14,11 @@
 - [死亡チェックpredicate](#死亡チェックpredicate)
     - [使い方](#使い方-4)
     - [例](#例-4)
-- [天候チェックpredicate](#天候チェックpredicate)
+- [天候チェックpredicates](#天候チェックpredicates)
     - [使い方](#使い方-5)
     - [例](#例-5)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
+
 - [MotionLib](#MotionLib)
     - [使い方](#使い方-6)
     - [例](#例-6)
@@ -107,7 +108,7 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
     execute as @a[predicate=!lib:is_death] run say alive!
 ```
 
-## 天候チェックpredicate
+## 天候チェックpredicates
 天候が指定した天候の場合trueを返すpredicateです。
 
 #### 使い方
