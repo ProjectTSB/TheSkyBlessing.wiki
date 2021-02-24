@@ -98,7 +98,7 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 #### 使い方
 `execute if predicate lib:is_death`
 
-`@a[predicate=lib:is_death`
+`@a[predicate=lib:is_death]`
 
 #### 例
 ```mcfunction
