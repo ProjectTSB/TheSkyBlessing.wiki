@@ -18,6 +18,9 @@
     - [使い方](#使い方-5)
     - [例](#例-5)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
+- [MotionLib](#MotionLib)
+    - [使い方](#使い方-6)
+    - [例](#例-6)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -118,3 +121,21 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 
 ## ディメンションチェックpredicate
 Work In Progress...
+
+## MotionLib
+実行Entity(type=!player)の視点方向に$VectorMagnitude*0.01Block分のMotionを付与します
+at,rotatedと併用してください
+
+#### 使い方
+`function lib:motion/`
+
+#### 例
+```mcfunction
+# 5m以内のEntityに1Blcok分の視点方向のMotionをかけるコマンド
+    scoreboard players set $VectorMagnitude 100
+    execute as @e[type=!player,distance=..5] at @s run function lib:motion/
+
+# 5m以内のEntityが自分めがけて飛んでくるコマンド
+    scoreboard players set $VectorMagnitude 500
+    execute as @e[type=!player,distance=..5] at @s facing entity @p feet run function lib:motion/
+```
