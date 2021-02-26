@@ -162,7 +162,7 @@ $ git config --global user.email <メールアドレス>
 
    ![image](https://user-images.githubusercontent.com/46134240/99545777-16243800-29f9-11eb-8505-1e919c2234ca.png)
 
-1. プルリクエストが`Change Required`の状態になることがあるよ
+1. プルリクエストが`Changes Requested`の状態になることがあるよ
 
    これはそのプルリクエストでの変更に問題があるから修正してねって状態だよ 問題点は列挙されてると思うからそれに沿って修正してね
 
