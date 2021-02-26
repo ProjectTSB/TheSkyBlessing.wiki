@@ -95,8 +95,6 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 # 引数の設定
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
-# 補正function
-    function lib:damage/modifier
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/simple
 # リセット
