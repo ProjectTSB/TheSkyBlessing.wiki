@@ -1,39 +1,28 @@
-- [OnGround](#onground)
-    - [例](#例)
-- [未実装の仲間用タグ](#未実装の仲間用タグ)
-    - [例](#例-1)
-- [未実装の敵用タグ](#未実装の敵用タグ)
-    - [例](#例-2)
+- [Friend](#friend)
+- [Enemy](#enemy)
+  - [Enemy.Boss](#enemyboss)
+- [Projectile](#projectile)
+- [Npc](#npc)
+- [Object](#object)
 
-## OnGround
-ブロックの上に立っているプレイヤーに付与されるタグです。
+## Friend
+味方Entityに付与されるtagです。
 
-プレイヤー以外のEntityには付与されないので注意。
 
-#### 例
-```mcfunction
-# 地面に立っているプレイヤーとして"Stand!"と出力する
-    execute as @a[tag=OnGround] run say Stand!
-```
+## Enemy
+敵対Entityに付与されるtagです。
 
-## 未実装の仲間用タグ
-このタグを付与されているEntityは仲間として扱われます。
+### Enemy.Boss
+敵対Entityの中でも強力な敵対存在に付与されるtagです。
 
-範囲攻撃に巻き込みたくないEntityなどを作りたい際に使用します。
 
-#### 例
-```mcfunction
-# 10ブロック以内の仲間扱いEntityとして"Friend!"と出力
-    execute at @a as @e[tag=未実装の仲間用タグ,distance=..10] run say Friend!
-```
+## Projectile
+飛翔体等のEntityに付与されるtagです。
 
-## 未実装の敵用タグ
-このタグを付与されているEntityは敵として扱われます。
 
-本来敵対Entityではないもの(armor_standなど)を敵として使いたい際に使用します。
+## Npc
+村人等のEntityに付与されるtagです。
 
-#### 例
-```mcfunction
-# 10ブロック以内の敵扱いEntityとして"Enemy!"と出力
-    execute at @a as @e[tag=未実装の敵用タグ,distance=..10] run say Enemy!
-```
+
+## Object
+装飾等のEntityに付与されるtagです。

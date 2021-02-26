@@ -1,14 +1,15 @@
-### 開発者向け情報
-* [Home](Home)
----
+## [開発者向け情報](Home)
+### How-to
 * [Gitの基本的な使い方](How-to-use-Git)
   * [Github TIPS](TSB-GitHub-TIPS)
 * [神器の作り方](create-sacred-treasure)
 * Mobの作り方(開発中)
 ---
+### Document
+#### 一般的な情報
+* [Tag](tags)
 * [API](api)
 * [ライブラリ](libraries)
----
 * [コーディング規則](convetion)
----
+#### 高度な情報
 * [EntityStorageの構造について](EntityStorageStructure)
