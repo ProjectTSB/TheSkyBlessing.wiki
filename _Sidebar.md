@@ -1,5 +1,5 @@
 ## [開発者向け情報](Home)
-### How-to
+### How to
 * [Gitの基本的な使い方](How-to-use-Git)
   * [Github TIPS](TSB-GitHub-TIPS)
 * [神器の作り方](create-sacred-treasure)
