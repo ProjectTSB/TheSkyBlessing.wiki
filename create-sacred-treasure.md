@@ -160,11 +160,11 @@ AttackInfoに下の順番のComponentを設定してね
 |  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                 |       `0b`           |
 
 例: 
-    `'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'
+固定100ダメージの火属性魔法非貫通ダメージ：`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`
 
-    '{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'
+`12.31~31.27`の火・水属性魔法貫通ダメージ： `'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`
 
-    '{Damage:["5","∞"],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`
+`5 ~ ∞`の火・雷属性魔法貫通ダメージ：    `'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
 
 
 #### AttributeModifiersのUUIDの形式
