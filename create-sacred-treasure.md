@@ -152,12 +152,13 @@ AttackInfoに下の順番のComponentを設定してね
 
 それぞれの説明だよ
 
-|      設定     |       型      |                                        説明                                       |     未設定時の値    |
+|      設定     |       型      |                                        説明                                        |     未設定時の値     |
 | :-----------: | :-----------: | :-------------------------------------------------------------------------------: | :-----------------: |
-|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね      |       `"???"`        |
-|  AttackType   |      List     | AttackType<br>`[Physical,Magic]`のListにしてね                                    |     `[Physical]`     |
-|  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                          |      `[None]`        |
-|  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                 |       `0b`           |
+|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね<br>
+                                  この時注意なんだけど、<br>Listを使うときはList内の型をそろえてね                       |       `"???"`       |
+|  AttackType   |      List     | AttackType<br>`[Physical,Magic]`のListにしてね                                     |     `[Physical]`     |
+|  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                           |      `[None]`        |
+|  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                     |       `0b`           |
 
 例: 
 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
