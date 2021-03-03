@@ -159,7 +159,8 @@ AttackInfoに下の順番のComponentを設定してね
 |  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                          |      `[None]`        |
 |  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                 |       `0b`           |
 
-例: `'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'
+例: 
+    `'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'
 
     '{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'
 
