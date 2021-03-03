@@ -6,6 +6,7 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
+    - [攻撃情報のComponentの形式](#攻撃情報のComponentの書式)
     - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
@@ -143,6 +144,27 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 ブロック: `{"translate":"block.minecraft.<itemID>"}`
 
 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
+
+#### 攻撃情報のComponentの形式
+AttackInfoに下の順番のComponentを設定してね
+
+`{Damage,AttackType,ElementType,BypassResist}`
+
+それぞれの説明だよ
+
+|      設定     |       型      |                                        説明                                       |     未設定時の値    |
+| :-----------: | :-----------: | :-------------------------------------------------------------------------------: | :-----------------: |
+|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね      |       `"???"`        |
+|  AttackType   |      List     | AttackType<br>`[Physical,Magic]`のListにしてね                                    |     `[Physical]`     |
+|  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                          |      `[None]`        |
+|  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                 |       `0b`           |
+
+例: `'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`
+
+    `'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`
+
+    `'{Damage:["5","∞"],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`
+
 
 #### AttributeModifiersのUUIDの形式
 `UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね
