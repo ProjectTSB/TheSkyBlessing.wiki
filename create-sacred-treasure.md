@@ -6,7 +6,7 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
-    - [攻撃情報のComponentの形式](#攻撃情報のComponentの書式)
+    - [攻撃情報のComponentの書式](#攻撃情報のComponentの書式)
     - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
@@ -145,7 +145,7 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 
 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
 
-#### 攻撃情報のComponentの形式
+#### 攻撃情報のComponentの書式
 AttackInfoに下の順番のComponentを設定してね
 
 `{Damage,AttackType,ElementType,BypassResist}`
