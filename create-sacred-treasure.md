@@ -154,8 +154,7 @@ AttackInfoに下の順番のComponentを設定してね
 
 |      設定     |       型      |                                        説明                                        |     未設定時の値     |
 | :-----------: | :-----------: | :-------------------------------------------------------------------------------: | :-----------------: |
-|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね<br>
-                                  この時注意なんだけど、<br>Listを使うときはList内の型をそろえてね                       |       `"???"`       |
+|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね<br>この時注意なんだけど、<br>Listを使うときはList内の型をそろえてね                       |       `"???"`       |
 |  AttackType   |      List     | AttackType<br>`[Physical,Magic]`のListにしてね                                     |     `[Physical]`     |
 |  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                           |      `[None]`        |
 |  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                     |       `0b`           |
