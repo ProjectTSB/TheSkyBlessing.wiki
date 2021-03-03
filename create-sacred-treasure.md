@@ -162,9 +162,9 @@ AttackInfoに下の順番のComponentを設定してね
 例: 
 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
 
-`12.31~31.27`の火・水属性魔法貫通ダメージ：<br>`'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`<br>
+範囲12.31~31.27の火・水属性魔法貫通ダメージ：<br>`'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`<br>
 
-`5 ~ ∞`の火・雷属性魔法貫通ダメージ：<br>`'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
+範囲5 ~ ∞の火・雷属性魔法貫通ダメージ：<br>`'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
 
 
 
