@@ -75,7 +75,7 @@
 |      Slot       |   ○   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                     |
 |     Trigger     |   ○   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                  |
 |   Condition     |   ×   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                      |
-|   AttackInfo    |   ×   |       Component        | 攻撃に関する情報                                                                            | `… value {Damage:[0,1],AttackType:[Physical],ElementType:[Water],BypassResist:1b}                                        |
+|   AttackInfo    |   ×   |       Component        | 攻撃に関する情報                                                                            | `… value {Damage:[0,1],AttackType:[Physical],ElementType:[Water],BypassResist:1b}`                                        |
 |     MPCost      |   ○   |        Integer         | MP消費量                                                                                   | `… value 10`                                                         |
 |    MPRequire    |   ×   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                         |
 |  LocalCooldown  |   ×   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                         |
