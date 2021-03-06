@@ -11,9 +11,6 @@
 - [攻撃先Entity探索実装](#攻撃先entity探索実装)
   - [使い方](#使い方-3)
   - [例](#例-3)
-- [死亡チェックpredicate](#死亡チェックpredicate)
-    - [使い方](#使い方-4)
-    - [例](#例-4)
 - [天候チェックpredicates](#天候チェックpredicates)
     - [使い方](#使い方-5)
     - [例](#例-5)
@@ -92,22 +89,6 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 # 攻撃してEntityが「hurt!」と出力するコマンド
     execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity run say hurt!
 ```
-
-## 死亡チェックpredicate
-対象のプレイヤーが死亡中の場合trueを返すpredicateです。
-
-#### 使い方
-`execute if predicate lib:is_death`
-
-`@a[predicate=lib:is_death]`
-
-#### 例
-```mcfunction
-# 生存者のみが「alive!」と出力するコマンド
-    execute as @a unless predicate lib:is_death run say alive!
-    execute as @a[predicate=!lib:is_death] run say alive!
-```
-
 ## 天候チェックpredicates
 天候が指定した天候の場合trueを返すpredicateです。
 
