@@ -4,6 +4,7 @@
 - [Projectile](#projectile)
 - [Npc](#npc)
 - [Object](#object)
+- [Death](#death)
 
 ## Friend
 味方Entityに付与されるtagです。
@@ -11,6 +12,7 @@
 
 ## Enemy
 敵対Entityに付与されるtagです。
+
 
 ### Enemy.Boss
 敵対Entityの中でも強力な敵対存在に付与されるtagです。
@@ -26,3 +28,7 @@
 
 ## Object
 装飾等のEntityに付与されるtagです。
+
+
+## Death
+死亡中のプレイヤーに付与されるtagです。
