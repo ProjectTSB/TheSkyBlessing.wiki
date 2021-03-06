@@ -1,45 +1,37 @@
 - [DamageAPI](#damageapi)
-  - [非軽減貫通ダメージ](#非軽減貫通ダメージ)
-    - [引数](#引数)
-    - [例](#例)
-  - [軽減貫通ダメージ](#軽減貫通ダメージ)
+  - [引数](#引数)
+  - [補正functionについて](#補正functionについて)
+  - [例](#例)
+- [HealAPI](#healapi)
     - [引数](#引数-1)
     - [例](#例-1)
-- [HealAPI](#healapi)
-    - [引数](#引数-2)
-    - [例](#例-2)
 - [MPAPI](#mpapi)
   - [MP増減](#mp増減)
+    - [引数](#引数-2)
+    - [例](#例-2)
+  - [MP設定](#mp設定)
     - [引数](#引数-3)
     - [例](#例-3)
-  - [MP設定](#mp設定)
-    - [引数](#引数-4)
-    - [例](#例-4)
   - [MPチェック](#mpチェック)
-    - [引数](#引数-5)
+    - [引数](#引数-4)
     - [返り値](#返り値)
-    - [例](#例-5)
+    - [例](#例-4)
   - [MP取得](#mp取得)
-    - [引数](#引数-6)
+    - [引数](#引数-5)
     - [返り値](#返り値-1)
-    - [例](#例-6)
+    - [例](#例-5)
   - [MP最大値取得](#mp最大値取得)
-    - [引数](#引数-7)
+    - [引数](#引数-6)
     - [返り値](#返り値-2)
-    - [例](#例-7)
+    - [例](#例-6)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
-実行者のエンティティにダメージを与えます。
-
-実行者はHealthを持つEntityである必要があります。
-
+実行者のエンティティにダメージを与えます。  
+実行者はHealthを持つEntityである必要があります。  
 固定ダメージでない場合は、補正function(`lib:damage/modifier`)を実行すること
 
-### 非軽減貫通ダメージ
-防具や属性耐性、エフェクトで軽減されるダメージを与えます。
-
-#### 引数
+### 引数
 | 要求データ               | 必須  | 型                                      | 説明                            | デフォルト |
 | :----------------------- | :---: | :-------------------------------------- | :------------------------------ | :--------: |
 | 実行者                   |   o   | Entity                                  | ダメージを与える対象            |     -      |
@@ -47,14 +39,18 @@
 | Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              |     -      |
 | Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              |  `"None"`  |
 | Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  |   false    |
-| Argument.BypassArmor     |   x   | boolean                                 | 防御力/防具強度を無視するか否か |   false    |
-| Argument.BypassResist    |   x   | boolean                                 | 耐性エフェクトを無視するか否か  |   false    |
+| Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か  |   false    |
 
-Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
-
+Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
 
-#### 例
+### 補正functionについて
+補正function(`lib:damage/modifier`)を実行することで、実行者の信仰等による自身のダメージ補正値をArgument.Damageに適用するよ。  
+通常はダメージを与える場合はこれを使用するんだけど、必ず決まったダメージを与えたい場合とかは実行者の補正値を適用してしまうとダメージ量が増減してしまうので、使用しないようにしてね。
+
+### 例
+
+範囲5Mのゾンビに7.5の魔法・雷属性ダメージを与える
 ```mcfunction
 # 引数の設定 // 慣れている場合はdata mergeを使っても構わない
     # 与えるダメージ = 7.5
@@ -63,12 +59,6 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
         data modify storage lib: Argument.AttackType set value "Magic"
     # 第二属性
         data modify storage lib: Argument.ElementType set value "Thunder"
-    # パーティクルを無効化するか否か
-        data modify storage lib: Argument.DisableParticle set value false
-    # 防御力/防具強度を無視するか否か
-        data modify storage lib: Argument.BypassArmor set value false
-    # 耐性エフェクトを無視するか否か
-        data modify storage lib: Argument.BypassResist set value false
 # 補正functionを実行
     function lib:damage/modifier
 # 範囲5m以内のゾンビを対象に
@@ -77,36 +67,45 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
     data remove storage lib: Argument
 ```
 
-### 軽減貫通ダメージ
-軽減されることのないダメージを与えます。
-
-#### 引数
-| 要求データ      | 必須  | 型     | 説明                 |
-| :-------------- | :---: | :----- | :------------------- |
-| 実行者          |   o   | Entity | ダメージを与える対象 |
-| Argument.Damage |   o   | float  | 与えるダメージ       |
-
-Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
-
-リセット方法は例を参照。
-
-#### 例
+範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを与える（信仰等によるダメージ補正あり）
 ```mcfunction
-# 引数の設定
+# 引数の設定 // 慣れている場合はdata mergeを使っても構わない
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
+    # 第一属性
+        data modify storage lib: Argument.AttackType set value "Magic"
+    # 第二属性
+        data modify storage lib: Argument.ElementType set value "Thunder"
+    # 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か
+        data modify storage lib: Argument.BypassResist set value true
+# 補正functionを実行
+    function lib:damage/modifier
 # 範囲5m以内のゾンビを対象に
-    execute as @e[type=zombie,distance=..5] run function lib:damage/simple
+    execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
     data remove storage lib: Argument
 ```
 
+範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを確定で与える
+```mcfunction
+# 引数の設定 // 慣れている場合はdata mergeを使っても構わない
+    # 与えるダメージ = 7.5
+        data modify storage lib: Argument.Damage set value 7.5f
+    # 第一属性
+        data modify storage lib: Argument.AttackType set value "Magic"
+    # 第二属性
+        data modify storage lib: Argument.ElementType set value "Thunder"
+    # 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か
+        data modify storage lib: Argument.BypassResist set value true
+# 範囲5m以内のゾンビを対象に
+    execute as @e[type=zombie,distance=..5] run function lib:damage/
+# リセット
+    data remove storage lib: Argument
+```
 
 ## HealAPI
-実行者のエンティティを回復させます。
-
-実行者はHealthを持つEntityである必要があります。
-
+実行者のエンティティを回復させます。  
+実行者はHealthを持つEntityである必要があります。  
 回復量が固定でない場合は、補正function(`lib:heal/modifier`)を実行すること
 
 #### 引数
@@ -115,8 +114,7 @@ Note: 実装の都合上、function `lib:damage/simple`を呼び出してもArgu
 | 実行者        |   o   | Player | 回復を与える対象 |
 | Argument.Heal |   o   | float  | 回復する量       |
 
-Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。
-
+Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
 
 #### 例
@@ -166,8 +164,7 @@ execute as <selector> run function lib:mp/set
 ```
 
 ### MPチェック
-指定した数値より現在MPが多いか確認します。
-
+指定した数値より現在MPが多いか確認します。  
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
@@ -188,8 +185,7 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 ```
 
 ### MP取得
-MPの現在値を取得します。
-
+MPの現在値を取得します。  
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
@@ -208,8 +204,7 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 ```
 
 ### MP最大値取得
-MPの最大値を取得します。
-
+MPの最大値を取得します。  
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
