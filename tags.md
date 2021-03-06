@@ -5,7 +5,7 @@
 - [Npc](#npc)
 - [Object](#object)
 - [Death](#death)
-- [OnGround](#onhround)
+- [OnGround](#onground)
 
 ## Friend
 味方Entityに付与されるtagです。
