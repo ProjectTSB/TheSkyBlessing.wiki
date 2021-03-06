@@ -5,6 +5,7 @@
 - [Npc](#npc)
 - [Object](#object)
 - [Death](#death)
+- [OnGround](#onhround)
 
 ## Friend
 味方Entityに付与されるtagです。
@@ -32,3 +33,7 @@
 
 ## Death
 死亡中のプレイヤーに付与されるtagです。
+
+## OnGround
+地面にいるプレイヤーに付与されるタグです。
+他のエンティティには付与されません。
