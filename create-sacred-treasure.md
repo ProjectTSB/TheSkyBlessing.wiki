@@ -171,8 +171,10 @@ AttackInfoに下の順番のComponentを設定してね
 #### CoolDownの種類
 見て分かったと思うけど、CoolDownには、LocalCoolDownとSpecialCoolDownがあるんだ。
 それぞれ全く異なる意味合いを持つから注意してね。<br>
-LocalCoolDown: "神器アイテム"が経過時間のデータを持つCoolDown。だから、使ったら、その"神器アイテム"にのみCoolDownがかかるよ。<br>
-SpeacialCoolDown: "ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずCoolDownがかかるよ。<br>
+LocalCoolDown:<br>
+"神器アイテム"が経過時間のデータを持つCoolDown。だから、使ったら、その"神器アイテム"にのみCoolDownがかかるよ。<br><br>
+SpeacialCoolDown:<br>
+"ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずCoolDownがかかるよ。<br>
 
 
 #### AttributeModifiersのUUIDの形式
