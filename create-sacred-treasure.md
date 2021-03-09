@@ -174,7 +174,7 @@ AttackInfoに下の順番のComponentを設定してね
 LocalCoolDown:<br>
 "神器アイテム"が経過時間のデータを持つCoolDown。だから、使ったら、その"神器アイテム"にのみCoolDownがかかるよ。<br><br>
 SpeacialCoolDown:<br>
-"ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずCoolDownがかかるよ。<br>
+"ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずSpecialCoolDownを持つ神器全てにCoolDownがかかるよ。<br>
 
 
 #### AttributeModifiersのUUIDの形式
