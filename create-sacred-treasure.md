@@ -7,6 +7,7 @@
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
     - [攻撃情報のComponentの書式](#攻撃情報のComponentの書式)
+    - [CoolDownの種類](#CoolDownの種類)
     - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
@@ -166,6 +167,12 @@ AttackInfoに下の順番のComponentを設定してね
 
 範囲5 ~ ∞の火・雷属性魔法貫通ダメージ：<br>`'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
 
+
+#### CoolDownの種類
+見て分かったと思うけど、CoolDownには、LocalCoolDownとSpecialCoolDownがあるんだ。
+それぞれ全く異なる意味合いを持つから注意してね。<br>
+LocalCoolDown: "神器アイテム"が経過時間のデータを持つCoolDown。だから、使ったら、その"神器アイテム"にのみCoolDownがかかるよ。<br>
+SpeacialCoolDown: "ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずCoolDownがかかるよ。<br>
 
 
 #### AttributeModifiersのUUIDの形式
