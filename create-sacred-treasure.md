@@ -1,4 +1,4 @@
-- [1. 事前に済ませて](#1-事前に済ませて)
+- [1. 事前に済ませてね](#1-事前に済ませてね)
 - [2. テンプレートを作成する](#2-テンプレートを作成する)
 - [3. 神器の基本情報の設定](#3-神器の基本情報の設定)
     - [SlotIDについて](#slotidについて)
@@ -6,8 +6,8 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
-    - [攻撃情報のComponentの書式](#攻撃情報のComponentの書式)
-    - [CoolDownの種類](#CoolDownの種類)
+    - [攻撃情報のComponentの書式](#攻撃情報のcomponentの書式)
+    - [CoolDownの種類](#cooldownの種類)
     - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
@@ -24,7 +24,7 @@
   - [Q. GitEmojiの使い方わからない><](#q-gitemojiの使い方わからない)
   - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
 
-## 1. 事前に済ませて
+## 1. 事前に済ませてね
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
 * 推奨拡張機能の導入
 
@@ -66,24 +66,24 @@
 
 下記の説明を読みながら11~40行の`… set value ～`の部分を記載してね
 
-|     設定名      | 必須  |       設定する型       | 説明                                                                                       | 例                                                                   |
-| :-------------: | :---: | :--------------------: | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-|       ID        |   ○   |        Integer         | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね                                   | `… value 1`                                                          |
-|      Item       |   ○   |         ItemID         | 元となるアイテムのID                                                                       | `… value "minecraft:glass"`                                          |
-|      Name       |   ○   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ                                                | `… value '{"text":"神器名","color":"green"}'`                        |
-|      Lore       |   ○   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ                                       | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                    |
-|    CostText     |   ×   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照                                         | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'` |
-| RemainingCount  |   ×   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                          |
-|      Slot       |   ○   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                     |
-|     Trigger     |   ○   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                  |
-|   Condition     |   ×   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                      |
-|   AttackInfo    |   ×   |       Component        | 攻撃に関する情報                                                                            | `… value {Damage:[0,1],AttackType:[Physical],ElementType:[Water],BypassResist:1b}`                                        |
-|     MPCost      |   ○   |        Integer         | MP消費量                                                                                   | `… value 10`                                                         |
-|    MPRequire    |   ×   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                         |
-|  LocalCooldown  |   ×   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                         |
-| SpecialCooldown |   ×   |        Integer         | 特殊クールダウン<br>これが設定されいる神器は共通のクールダウンを持つよ<br>tickで指定してね | `… value 20`                                                         |
-|   CanUsedGod    |   ○   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照                                         | `… value ["Flora","Nyaptov","Wi-ki"]`                                |
-|    CustomNBT    |   ×   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`             |
+|     設定名      | 必須  |       設定する型       | 説明                                                                                       | 例                                                                                 |
+| :-------------: | :---: | :--------------------: | :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
+|       ID        |   ○   |        Integer         | 神器のID<br>スプレッドシートのID欄の物をそのまま入れてね                                   | `… value 1`                                                                        |
+|      Item       |   ○   |         ItemID         | 元となるアイテムのID                                                                       | `… value "minecraft:glass"`                                                        |
+|      Name       |   ○   |     TextComponent      | 神器の名前<br>defaultでitalicは設定されるよ                                                | `… value '{"text":"神器名","color":"green"}'`                                      |
+|      Lore       |   ○   |    TextComponent[]     | 神器の説明文<br>defaultでitalicとcolorは設定されるよ                                       | `… value ['{"text":"1行目"}','{"text":"2行目"}']`                                  |
+|    CostText     |   ×   |     TextComponent      | 消費アイテムに関する説明<br>表記については下記参照                                         | `… value '[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`               |
+| RemainingCount  |   ×   |        Integer         | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                                        |
+|      Slot       |   ○   |    String(下記参照)    | 発動する際のスロット<br>記述はSlotIDについて参照                                           | `… value "auto"`                                                                   |
+|     Trigger     |   ○   |    String(下記参照)    | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                                |
+|    Condition    |   ×   |     TextComponent      | 発動する条件                                                                               | `… value '{"text":"スニーク"}'`                                                    |
+|   AttackInfo    |   ×   |       Component        | 攻撃に関する情報                                                                           | `… value {Damage:[0,1],AttackType:[Physical],ElementType:[Water],BypassResist:1b}` |
+|     MPCost      |   ○   |        Integer         | MP消費量                                                                                   | `… value 10`                                                                       |
+|    MPRequire    |   ×   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                                       |
+|  LocalCooldown  |   ×   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                                       |
+| SpecialCooldown |   ×   |        Integer         | 特殊クールダウン<br>これが設定されいる神器は共通のクールダウンを持つよ<br>tickで指定してね | `… value 20`                                                                       |
+|   CanUsedGod    |   ○   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照                                         | `… value ["Flora","Nyaptov","Wi-ki"]`                                              |
+|    CustomNBT    |   ×   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`                           |
 
 #### SlotIDについて
 他の場所でも使われるけどIDはこの6つのみだよ
@@ -136,8 +136,7 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 |  Rumor  | ルーモア   |
 
 #### 消費アイテムに関する説明の形式
-`アイテム x個数`の形式で書いてね
-
+`アイテム x個数`の形式で書いてね  
 要求するアイテムがバニラアイテムの場合、translateを使って記載してね
 
 アイテム: `{"translate":"item.minecraft.<itemID>"}`
@@ -153,12 +152,12 @@ AttackInfoに下の順番のComponentを設定してね
 
 それぞれの説明だよ
 
-|      設定     |       型      |                                        説明                                        |     未設定時の値     |
-| :-----------: | :-----------: | :-------------------------------------------------------------------------------: | :-----------------: |
-|     Damage    | Literal/List  | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>[最小/最大]のListにしてね<br>この時注意なんだけど、<br>Listを使うときはList内の型をそろえてね                       |       `"???"`       |
-|  AttackType   |      List     | AttackType<br>`[Physical,Magic]`のListにしてね                                     |     `[Physical]`     |
-|  ElementType  |      List     | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                           |      `[None]`        |
-|  BypassResist |    Boolean    | 防御を貫通するかだよ<br>`<1b/true>`戦争を避けたいなら`1b`にしてね                     |       `0b`           |
+|     設定     |             型             | 説明                                                                                                                         | 未設定時の値 |
+| :----------: | :------------------------: | :--------------------------------------------------------------------------------------------------------------------------- | :----------- |
+|    Damage    | Literal/[Literal, Literal] | ダメージ量<br>そのまま値(文字列も可)を入れるか<br>`[<最小>, <最大>]`のListにしてね<br>Listを使う場合はList内の型をそろえてね | `"???"`      |
+|  AttackType  |          String[]          | AttackType<br>`[Physical,Magic]`のListにしてね                                                                               | `[Physical]` |
+| ElementType  |          String[]          | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                                                                     | `[None]`     |
+| BypassResist |          Boolean           | 防御を貫通するか否か                                                                                                         | `0b`         |
 
 例: 
 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
@@ -169,13 +168,12 @@ AttackInfoに下の順番のComponentを設定してね
 
 
 #### CoolDownの種類
-見て分かったと思うけど、CoolDownには、LocalCoolDownとSpecialCoolDownがあるんだ。
-それぞれ全く異なる意味合いを持つから注意してね。<br>
-LocalCoolDown:<br>
-"神器アイテム"が経過時間のデータを持つCoolDown。だから、使ったら、その"神器アイテム"にのみCoolDownがかかるよ。<br><br>
-SpeacialCoolDown:<br>
-"ワールド"が経過時間のデータを持つCoolDown。だから、使ったら、そのワールド全体で神器の種類を問わずSpecialCoolDownを持つ神器全てにCoolDownがかかるよ。<br>
+神器の発動間隔を制御できるクールダウンにはLocalCoolDownとSpecialCoolDownがあるよ。  
 
+* LocalCoolDown  
+  そのアイテムにのみCoolDownがかかるよ。
+* SpeacialCoolDown  
+  そのワールド全体でSpecialCoolDownを持つ神器全てにCoolDownがかかるよ。
 
 #### AttributeModifiersのUUIDの形式
 `UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね
@@ -244,13 +242,18 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
   ※最後にresetを必ずしてね
 
-* tickを跨ぐスコアを使いたい場合はテンプレート生成時に`神器/テンプレート: 初期化処理`を選択してスコアボードを追加してね
-
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
 
   衝突防止のために神器IDを最初のcompoundを使ってね(e.g. `data get storage asset:temp <神器ID>.foo.bar`)
 
   ※これも最後にremoveを必ずしてね
+
+* tickを跨ぐスコアを使いたい場合はテンプレート生成時に`神器/テンプレート: 初期化処理`を選択してスコアボードを追加してね
+
+* その神器固有で使うtag、スコア、score_holderはtickをまたぐ際は必ず`神器IDを64進数に変換した値.任意の命名`にしてね  
+  64進数への変換は[ここ](https://www.muryou-tools.com/sinsuu-change.php)とかで可能だよ
+
+  例：神器IDが78の神器で使うtagの場合、`1e.~~`と言ったtagの命名をする
 
 * 何らかの要因でforceloadチャンクを利用したい場合、10000 2 10000 ~ 10016 255 10016の範囲を使ってね。
 

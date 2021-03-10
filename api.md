@@ -24,6 +24,11 @@
     - [引数](#引数-6)
     - [返り値](#返り値-2)
     - [例](#例-6)
+- [データ取得API](#データ取得api)
+    - [対応するNBT](#対応するnbt)
+    - [引数](#引数-7)
+    - [返り値](#返り値-3)
+    - [例](#例-7)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
@@ -32,27 +37,27 @@
 固定ダメージでない場合は、補正function(`lib:damage/modifier`)を実行すること
 
 ### 引数
-| 要求データ               | 必須  | 型                                      | 説明                            | デフォルト |
-| :----------------------- | :---: | :-------------------------------------- | :------------------------------ | :--------: |
-| 実行者                   |   o   | Entity                                  | ダメージを与える対象            |     -      |
-| Argument.Damage          |   o   | float                                   | 与えるダメージ                  |     -      |
-| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性              |     -      |
-| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性              |  `"None"`  |
-| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か  |   false    |
-| Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か  |   false    |
+| 要求データ               | 必須  | 型                                      | 説明                                                      | デフォルト |
+| :----------------------- | :---: | :-------------------------------------- | :-------------------------------------------------------- | :--------: |
+| 実行者                   |   o   | Entity                                  | ダメージを与える対象                                      |     -      |
+| Argument.Damage          |   o   | float                                   | 与えるダメージ                                            |     -      |
+| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性                                        |     -      |
+| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性                                        |  `"None"`  |
+| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か                            |   false    |
+| Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か |   false    |
 
 Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
 
 ### 補正functionについて
-補正function(`lib:damage/modifier`)を実行することで、実行者の信仰等による自身のダメージ補正値をArgument.Damageに適用するよ。  
-通常はダメージを与える場合はこれを使用するんだけど、必ず決まったダメージを与えたい場合とかは実行者の補正値を適用してしまうとダメージ量が増減してしまうので、使用しないようにしてね。基本的には1回の実行で十分だよ。これを実行すると、引数のDamageの値が変わるから、一回補正を掛けた後に異なる数値のダメージを再度与えたかったらDamageを再設定&補正functionを実行してね。
+補正function(`lib:damage/modifier`)を実行することで、信仰等の自身のダメージ補正値をArgument.Damageに適用するよ。  
+通常はダメージを与える場合はこれを使用するんだけど、必ず決まったダメージを与えたい場合とかは実行者の補正値を適用すると増減するから使用しないようにしてね。  
+これを実行すると、引数のDamageの値が変わるから、一回補正を掛けた後に異なる数値や属性のダメージを再度与える場合はDamageを再設定&補正functionを実行してね。
 
 ### 例
-
 範囲5Mのゾンビに7.5の魔法・雷属性ダメージを与える
 ```mcfunction
-# 引数の設定 // 慣れている場合はdata mergeを使っても構わない
+# 引数の設定
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
     # 第一属性
@@ -69,7 +74,7 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 
 範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを与える（信仰等によるダメージ補正あり）
 ```mcfunction
-# 引数の設定 // 慣れている場合はdata mergeを使っても構わない
+# 引数の設定
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
     # 第一属性
@@ -88,7 +93,7 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 
 範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを確定で与える
 ```mcfunction
-# 引数の設定 // 慣れている場合はdata mergeを使っても構わない
+# 引数の設定
     # 与えるダメージ = 7.5
         data modify storage lib: Argument.Damage set value 7.5f
     # 第一属性
@@ -114,7 +119,7 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 | 実行者        |   o   | Player | 回復を与える対象 |
 | Argument.Heal |   o   | float  | 回復する量       |
 
-Note: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
+注: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
 
 #### 例
@@ -164,7 +169,8 @@ execute as <selector> run function lib:mp/set
 ```
 
 ### MPチェック
-指定した数値より現在MPが多いか確認します。  
+指定した数値より現在MPが多いか確認します。
+
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
@@ -185,7 +191,8 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 ```
 
 ### MP取得
-MPの現在値を取得します。  
+MPの現在値を取得します。
+
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
@@ -204,7 +211,8 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 ```
 
 ### MP最大値取得
-MPの最大値を取得します。  
+MPの最大値を取得します。
+
 注: このライブラリはもやんのせいでfunction内以外から実行すると成功し続けます。function内で実行する分には問題ないからバグ報告しないでね☆
 
 #### 引数
@@ -222,6 +230,88 @@ MPの最大値を取得します。
 execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/get_max
 ```
 
+
+## データ取得API
+実行者のデータを軽量に取得し、storageに代入します。
+
+#### 対応するNBT
+* id
+* Pos
+* Motion
+* Rotation
+* fallDistance
+* Fire
+* Air
+* OnGround
+* NoGravity
+* Invulnerable
+* PortalCooldown
+* UUID
+* CustomName
+* CustomNameVisible
+* Silent
+* Passengers
+* Glowing
+* Tags
+* Health
+* AbsorptionAmount
+* HurtTime
+* DeathTime
+* FallFlying
+* SleepingX
+* SleepingY
+* SleepingZ
+* Brain
+* Attributes
+* ActiveEffects
+* NoAI
+* Team
+* DataVersion
+* Dimension
+* playerGameType
+* previousPlayerGameType
+* Score
+* SlectedItemSlot
+* SlectedItem
+* SpawnX
+* SpawnY
+* SpawnZ
+* SpawnForced
+* SleepTimer
+* foodLevel
+* foodExhaustionLevel
+* foodSaturationLevel
+* foodTickTimer
+* XpLevel
+* XpP
+* XpTotal
+* XpSeed
+* Inventory
+* EnderItems
+* abilities
+* enteredNetherPosition
+* RootVehicle
+* ShoulderEntityLeft
+* ShoulderEntityRight
+* seenCredits
+* recipeBook
+#### 引数
+| 要求データ | 必須  | 型     | 説明                 |
+| :--------- | :---: | :----- | :------------------- |
+| 実行者     |   o   | Player | データを取得する対象 |
+
+#### 返り値
+| データ          | 想定される値 | 型      | 説明             |
+| :-------------- | :----------: | :------ | :--------------- |
+| api: <データ名> |      -       | storage | 対象のMPの最大値 |
+
+#### 例
+```mcfunction
+# データ取得
+    function api:data_get/health
+# 実行者のHealthがapi: Healthに入ってるので出力する
+    tellraw @a {"storage":"api:","nbt":"Health"}
+```
 
 ## EntityLinkAPI
 Work In Progress...
