@@ -47,10 +47,6 @@
 
 * CustomNBT, teamの命名にはPascalCaseを使用してね
 
-* 神器でobject, tag, score_holderを定義する際はほかの神器と干渉しないように、名前の先頭に`神器IDを64進数に変換した値.`をつけてね  
-神器IDが123の場合：123の64進数 = 1Xなので、`1X.Owner`や`1X.Hit`などの命名にする  
-64進数への変換は[ここ](https://www.muryou-tools.com/sinsuu-change.php)でできるよ
-
 ### 1.3. コメント規則
 * 簡潔でも良いから各所にコメントを記載してね
 
