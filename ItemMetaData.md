@@ -4,7 +4,7 @@
 
 ## 使い方
 アイテムに付与することでそのアイテムに様々な効果を付与させることができます。  
-`tag:{TSB:{ItemMetaData["Key"]}}`に付与できます。
+`tag:{TSB:{ItemMetaData["付与するItemMetaData"]}}`に付与できます。
 
 
 ## BanEntityConditionItem
