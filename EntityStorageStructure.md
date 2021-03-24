@@ -2,11 +2,12 @@
 ```
 root : entity
 └ MobData : Compound
-  ├ PhysicalDEF : int
-  ├ MagicDEF : int
-  ├ FireDEF : int
-  ├ WaterDEF : int
-  └ ThunderDEF : int
+  └ DEF
+    ├ Physical : int
+    ├ Magic : int
+    ├ Fire : int
+    ├ Water : int
+    └ Thunder : int
 
 root : player
 ├ Name : String
