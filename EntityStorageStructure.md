@@ -2,7 +2,7 @@
 ```
 root : entity
 └ MobData : Compound
-  └ DEF
+  └ DEF : Compound
     ├ Physical : int
     ├ Magic : int
     ├ Fire : int
