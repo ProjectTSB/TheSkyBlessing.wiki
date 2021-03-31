@@ -6,7 +6,7 @@
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
-    - [攻撃情報のComponentの書式](#攻撃情報のcomponentの書式)
+    - [攻撃情報の書式](#攻撃情報の書式)
     - [CoolDownの種類](#cooldownの種類)
     - [AttributeModifiersのUUIDの形式](#attributemodifiersのuuidの形式)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
@@ -145,10 +145,10 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 
 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
 
-#### 攻撃情報のComponentの書式
-AttackInfoに下の順番のComponentを設定してね
+#### 攻撃情報の書式
+AttackInfoに下の要素を任意で設定してね
 
-`{Damage,AttackType,ElementType,BypassResist}`
+以下のうち1つでも設定されていたら残りは初期値が設定されるよ
 
 それぞれの説明だよ
 
@@ -158,6 +158,9 @@ AttackInfoに下の順番のComponentを設定してね
 |  AttackType  |          String[]          | AttackType<br>`[Physical,Magic]`のListにしてね                                                                               | `[Physical]` |
 | ElementType  |          String[]          | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                                                                     | `[None]`     |
 | BypassResist |          Boolean           | 防御を貫通するか否か                                                                                                         | `0b`         |
+| IsRangeAttack|          String            | 範囲攻撃/単体攻撃の種類<br>'never','probability','condition','every'<br>のいずれかを設定してね、それぞれ<br>
+                                              単体,確率範囲,条件範囲,常時範囲をしめすよ
+| `secret`(範囲-不明 と表示)    |
 
 例: 
 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
