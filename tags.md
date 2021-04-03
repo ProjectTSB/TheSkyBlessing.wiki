@@ -18,10 +18,15 @@
 ### Enemy.Boss
 敵対Entityの中でも強力な敵対存在に付与されるtagです。
 
+#### 必須タグ
+* [Enemy](#Enemy)
+
 
 ## Projectile
 飛翔体等のEntityに付与されるtagです。
 
+#### 必須タグ
+* [Friend](#Friend) / [Enemy](#Enemy)
 
 ## Npc
 村人等のEntityに付与されるtagです。
