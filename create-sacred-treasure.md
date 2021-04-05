@@ -86,7 +86,7 @@
 |    CustomNBT    |   ×   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`                           |
 
 #### SlotIDについて
-他の場所でも使われるけどIDはこの6つのみだよ
+他の場所でも使われるけどIDはこの9つのみだよ
 |    ID     | 対応する場所 |
 | :-------: | :----------: |
 | mainhand  | メインハンド |
