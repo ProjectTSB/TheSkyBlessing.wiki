@@ -3,7 +3,7 @@
 * [Gitの基本的な使い方](How-to-use-Git)
   * [Github TIPS](TSB-GitHub-TIPS)
 * [神器の作り方](create-sacred-treasure)
-* Mobの作り方(開発中)
+* [Mobの作り方](create-mob)
 ---
 ### Document
 #### 一般的な情報
