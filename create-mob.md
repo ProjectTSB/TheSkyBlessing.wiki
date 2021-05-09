@@ -7,7 +7,7 @@
 * 推奨拡張機能の導入
 
 ## 2. テンプレートを作成する
-まずは[MCDatapackUtility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用して神器アセットのテンプレートを作成します。
+まずは[MC Datapack Utility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用してMOBアセットのテンプレートを作成します。
 
 `Datapack: Create Datapack template`を実行してね。デフォルトだと`Shift + Alt + D -> Shift + Alt + T`を押すと動作するよ。
 
