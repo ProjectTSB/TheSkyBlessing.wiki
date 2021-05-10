@@ -48,27 +48,27 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 
 下記の説明を読みながら9~55行の`… set value ～`の部分を記載してね
 
-|     設定名      | 必須  |     設定する型      | 説明 | 例         |
-| :-------------: | :---: | :-----------------: | :--- | :--------- |
-|       ID        |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1` |
-|      Type       |   o   |       string        | 元となるEntityのID | `… value "creeper"` |
-|  Interferable   |   o   |       boolean       | そのMOBに神器等で干渉できるか否か | `… value true` |
-|      Name       |   x   | TextComponentString | MOBの名前 | `… value '{"text":"神器名","color":"red"}'` |
-|     Health      |   x   |        Item         | MOBの体力 | `… value 50.0` |
-| Weapon.Mainhand |   x   |        Item         | MOBがメインハンドに持つアイテム | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
-| Weapon.Offhand  |   x   |        Item         | MOBがオフハンドに持つアイテム | `… value {id:"minecraft:shield"}` |
-|   Armor.Head    |   x   |        Item         | MOBが頭に装備するアイテム | `… value {id:"minecraft:glass"}` |
-|   Armor.Chest   |   x   |        Item         | MOBが胴に装備するアイテム     | `… value {id:"minecraft:iron_chestplate"}` |
-|   Armor.Legs    |   x   |        Item         | MOBが脚に装備するアイテム     | `… value {id:"minecraft:golden_leggings"}` |
-|   Armor.Feet    |   x   |       double        | MOBが足に装備するアイテム     | `… value {id:"minecraft:golden_boots"}` |
-|  AttackDamage   |   x   |       double        | MOBの攻撃力 | `… value 5.0` |
-|     Defense     |   x   |       double        | MOBの防御力 | `… value 12.0` |
-| SpecialDefense  |   x   |       double        | MOBの防具強度力 | `… value 4.0` |
-|      Speed      |   x   |       double        | MOBの移動速度 | `… value 2.3` |
-|   FollowRange   |   x   |       double        | MOBの探知範囲 | `… value 25.0` |
-| KnockBackResist |   x   |       double        | MOBのノックバック耐性 | `… value 0.5` |
-| Resist.Physical |   x   |         int         |      | `… value ` |
-|  Resist.Magic   |   x   |         int         |      | `… value ` |
-|   Resist.Fire   |   x   |         int         |      | `… value ` |
-|  Resist.Water   |   x   |         int         |      | `… value ` |
-| Resist.Thunder  |   x   |         int         |      | `… value ` |
+|     設定名      | 必須  |     設定する型      | 説明                                                    | 例                                                                           |
+| :-------------: | :---: | :-----------------: | :------------------------------------------------------ | :--------------------------------------------------------------------------- |
+|       ID        |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね | `… value 1`                                                                  |
+|      Type       |   o   |       string        | 元となるEntityのID                                      | `… value "creeper"`                                                          |
+|  Interferable   |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                       | `… value true`                                                               |
+|      Name       |   x   | TextComponentString | MOBの名前                                               | `… value '{"text":"神器名","color":"red"}'`                                  |
+|     Health      |   x   |        Item         | MOBの体力                                               | `… value 50.0`                                                               |
+| Weapon.Mainhand |   x   |        Item         | MOBがメインハンドに持つアイテム                         | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
+| Weapon.Offhand  |   x   |        Item         | MOBがオフハンドに持つアイテム                           | `… value {id:"minecraft:shield"}`                                            |
+|   Armor.Head    |   x   |        Item         | MOBが頭に装備するアイテム                               | `… value {id:"minecraft:glass"}`                                             |
+|   Armor.Chest   |   x   |        Item         | MOBが胴に装備するアイテム                               | `… value {id:"minecraft:iron_chestplate"}`                                   |
+|   Armor.Legs    |   x   |        Item         | MOBが脚に装備するアイテム                               | `… value {id:"minecraft:golden_leggings"}`                                   |
+|   Armor.Feet    |   x   |       double        | MOBが足に装備するアイテム                               | `… value {id:"minecraft:golden_boots"}`                                      |
+|  AttackDamage   |   x   |       double        | MOBの攻撃力                                             | `… value 5.0`                                                                |
+|     Defense     |   x   |       double        | MOBの防御力                                             | `… value 12.0`                                                               |
+| SpecialDefense  |   x   |       double        | MOBの防具強度力                                         | `… value 4.0`                                                                |
+|      Speed      |   x   |       double        | MOBの移動速度                                           | `… value 2.3`                                                                |
+|   FollowRange   |   x   |       double        | MOBの探知範囲                                           | `… value 25.0`                                                               |
+| KnockBackResist |   x   |       double        | MOBのノックバック耐性                                   | `… value 0.5`                                                                |
+| Resist.Physical |   x   |         int         | MOBの物理属性耐性                                       | `… value 10`                                                                 |
+|  Resist.Magic   |   x   |         int         | MOBの魔法属性耐性                                       | `… value 5`                                                                  |
+|   Resist.Fire   |   x   |         int         | MOBの火属性耐性                                         | `… value 1`                                                                  |
+|  Resist.Water   |   x   |         int         | MOBの水属性耐性                                         | `… value 5`                                                                  |
+| Resist.Thunder  |   x   |         int         | MOBの雷属性耐性                                         | `… value 15`                                                                 |
