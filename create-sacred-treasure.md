@@ -29,10 +29,8 @@
 * 推奨拡張機能の導入
 
 ## 2. テンプレートを作成する
-まずは[MCDatapackUtility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用して神器アセットのテンプレートを作成します。
-
-`Datapack: Create Datapack template`を実行してね。デフォルトだと`Shift + Alt + D -> Shift + Alt + T`を押すと動作するよ。
-
+まずは[MCDatapackUtility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用して神器アセットのテンプレートを作成するよ。  
+`Datapack: Create Datapack template`を実行してね。デフォルトだと`Shift + Alt + D -> Shift + Alt + T`を押すと動作するよ。  
 すると下記の画像みたいなメニューが出てくるから`データパックにテンプレートを追加する`を選択してね。
 
 ![image](https://user-images.githubusercontent.com/46134240/100603659-c3c40f00-3348-11eb-9c6b-a190e83f1dc1.png)
@@ -173,7 +171,7 @@ AttackInfoに下の要素を任意で設定してね
 
 * LocalCoolDown  
   そのアイテムにのみCoolDownがかかるよ。
-* SpeacialCoolDown  
+* SpecialCoolDown  
   そのワールド全体でSpecialCoolDownを持つ神器全てにCoolDownがかかるよ。
 
 #### AttributeModifiersのUUIDの形式
@@ -243,10 +241,7 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
   ※最後にresetを必ずしてね
 
-* 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。
-
-  衝突防止のために神器IDを最初のcompoundを使ってね(e.g. `data get storage asset:temp <神器ID>.foo.bar`)
-
+* 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。  
   ※これも最後にremoveを必ずしてね
 
 * tickを跨ぐスコアを使いたい場合はテンプレート生成時に`神器/テンプレート: 初期化処理`を選択してスコアボードを追加してね
@@ -255,11 +250,10 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 神器IDが123の場合：123の36進数 = 3fなので、`3f.Owner`や`3f.Hit`などの命名にする  
 36進数への変換は[ここ](https://www.muryou-tools.com/sinsuu-change.php)でできるよ
 
-* 何らかの要因でforceloadチャンクを利用したい場合、10000 2 10000 ~ 10016 255 10016の範囲を使ってね。
-
+* 何らかの要因でforceloadチャンクを利用したい場合、10000 2 10000 ~ 10016 255 10016の範囲を使ってね。  
   10000 0(1) 10000にはシャルカーボックスがあるので注意。
 
-* -1 -1 ~ 0 0はロードされてるけど描画に影響する物には使わないでね
+* -1 -1 ~ 0 0は常にロードされてるけど描画に影響する物には使わないでね
 
 * entity: 0-0-0-0-0はkillしたりしない限り自由に利用することができるよ(e.g. Pos代入, Pos取得)  
   ただし、利用前の状況は想定できないので必ず上書き類の動作をしてね
