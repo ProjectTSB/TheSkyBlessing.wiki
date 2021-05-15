@@ -4,13 +4,9 @@
 - [4. MOBの処理を記載する](#4-mobの処理を記載する)
   - [4.1. 各トリガーに関する詳細な情報](#41-各トリガーに関する詳細な情報)
     - [Tick (~/tick/*.mcf)](#tick-tickmcf)
-      - [asset:contextに含まれる情報](#assetcontextに含まれる情報)
     - [Attack (~/attack/*.mcf)](#attack-attackmcf)
-      - [asset:contextに含まれる情報](#assetcontextに含まれる情報-1)
     - [Hurt (~/hurt/*.mcf)](#hurt-hurtmcf)
-      - [asset:contextに含まれる情報](#assetcontextに含まれる情報-2)
     - [Death (~/death/*.mcf)](#death-deathmcf)
-      - [asset:contextに含まれる情報](#assetcontextに含まれる情報-3)
 - [5. 基本的な情報](#5-基本的な情報)
   - [テスト方法](#テスト方法)
   - [対象に～する](#対象にする)
@@ -94,47 +90,20 @@ MOBのステータスを記載したら、最後にそのMOBがそのトリガ�
 
 #### Tick (~/tick/*.mcf)
 
-##### asset:contextに含まれる情報
-```
-root
-├ id : int
-└ Health : float
-```
-
 #### Attack (~/attack/*.mcf)
 
 攻撃先のプレイヤーにタグ: `Victim`が付与されているよ。
-
-##### asset:contextに含まれる情報
-```
-root
-├ id : int
-└ Health : float
-```
 
 #### Hurt (~/hurt/*.mcf)
 
 ダメージの要因となったプレイヤーにタグ: `Attacker`が付与されているよ。
 このトリガーは`lib:damage/`を利用した攻撃、もしくはバニラの攻撃手段でしかトリガーされないよ
 
-##### asset:contextに含まれる情報
-```
-root
-├ id : int
-└ Health : float
-```
-
 #### Death (~/death/*.mcf)
 
 死ぬ原因となったプレイヤーがいた場合、そのプレイヤーにタグ: `Killer`が付与されているよ。
 また、このトリガーでは実行元が判別用のアイテムになっているので使用できないよ。
 MOB等についてるスコアとかも参照できないので気をつけてね。
-
-##### asset:contextに含まれる情報
-```
-root
-└ id : int
-```
 
 ## 5. 基本的な情報
 * [コーディング規則](convetion)にしたがってね
