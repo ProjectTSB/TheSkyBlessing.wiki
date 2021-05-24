@@ -157,6 +157,7 @@ AttackInfoに下の要素を任意で設定してね
 | ElementType  |          String[]          | ElementType<br>`[Fire,Water,Thunder,None]`のListにしてね                                                                     | `[None]`     |
 | BypassResist |          Boolean           | 防御を貫通するか否か                                                                                                         | `0b`         |
 | IsRangeAttack|          String            | 範囲攻撃/単体攻撃の種類<br>'never','probability','condition','every'<br>のいずれかを設定してね、それぞれ<br>単体,確率範囲,条件範囲,常時範囲をしめすよ| `secret`(範囲-不明 と表示)    |
+| AttackRange  |          Literal           | 攻撃範囲<br> お好みの値を入れてね                                                                                                  |   `不明`     |
 
 例: 
 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
