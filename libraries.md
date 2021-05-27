@@ -6,19 +6,16 @@
     - [使い方](#使い方-1)
     - [例](#例-1)
 - [攻撃元Entity探索実装](#攻撃元entity探索実装)
-  - [使い方](#使い方-2)
-  - [例](#例-2)
 - [攻撃先Entity探索実装](#攻撃先entity探索実装)
-  - [使い方](#使い方-3)
-  - [例](#例-3)
 - [天候チェックpredicates](#天候チェックpredicates)
-    - [使い方](#使い方-5)
-    - [例](#例-5)
+    - [使い方](#使い方-2)
+    - [例](#例-2)
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
+- [MotionLib](#motionlib)
+    - [使い方](#使い方-3)
+    - [例](#例-3)
 
-- [MotionLib](#MotionLib)
-    - [使い方](#使い方-6)
-    - [例](#例-6)
+- [](#)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -63,32 +60,13 @@
 ```
 
 ## 攻撃元Entity探索実装
-そのtickにそのプレイヤー**を**攻撃したEntityを特定する実装です。
-
-### 使い方
-```mcfunction
-execute as @e[type=#lib:living,type=!player,tag=AttackingEntity,distance=..150] if score @s AttackingEntity = @a[tag=this,limit=1] AttackingEntity
-```
-
-### 例
-```mcfunction
-# 攻撃してきたEntityが「attack!」と出力するコマンド
-    execute as @e[type=#lib:living,type=!player,tag=Attackeingntity,distance=..150] if score @s AttackingEntity = @a[tag=this,limit=1] AttackingEntity run say attack!
-```
+そのtickにそのプレイヤー**を**攻撃したEntityを特定する実装です。  
+使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Attacker]`
 
 ## 攻撃先Entity探索実装
-そのtickにそのプレイヤー**が**攻撃したEntityを特定する実装です。
+そのtickにそのプレイヤー**が**攻撃したEntityを特定する実装です。  
+使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Victim]`
 
-### 使い方
-```mcfunction
-execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity
-```
-
-### 例
-```mcfunction
-# 攻撃してEntityが「hurt!」と出力するコマンド
-    execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] if score @s AttackedEntity = @a[tag=this,limit=1] AttackedEntity run say hurt!
-```
 ## 天候チェックpredicates
 天候が指定した天候の場合trueを返すpredicateです。
 
@@ -105,7 +83,7 @@ execute as @e[type=#lib:living,type=!player,tag=AttackedEntity,distance=..150] i
 Work In Progress...
 
 ## MotionLib
-実行Entity(type=!player)の視点方向に$VectorMagnitude*0.01Block分のMotionを付与します。    
+実行Entity(type=!player)に実行方向の$VectorMagnitude*0.01Block分のMotionを付与します。  
 at,rotatedと併用してください
 
 #### 使い方
@@ -120,4 +98,33 @@ at,rotatedと併用してください
 # 5m以内のEntityが自分めがけて飛んでくるコマンド
     scoreboard players set $VectorMagnitude 500
     execute as @e[type=!player,distance=..5] at @s facing entity @p feet run function lib:motion/
+```
+
+# 前方拡散Lib
+汎用Entity(0-0-0-0-0)を実行方向のランダムな位置に移動させます。
+
+### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| Argument.Distance |   o   | double | 実行位置からどのくらい離すか     |     -      |
+| Argument.Spread   |   o   | double | 離れた位置でどのくらい拡散するか |     -      |
+
+note: Spreadの値が-4.634~4.634の範囲を出る場合、内部処理でオーバーフローし正常に動作しなくなります。
+
+#### 使い方
+`function lib:forward_spreader/<square|circle>`
+
+#### 例
+```mcfunction
+# 10mで2.5mのブレが発生する矢を放つコマンド
+    # 0-0-0-0-0を視点10m先の2.5m以内のランダムな位置に移動させる
+        data modify storage lib: Argument.Distance set value 10.0
+        data modify storage lib: Argument.Spread set value 2.5
+        function lib:forward_spreader/circle
+    # 矢を召喚して飛ばす
+        execute anchor eyes run summon arrow ^ ^ ^ {Tags:[ArrowInit]}
+        scoreboard players set $VectorMagnitude 250
+        execute as @e[type=arrow,tag=ArrowInit,distance=..2] at @s facing entity 0-0-0-0-0 feet run function lib:motion/
+    # リセット
+        tag @e[type=arrow,tag=ArrowInit,distance=..2] remove ArrowInit
 ```
