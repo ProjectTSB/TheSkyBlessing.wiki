@@ -60,14 +60,16 @@
 
 ## 攻撃元Entity探索実装
 そのtickにそのプレイヤー**を**攻撃したEntityを特定する実装です。  
-使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Attacker]`
+使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Attacker]`  
+で対象にすることが可能です。
 
 ## 攻撃先Entity探索実装
 そのtickにそのプレイヤー**が**攻撃したEntityを特定する実装です。  
-使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Victim]`
+使用可能な個所にて`@e[type=#lib:living,type=!player,tag=Victim]`  
+で対象にすることが可能です。
 
 ## 天候チェックpredicates
-天候が指定した天候の場合trueを返すpredicateです。
+指定した天候の場合trueを返すpredicateです。
 
 #### 使い方
 `execute if predicate lib:weather/is_<sunny|raining|thundering>`
@@ -79,7 +81,16 @@
 ```
 
 ## ディメンションチェックpredicate
-Work In Progress...
+実行ワールドが指定したディメンションの場合trueを返すpredicateです。
+
+#### 使い方
+`execute if predicate lib:dimension/is_<overworld|nether|end>`
+
+#### 例
+```mcfunction
+# ディメンションがendの場合のみ「ending!」と出力するコマンド
+    execute if predicate lib:dimension/is_end run say ending!
+```
 
 ## MotionLib
 実行Entity(type=!player)に実行方向の$VectorMagnitude*0.01Block分のMotionを付与します。  
