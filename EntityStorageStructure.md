@@ -26,25 +26,25 @@ root : player
 │   └ Thunder : float
 │
 ├ ContextStash : Compound
-│├ id : Compound
-││ ├ auto : int
-││ ├ mainhand : int
-││ ├ offhand : int
-││ ├ head : int
-││ ├ chest : int
-││ ├ legs : int
-││ └ feet : int
-││
-│├ Items : Compound
-││ ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
-││ ├ mainhand : Item
-││ ├ offhand : Item
-││ ├ head : Item
-││ ├ chest : Item
-││ ├ legs : Item
-││ └ feet : Item
-││
-│└ Inventory : Readonly Item[]
+│ ├ id : Compound
+│ │ ├ auto : int
+│ │ ├ mainhand : int
+│ │ ├ offhand : int
+│ │ ├ head : int
+│ │ ├ chest : int
+│ │ ├ legs : int
+│ │ └ feet : int
+│ │
+│ ├ Items : Compound
+│ │ ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
+│ │ ├ mainhand : Item
+│ │ ├ offhand : Item
+│ │ ├ head : Item
+│ │ ├ chest : Item
+│ │ ├ legs : Item
+│ │ └ feet : Item
+│ │
+│ └ Inventory : Readonly Item[]
 │
 └ DataCache
   ├ abilities : ?
