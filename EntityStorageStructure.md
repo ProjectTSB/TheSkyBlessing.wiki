@@ -2,28 +2,35 @@
 ```
 root : entity
 └ MobData : Compound
-  └ DEF : Compound
-    ├ Physical : int
-    ├ Magic : int
-    ├ Fire : int
-    ├ Water : int
-    └ Thunder : int
+  └ Defense : Compound
+    ├ Physical : float
+    ├ Magic : float
+    ├ Fire : float
+    ├ Water : float
+    └ Thunder : float
 
 root : player
 ├ Name : String
 ├ LostItems : Item[]
 ├ Modifiers : Compound
 │ ├ Heal : float
-│ ├ Damage : float
-│ ├ AttackType : Compound
+│ ├ Attack : float
+│ │ ├ Base : float
 │ │ ├ Physical : float
-│ │ └ Magic : float
+│ │ ├ Magic : float
+│ │ ├ None : float
+│ │ ├ Fire : float
+│ │ ├ Water : float
+│ │ └ Thunder : float
 │ │
-│ └ ElementType : Compound
-│   ├ None : float
-│   ├ Fire : float
-│   ├ Water : float
-│   └ Thunder : float
+│ └ Defense : Compound
+│ │ ├ Base : float
+│ │ ├ Physical : float
+│ │ ├ Magic : float
+│ │ ├ None : float
+│ │ ├ Fire : float
+│ │ ├ Water : float
+│ │ └ Thunder : float
 │
 ├ ContextStash : Compound
 │ ├ id : Compound

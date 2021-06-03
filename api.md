@@ -34,7 +34,7 @@
 ## DamageAPI
 実行者のエンティティにダメージを与えます。  
 実行者はHealthを持つEntityである必要があります。  
-固定ダメージでない場合は、補正function(`lib:damage/modifier`)を実行すること
+特別な理由がない限り補正function(`lib:damage/modifier`)を実行してください。
 
 ### 引数
 | 要求データ               | 必須  | 型                                      | 説明                                                      | デフォルト |
@@ -43,6 +43,7 @@
 | Argument.Damage          |   o   | float                                   | 与えるダメージ                                            |     -      |
 | Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性                                        |     -      |
 | Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性                                        |  `"None"`  |
+| Argument.FixedDamage     |   x   | boolean                                 | ダメージをプレイヤーの補正値で補正しないか否か            |   false    |
 | Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か                            |   false    |
 | Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か |   false    |
 

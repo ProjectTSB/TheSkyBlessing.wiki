@@ -56,30 +56,30 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 //TODO
 ![image]()
 
-|     設定名      | 必須  |     設定する型      | 説明                                                                                             | 例                                                                           |
-| :-------------: | :---: | :-----------------: | :----------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-|       ID        |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね                                          | `… value 1`                                                                  |
-|      Type       |   o   |       string        | 元となるEntityのID                                                                               | `… value "creeper"`                                                          |
-|  Interferable   |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                                                                | `… value true`                                                               |
-|      Name       |   x   | TextComponentString | MOBの名前                                                                                        | `… value '{"text":"MOB名","color":"red"}'`                                   |
-|     Health      |   x   |        Item         | MOBの体力                                                                                        | `… value 50.0`                                                               |
-| Weapon.Mainhand |   x   |        Item         | MOBがメインハンドに持つアイテム                                                                  | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
-| Weapon.Offhand  |   x   |        Item         | MOBがオフハンドに持つアイテム                                                                    | `… value {id:"minecraft:shield"}`                                            |
-|   Armor.Head    |   x   |        Item         | MOBが頭に装備するアイテム                                                                        | `… value {id:"minecraft:glass"}`                                             |
-|   Armor.Chest   |   x   |        Item         | MOBが胴に装備するアイテム                                                                        | `… value {id:"minecraft:iron_chestplate"}`                                   |
-|   Armor.Legs    |   x   |        Item         | MOBが脚に装備するアイテム                                                                        | `… value {id:"minecraft:golden_leggings"}`                                   |
-|   Armor.Feet    |   x   |       double        | MOBが足に装備するアイテム                                                                        | `… value {id:"minecraft:golden_boots"}`                                      |
-|  AttackDamage   |   x   |       double        | MOBの攻撃力                                                                                      | `… value 5.0`                                                                |
-|     Defense     |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt、小ダメージの場合約4%/1ptカット<br>20ptを上限とする      | `… value 12.0`                                                               |
-| SpecialDefense  |   x   |       double        | MOBの防具強度力<br>1ptにつきダメージを大きく減らす<br>30ptを上限とする                           | `… value 4.0`                                                                |
-|      Speed      |   x   |       double        | MOBの移動速度                                                                                    | `… value 2.3`                                                                |
-|   FollowRange   |   x   |       double        | MOBの探知範囲                                                                                    | `… value 25.0`                                                               |
-| KnockBackResist |   x   |       double        | MOBのノックバック耐性                                                                            | `… value 0.5`                                                                |
-| Resist.Physical |   x   |         int         | MOBの物理属性耐性<br>防御,特殊防御力での軽減計算後4%/1ptカット<br>属性耐性合計で20ptを上限とする | `… value 10`                                                                 |
-|  Resist.Magic   |   x   |         int         | MOBの魔法属性耐性<br>防御,特殊防御力での軽減計算後4%/1ptカット<br>属性耐性合計で20ptを上限とする | `… value 5`                                                                  |
-|   Resist.Fire   |   x   |         int         | MOBの火属性耐性<br>防御,特殊防御力での軽減計算後4%/1ptカット<br>属性耐性合計で20ptを上限とする   | `… value 1`                                                                  |
-|  Resist.Water   |   x   |         int         | MOBの水属性耐性<br>防御,特殊防御力での軽減計算後4%/1ptカット<br>属性耐性合計で20ptを上限とする   | `… value 5`                                                                  |
-| Resist.Thunder  |   x   |         int         | MOBの雷属性耐性<br>防御,特殊防御力での軽減計算後4%/1ptカット<br>属性耐性合計で20ptを上限とする   | `… value 15`                                                                 |
+|     設定名      | 必須  |     設定する型      | 説明                                                                                        | 例                                                                           |
+| :-------------: | :---: | :-----------------: | :------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------- |
+|       ID        |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね                                     | `… value 1`                                                                  |
+|      Type       |   o   |       string        | 元となるEntityのID                                                                          | `… value "creeper"`                                                          |
+|  Interferable   |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                                                           | `… value true`                                                               |
+|      Name       |   x   | TextComponentString | MOBの名前                                                                                   | `… value '{"text":"MOB名","color":"red"}'`                                   |
+|     Health      |   x   |        Item         | MOBの体力                                                                                   | `… value 50.0`                                                               |
+| Weapon.Mainhand |   x   |        Item         | MOBがメインハンドに持つアイテム                                                             | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
+| Weapon.Offhand  |   x   |        Item         | MOBがオフハンドに持つアイテム                                                               | `… value {id:"minecraft:shield"}`                                            |
+|   Armor.Head    |   x   |        Item         | MOBが頭に装備するアイテム                                                                   | `… value {id:"minecraft:glass"}`                                             |
+|   Armor.Chest   |   x   |        Item         | MOBが胴に装備するアイテム                                                                   | `… value {id:"minecraft:iron_chestplate"}`                                   |
+|   Armor.Legs    |   x   |        Item         | MOBが脚に装備するアイテム                                                                   | `… value {id:"minecraft:golden_leggings"}`                                   |
+|   Armor.Feet    |   x   |       double        | MOBが足に装備するアイテム                                                                   | `… value {id:"minecraft:golden_boots"}`                                      |
+|  AttackDamage   |   x   |       double        | MOBの攻撃力                                                                                 | `… value 5.0`                                                                |
+|     Defense     |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt、小ダメージの場合約4%/1ptカット<br>20ptを上限とする | `… value 12.0`                                                               |
+| SpecialDefense  |   x   |       double        | MOBの防具強度力<br>1ptにつきダメージを大きく減らす<br>30ptを上限とする                      | `… value 4.0`                                                                |
+|      Speed      |   x   |       double        | MOBの移動速度                                                                               | `… value 2.3`                                                                |
+|   FollowRange   |   x   |       double        | MOBの探知範囲                                                                               | `… value 25.0`                                                               |
+| KnockBackResist |   x   |       double        | MOBのノックバック耐性                                                                       | `… value 0.5`                                                                |
+| Resist.Physical |   x   |        float        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 10`                                                                 |
+|  Resist.Magic   |   x   |        float        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 5`                                                                  |
+|   Resist.Fire   |   x   |        float        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1`                                                                  |
+|  Resist.Water   |   x   |        float        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 5`                                                                  |
+| Resist.Thunder  |   x   |        float        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 15`                                                                 |
 
 
 ## 4. MOBの処理を記載する
