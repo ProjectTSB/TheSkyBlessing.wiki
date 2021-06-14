@@ -76,11 +76,11 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 |      Speed      |   x   |       double        | MOBの移動速度                                                                               | `… value 2.3`                                                                |
 |   FollowRange   |   x   |       double        | MOBの探知範囲                                                                               | `… value 25.0`                                                               |
 | KnockBackResist |   x   |       double        | MOBのノックバック耐性                                                                       | `… value 0.5`                                                                |
-| Resist.Physical |   x   |        float        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 10`                                                                 |
-|  Resist.Magic   |   x   |        float        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 5`                                                                  |
-|   Resist.Fire   |   x   |        float        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1`                                                                  |
-|  Resist.Water   |   x   |        float        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 5`                                                                  |
-| Resist.Thunder  |   x   |        float        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 15`                                                                 |
+| Resist.Physical |   x   |       double        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 10`                                                                 |
+|  Resist.Magic   |   x   |       double        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                         | `… value 5`                                                                  |
+|   Resist.Fire   |   x   |       double        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1`                                                                  |
+|  Resist.Water   |   x   |       double        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 5`                                                                  |
+| Resist.Thunder  |   x   |       double        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 15`                                                                 |
 
 #### Typeについて
 IDは下記のもののみが使えるよ。それぞれの意味は[ここ](tags)見てね
