@@ -154,16 +154,16 @@ MobAssetのMobはいくつかの汎用能力タグを利用することができ
 利用可能なタグ:
 * `AutoKillWhenDieVehicle`
   PassengersのEntityに付与することで、下のEntityが死亡した際に自動的にキルされます。
-* AlwaysInvisible
+* `AlwaysInvisible`
   常に透明エフェクトが付与されます。これは、何らかの要因でeffectがclearされても次tickには付与され直されます。
-* AlwaysNoGravity
-  常に浮遊エフェクトlv255が付与されます。これは、何らかの要因でeffectがclearされても次tickには付与され直されます。
-* AntiBurn
+* `AntiBurn`
   炎上に耐性を持ちます。このタグが付いている間、炎上しても次のtickには消化されます。
-* AlwaysBurn
+* `AlwaysBurn`
   常に炎上します。これは、入水や雨などで消化されても次tickには炎上します。
-* AntiFallDamage
+* `AntiFallDamage`
   落下ダメージに完全な耐性を持ちます。
+* `AntiVoid`
+  奈落への落下に完全な耐性を持ちます。**現在未実装です。**
 
 ## 6. Q & A
 ### Q. MOBがうまく動かないんだけど:anger:
