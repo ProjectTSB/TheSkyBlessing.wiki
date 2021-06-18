@@ -108,11 +108,11 @@ at,rotatedと併用してください
 #### 例
 ```mcfunction
 # 5m以内のEntityに1Block分の視点方向のMotionをかけるコマンド
-    scoreboard players set $VectorMagnitude 100
+    scoreboard players set $VectorMagnitude Lib 100
     execute as @e[type=!player,distance=..5] at @s run function lib:motion/
 
 # 5m以内のEntityが自分めがけて飛んでくるコマンド
-    scoreboard players set $VectorMagnitude 500
+    scoreboard players set $VectorMagnitude Lib 500
     execute as @e[type=!player,distance=..5] at @s facing entity @p feet run function lib:motion/
 ```
 
