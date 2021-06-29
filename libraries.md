@@ -27,7 +27,9 @@
 乱数を取得します
 
 #### 使い方
-`execute store result ... run function lib:random/`
+```mcfunction
+execute store result ... run function lib:random/
+```
 
 > 乱数として生成される値は`0`~`65535`までの範囲です。
 
@@ -52,7 +54,9 @@
 指定した確率でtrueを返すpredicateです。
 
 #### 使い方
-`execute if predicate lib:random_pass_per/<確率>`
+```mcfunction
+execute if predicate lib:random_pass_per/<確率>
+```
 
 `@a[predicate=lib:random_pass_per/<確率>`
 
@@ -78,7 +82,9 @@
 指定した天候の場合trueを返すpredicateです。
 
 #### 使い方
-`execute if predicate lib:weather/is_<sunny|raining|thundering>`
+```mcfunction
+execute if predicate lib:weather/is_<sunny|raining|thundering>
+```
 
 #### 例
 ```mcfunction
@@ -90,7 +96,9 @@
 実行ワールドが指定したディメンションの場合trueを返すpredicateです。
 
 #### 使い方
-`execute if predicate lib:dimension/is_<overworld|nether|end>`
+```mcfunction
+execute if predicate lib:dimension/is_<overworld|nether|end>
+```
 
 #### 例
 ```mcfunction
@@ -103,7 +111,9 @@
 at,rotatedと併用してください
 
 #### 使い方
-`function lib:motion/`
+```mcfunction
+function lib:motion/
+```
 
 #### 例
 ```mcfunction
@@ -128,7 +138,9 @@ at,rotatedと併用してください
 note: Spreadの値が-4.634~4.634の範囲を出る場合、内部処理でオーバーフローし正常に動作しなくなります。
 
 #### 使い方
-`function lib:forward_spreader/<square|circle>`
+```mcfunction
+function lib:forward_spreader/<square|circle>
+```
 
 #### 例
 ```mcfunction
