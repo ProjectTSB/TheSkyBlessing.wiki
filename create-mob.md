@@ -8,6 +8,7 @@
     - [Attack (~/attack/*.mcf)](#attack-attackmcf)
     - [Hurt (~/hurt/*.mcf)](#hurt-hurtmcf)
     - [Death (~/death/*.mcf)](#death-deathmcf)
+    - [Rejoin (~/rejoin_process.mcf)](#rejoin-rejoin_processmcf)
 - [5. 基本的な情報](#5-基本的な情報)
   - [テスト方法](#テスト方法)
   - [対象に～する](#対象にする)
@@ -99,21 +100,23 @@ MOBのステータスを記載したら、最後にそのMOBがそのトリガ�
 ### 4.1. 各トリガーに関する詳細な情報
 
 #### Tick (~/tick/*.mcf)
+とくにないよ
 
 #### Attack (~/attack/*.mcf)
-
 攻撃先のプレイヤーにタグ: `Victim`が付与されているよ。
 
 #### Hurt (~/hurt/*.mcf)
-
 ダメージの要因となったプレイヤーにタグ: `Attacker`が付与されているよ。
 このトリガーは`lib:damage/`を利用した攻撃、もしくはバニラの攻撃手段でしかトリガーされないよ
 
 #### Death (~/death/*.mcf)
-
 死ぬ原因となったプレイヤーがいた場合、そのプレイヤーにタグ: `Killer`が付与されているよ。
 また、このトリガーでは実行元が判別用のアイテムになっているので使用できないよ。
 MOB等についてるスコアとかも参照できないので気をつけてね。
+
+#### Rejoin (~/rejoin_process.mcf)
+プレイヤーが再Joinした時にトリガーされるよ。  
+使用用途や使い方は[ここ](RejoinRule)見てね。
 
 ## 5. 基本的な情報
 * [コーディング規則](convetion)にしたがってね

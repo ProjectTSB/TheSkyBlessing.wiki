@@ -80,49 +80,50 @@
 |       MPRequire        |   ×   |        Integer         | MP必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                                       |
 |     LocalCooldown      |   ×   |        Integer         | 神器のクールダウン<br>tickで指定してね                                                     | `… value 80`                                                                       |
 |    SpecialCooldown     |   ×   |        Integer         | 特殊クールダウン<br>これが設定されいる神器は共通のクールダウンを持つよ<br>tickで指定してね | `… value 20`                                                                       |
-| DisableCooldownMessage |   ×   |        Boolean         | 神器のクールダウンが未終了時に使用時<br>出てくるメッセージを無効化するか否か               | `… value true`                                                                     |
+| DisableCooldownMessage |   ×   |        Boolean         | 神器のクールダウンが未終了状態で使用時<br>出てくるメッセージを無効化するか否か             | `… value true`                                                                     |
 |       CanUsedGod       |   o   | String\[\]\(下記参照\) | 使用することのできる信仰<br>記述は信仰のリスト参照                                         | `… value ["Flora","Nyaptov","Wi-ki"]`                                              |
 |       CustomNBT        |   ×   |      NBTCompound       | 追加でアイテムに指定したいNBT<br>エンチャント等に使うよ                                    | `… value {tag:{Enchantments:[{id:"sharpness",lvl:1s}]}}`                           |
 
 #### SlotIDについて
 他の場所でも使われるけどIDはこの9つのみだよ
-|    ID     | 対応する場所 |
-| :-------: | :----------: |
-| mainhand  | メインハンド |
-|  offhand  |  オフハンド  |
-|   feet    |    足防具    |
-|   legs    |    脚防具    |
-|   chest   |    胸防具    |
-|   head    |    頭防具    |
-| inventory | インベントリ |
-|  hotbar   |  ホットバー  |
-|   auto    |   自動判定   |
+|    ID     | 対応する場所 | 実装済 |
+| :-------: | :----------: | :----: |
+| mainhand  | メインハンド |   o    |
+|  offhand  |  オフハンド  |   o    |
+|   feet    |    足防具    |   o    |
+|   legs    |    脚防具    |   o    |
+|   chest   |    胸防具    |   o    |
+|   head    |    頭防具    |   o    |
+| inventory | インベントリ |   x    |
+|  hotbar   |  ホットバー  |   x    |
+|   auto    |   自動判定   |   o    |
 
 #### slot: autoについて
-autoは一部のトリガーの時、神器のスロットを自動で判別してくれるよ (例えば食べ物とか人参棒とか...)
+autoは以下のトリガーが指定されてるとき、神器のスロットを自動で判別してくれるよ  
+その他のトリガーを指定した時はエラーを出力するから気を付けてね。
 
-autoを使えるのはこのトリガーの一覧の物だけだよ これ以外のトリガーで使うとエラーを出力するから安心だね。
 * 人参棒クリック
 * 飲食
 
 #### トリガーのリスト
-|           ID           | トリガー                 | 実装済 |      ID      | トリガー           | 実装済 |
-| :--------------------: | :----------------------- | :----: | :----------: | :----------------- | :----: |
-|        onClick         | 右クリック               |   o    |    sneak     | スニーク           |   o    |
-|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   o    |
-|        itemUse         | 使用                     |   o    |   sneak2s    | 2秒間スニーク      |   o    |
-|        onAttack        | Entityを攻撃             |   o    |   sneak3s    | 3秒間スニーク      |   o    |
-|    onAttackByMelee     | Entityを近接攻撃         |   o    |   sneak4s    | 4秒間スニーク      |   o    |
-|  onAttackByProjectile  | Entityを遠距離攻撃       |   o    |   sneak5s    | 5秒間スニーク      |   o    |
-|        onDamage        | 被ダメージ               |   o    |   sneak10s   | 10秒間スニーク     |   o    |
-|  onDamageFromExplode   | 被爆発ダメージ           |   o    |  keepSneak   | 0秒以上スニーク    |   o    |
-|    onDamageFromBurn    | 被延焼ダメージ           |   o    | keepSneak1s  | 1秒間以上スニーク  |   o    |
-|   onDamageFromEntity   | 被攻撃ダメージ           |   o    | keepSneak2s  | 2秒間以上スニーク  |   o    |
-|   onDamageFromMelee    | 被近接ダメージ           |   o    | keepSneak3s  | 3秒間以上スニーク  |   o    |
-| onDamageFromProjectile | 被遠距離ダメージ         |   o    | keepSneak4s  | 4秒間以上スニーク  |   o    |
-|        onKilled        | Entityを殺害             |   o    | keepSneak5s  | 5秒間以上スニーク  |   o    |
-|    onKilledByMelee     | Entityを近接攻撃で殺害   |   o    | keepSneak10s | 10秒間以上スニーク |   o    |
-|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   o    |   passive    | 常時               |   o    |
+|           ID           | トリガー                 | 実装済 |      ID      | トリガー                                                           | 実装済 |
+| :--------------------: | :----------------------- | :----: | :----------: | :----------------------------------------------------------------- | :----: |
+|        onClick         | 右クリック               |   o    |    sneak     | スニーク                                                           |   o    |
+|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク                                                      |   o    |
+|        itemUse         | 使用                     |   o    |   sneak2s    | 2秒間スニーク                                                      |   o    |
+|        onAttack        | Entityを攻撃             |   o    |   sneak3s    | 3秒間スニーク                                                      |   o    |
+|    onAttackByMelee     | Entityを近接攻撃         |   o    |   sneak4s    | 4秒間スニーク                                                      |   o    |
+|  onAttackByProjectile  | Entityを遠距離攻撃       |   o    |   sneak5s    | 5秒間スニーク                                                      |   o    |
+|        onDamage        | 被ダメージ               |   o    |   sneak10s   | 10秒間スニーク                                                     |   o    |
+|  onDamageFromExplode   | 被爆発ダメージ           |   o    |  keepSneak   | 0秒以上スニーク                                                    |   o    |
+|    onDamageFromBurn    | 被延焼ダメージ           |   o    | keepSneak1s  | 1秒間以上スニーク                                                  |   o    |
+|   onDamageFromEntity   | 被攻撃ダメージ           |   o    | keepSneak2s  | 2秒間以上スニーク                                                  |   o    |
+|   onDamageFromMelee    | 被近接ダメージ           |   o    | keepSneak3s  | 3秒間以上スニーク                                                  |   o    |
+| onDamageFromProjectile | 被遠距離ダメージ         |   o    | keepSneak4s  | 4秒間以上スニーク                                                  |   o    |
+|        onKilled        | Entityを殺害             |   o    | keepSneak5s  | 5秒間以上スニーク                                                  |   o    |
+|    onKilledByMelee     | Entityを近接攻撃で殺害   |   o    | keepSneak10s | 10秒間以上スニーク                                                 |   o    |
+|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   o    |   passive    | 常時                                                               |   o    |
+|       equipping        | 装備した時               |   o    |    rejoin    | プレイヤーの再join時<br>必ず[ここ](RejoinRule)を読んで使用すること |   o    |
 
 
 #### 信仰のリスト
@@ -145,11 +146,8 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
 
 #### 攻撃情報の書式
-AttackInfoに下の要素を任意で設定してね
-
-以下のうち1つでも設定されていたら残りは初期値が設定されるよ
-
-それぞれの説明だよ
+AttackInfoに以下の要素を任意で設定してね。  
+以下のうち1つでも設定されていたら残りは初期値が設定されるよ。
 
 |     設定      |             型             | 説明                                                                                                                                                  | 未設定時の値               |
 | :-----------: | :------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------- |
@@ -160,13 +158,10 @@ AttackInfoに下の要素を任意で設定してね
 | IsRangeAttack |           String           | 範囲攻撃/単体攻撃の種類<br>'never','probability','condition','every'<br>のいずれかを設定してね、それぞれ<br>単体,確率範囲,条件範囲,常時範囲をしめすよ | `secret`(範囲-不明 と表示) |
 |  AttackRange  |          Literal           | 攻撃範囲<br> お好みの値を入れてね                                                                                                                     | `不明`                     |
 
-例: 
-固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`<br>
-
-範囲12.31~31.27の火・水属性魔法貫通ダメージ：<br>`'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`<br>
-
-範囲5 ~ ∞の火・雷属性魔法貫通ダメージ：<br>`'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
-
+例:
+* 固定100ダメージの火属性魔法非貫通ダメージ：<br>`'{Damage:100.0,AttackType:[Magic],ElementType:[Fire],BypassResist:0b}'`
+* 範囲12.31~31.27の火・水属性魔法貫通ダメージ：<br>`'{Damage:[12.31,31.27],AttackType:[Magic],ElementType:[Fire,Water],BypassResist:1b}'`
+* 範囲5 ~ ∞の火・雷属性魔法貫通ダメージ：<br>`'{Damage:["5","∞"],AttackType:[Physical],ElementType:[Fire,Thunder],BypassResist:1b}'`
 
 #### CoolDownの種類
 神器の発動間隔を制御できるクールダウンにはLocalCoolDownとSpecialCoolDownがあるよ。  
