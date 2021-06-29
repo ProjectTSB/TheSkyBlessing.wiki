@@ -1,34 +1,62 @@
 - [DamageAPI](#damageapi)
   - [引数](#引数)
+    - [使い方](#使い方)
   - [補正functionについて](#補正functionについて)
   - [例](#例)
 - [HealAPI](#healapi)
     - [引数](#引数-1)
+    - [使い方](#使い方-1)
     - [例](#例-1)
 - [MPAPI](#mpapi)
   - [MP増減](#mp増減)
     - [引数](#引数-2)
+    - [使い方](#使い方-2)
     - [例](#例-2)
   - [MP設定](#mp設定)
     - [引数](#引数-3)
+    - [使い方](#使い方-3)
     - [例](#例-3)
   - [MPチェック](#mpチェック)
     - [引数](#引数-4)
     - [返り値](#返り値)
+    - [使い方](#使い方-4)
     - [例](#例-4)
   - [MP取得](#mp取得)
     - [引数](#引数-5)
     - [返り値](#返り値-1)
+    - [使い方](#使い方-5)
     - [例](#例-5)
   - [MP最大値取得](#mp最大値取得)
     - [引数](#引数-6)
     - [返り値](#返り値-2)
+    - [使い方](#使い方-6)
     - [例](#例-6)
-- [データ取得API](#データ取得api)
-    - [対応するNBT](#対応するnbt)
+- [LostItemsAPI](#lostitemsapi)
+  - [没収アイテム数取得](#没収アイテム数取得)
     - [引数](#引数-7)
     - [返り値](#返り値-3)
+    - [使い方](#使い方-7)
     - [例](#例-7)
+  - [没収アイテム返還](#没収アイテム返還)
+    - [引数](#引数-8)
+    - [使い方](#使い方-8)
+    - [例](#例-8)
+- [ModifierAPI](#modifierapi)
+  - [補正対象](#補正対象)
+  - [補正の追加](#補正の追加)
+    - [引数](#引数-9)
+    - [使い方](#使い方-9)
+    - [例](#例-9)
+  - [補正の削除](#補正の削除)
+    - [引数](#引数-10)
+    - [使い方](#使い方-10)
+    - [例](#例-10)
+- [データ取得API](#データ取得api)
+    - [対応するNBT](#対応するnbt)
+    - [引数](#引数-11)
+    - [返り値](#返り値-4)
+    - [使い方](#使い方-11)
+    - [例](#例-11)
 - [EntityLinkAPI](#entitylinkapi)
 
 ## DamageAPI
@@ -49,6 +77,11 @@
 
 Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
+
+#### 使い方
+```mcfunction
+function lib:damage/
+```
 
 ### 補正functionについて
 補正function(`lib:damage/modifier`)を実行することで、信仰等の自身のダメージ補正値をArgument.Damageに適用するよ。  
@@ -123,6 +156,11 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 注: 実装の都合上、function `lib:heal/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
 
+#### 使い方
+```mcfunction
+function lib:heal/
+```
+
 #### 例
 ```mcfunction
 # 引数の設定
@@ -148,6 +186,11 @@ Note: 実装の都合上、function `lib:damage/`を呼び出してもArgument�
 | 実行者         |   o   | Player     | MPを増減させるプレイヤー |
 | `$Fluctuation` |   o   | Scoreboard | MPの増減量               |
 
+#### 使い方
+```mcfunction
+function lib:mp/fluctuation
+```
+
 #### 例
 ```mcfunction
 scoreboard players set $Fluctuation Lib <number>
@@ -162,6 +205,11 @@ execute as <selector> run function lib:mp/fluctuation
 | :--------- | :---: | :--------- | :--------------------- |
 | 実行者     |   o   | Player     | MPを設定するプレイヤー |
 | `$Set`     |   o   | Scoreboard | MPの設定値             |
+
+#### 使い方
+```mcfunction
+function lib:mp/set
+```
 
 #### 例
 ```mcfunction
@@ -185,6 +233,11 @@ execute as <selector> run function lib:mp/set
 | :----- | :----------: | :--------- | :------------------------- |
 | Result |     0,1      | Scoreboard | 対象がMPを持っているか否か |
 
+#### 使い方
+```mcfunction
+execute store success ~ run function lib:mp/check
+```
+
 #### 例
 ```mcfunction
 scoreboard players set $CheckMP Lib <number>
@@ -206,9 +259,14 @@ MPの現在値を取得します。
 | :----- | :----------: | :--------- | :--------------- |
 | Result |     0..      | Scoreboard | 対象のMPの現在値 |
 
+#### 使い方
+```mcfunction
+execute store result ~ run function lib:mp/get
+```
+
 #### 例
 ```mcfunction
-execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/get
+execute as <selector> store result score <entity> OBJECTIVE run function lib:mp/get
 ```
 
 ### MP最大値取得
@@ -226,11 +284,143 @@ MPの最大値を取得します。
 | :----- | :----------: | :--------- | :--------------- |
 | Result |     0..      | Scoreboard | 対象のMPの最大値 |
 
-#### 例
+#### 使い方
 ```mcfunction
-execute as <selector> store success score <entity> OBJECTIVE run function lib:mp/get_max
+execute store result ~ run function lib:mp/get_max
 ```
 
+#### 例
+```mcfunction
+execute as <selector> store result score <entity> OBJECTIVE run function lib:mp/get_max
+```
+
+
+## LostItemsAPI
+プレイヤーの失ったアイテムに対するAPI
+
+### 没収アイテム数取得
+没収されたアイテムのスロット数を取得します。
+
+#### 引数
+| 要求データ | 必須  | 型     | 説明               |
+| :--------- | :---: | :----- | :----------------- |
+| 実行者     |   o   | Player | 取得するプレイヤー |
+
+#### 返り値
+| データ | 想定される値 | 型         | 説明                                 |
+| :----- | :----------: | :--------- | :----------------------------------- |
+| Result |     0..      | Scoreboard | 対象の没収されたアイテムのスロット数 |
+
+#### 使い方
+```mcfunction
+execute store result ~ run function api:lost_items/get_length
+```
+
+#### 例
+```mcfunction
+# 実行者の没収されたアイテムのスロット数を$SlotItemCount Temporaryに取得する
+    execute store result score $SlotItemCount Temporary run function api:lost_items/get_length
+```
+
+### 没収アイテム返還
+没収されたアイテムをランダムに指定したスロット数分返却します。  
+一定の確率で指定したスロット数より少ない数が返却されることがあります。
+
+#### 引数
+| 要求データ     | 必須  | 型     | 説明               |
+| :------------- | :---: | :----- | :----------------- |
+| 実行者         |   o   | Player | 返却するプレイヤー |
+| Argument.Count |   o   | int    | 返却するスロット数 |
+
+#### 使い方
+```mcfunction
+function api:lost_items/give
+```
+
+#### 例
+```mcfunction
+# 引数の設定
+    # 返却するスロット数 = 10個
+        data modify storage lib: Argument.Count set value 10
+# 返却するプレイヤーの上にアイテムを返却
+    execute positioned ~ ~3 ~ run function api:lost_items/give
+```
+
+
+## ModifierAPI
+プレイヤーの与/被ダメージやHP/MP回復量に掛かる補正に対するAPI
+
+### 補正対象
+* Attack
+  * Base (attack/base)
+  * Physical (attack/physical)
+  * Magic (attack/magic)
+  * None (attack/none)
+  * Fire (attack/fire)
+  * Water (attack/water)
+  * Thunder (attack/thunder)
+* Defense
+  * Base (defense/base)
+  * Physical (defense/physical)
+  * Magic (defense/magic)
+  * None (defense/none)
+  * Fire (defense/fire)
+  * Water (defense/water)
+  * Thunder (defense/thunder)
+* Heal (heal)
+* MPRegen (mp_regen)
+
+### 補正の追加
+指定したステータスに補正を追加します。
+
+#### 引数
+| 要求データ         | 必須  | 型                                       | 説明                                                                                              |
+| :----------------- | :---: | :--------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| 実行者             |   o   | Player                                   | 補正を与える対象                                                                                  |
+| Argument.UUID      |   o   | int[4]                                   | 削除するときに利用するID                                                                          |
+| Argument.Amount    |   o   | double                                   | 補正値                                                                                            |
+| Argument.Operation |   o   | "add"  \| "multiply_base"  \| "multiply" | 補正計算方法<br>計算方法は[Gamepedia](https://minecraft.fandom.com/wiki/Attribute#Operations)参照 |
+
+#### 使い方
+```mcfunction
+function api:player_modifier/<補正対象>/add
+```
+
+#### 例
+```mcfunction
+# 引数の設定
+    # UUID
+        data modify storage api: Argument.UUID set value [I;1,1,0,0]
+    # 補正値 +15%
+        data modify storage api: Argument.Amount set value 0.15
+    # 補正方法
+        data modify storage api: Argument.Operation set value "multiply_base"
+# 補正の追加(この場合与える物理ダメージが15%上昇する)
+    function api:player_modifier/attack/physical/add
+```
+
+### 補正の削除
+指定したステータスの指定されたUUIDの補正を削除します。
+
+#### 引数
+| 要求データ    | 必須  | 型     | 説明               |
+| :------------ | :---: | :----- | :----------------- |
+| 実行者        |   o   | Player | 補正を削除する対象 |
+| Argument.UUID |   o   | int[4] | 削除するID         |
+
+#### 使い方
+```mcfunction
+function api:player_modifier/<補正対象>/remove
+```
+
+#### 例
+```mcfunction
+# 引数の設定
+    # UUID
+        data modify storage api: Argument.UUID set value [I;1,1,0,0]
+# 補正の削除
+    function api:player_modifier/attack/physical/remove
+```
 
 ## データ取得API
 実行者のデータを軽量に取得し、storageに代入します。
@@ -296,6 +486,7 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 * ShoulderEntityRight
 * seenCredits
 * recipeBook
+
 #### 引数
 | 要求データ | 必須  | 型     | 説明                 |
 | :--------- | :---: | :----- | :------------------- |
@@ -305,6 +496,11 @@ execute as <selector> store success score <entity> OBJECTIVE run function lib:mp
 | データ          | 想定される値 | 型      | 説明             |
 | :-------------- | :----------: | :------ | :--------------- |
 | api: <データ名> |      -       | storage | 対象のMPの最大値 |
+
+#### 使い方
+```mcfunction
+function api:data_get/<対応するNBT>
+```
 
 #### 例
 ```mcfunction

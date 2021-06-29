@@ -108,21 +108,21 @@ autoを使えるのはこのトリガーの一覧の物だけだよ これ以外
 #### トリガーのリスト
 |           ID           | トリガー                 | 実装済 |      ID      | トリガー           | 実装済 |
 | :--------------------: | :----------------------- | :----: | :----------: | :----------------- | :----: |
-|        onClick         | 右クリック               |   ○    |    sneak     | スニーク           |   ○    |
-|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   ○    |
-|        itemUse         | 使用                     |   ○    |   sneak2s    | 2秒間スニーク      |   ○    |
-|        onAttack        | Entityを攻撃             |   ○    |   sneak3s    | 3秒間スニーク      |   ○    |
-|    onAttackByMelee     | Entityを近接攻撃         |   ○    |   sneak4s    | 4秒間スニーク      |   ○    |
-|  onAttackByProjectile  | Entityを遠距離攻撃       |   ○    |   sneak5s    | 5秒間スニーク      |   ○    |
-|        onDamage        | 被ダメージ               |   ○    |   sneak10s   | 10秒間スニーク     |   ○    |
-|  onDamageFromExplode   | 被爆発ダメージ           |   ○    |  keepSneak   | 0秒以上スニーク    |   ○    |
-|    onDamageFromBurn    | 被延焼ダメージ           |   ○    | keepSneak1s  | 1秒間以上スニーク  |   ○    |
-|   onDamageFromEntity   | 被攻撃ダメージ           |   ○    | keepSneak2s  | 2秒間以上スニーク  |   ○    |
-|   onDamageFromMelee    | 被近接ダメージ           |   ○    | keepSneak3s  | 3秒間以上スニーク  |   ○    |
-| onDamageFromProjectile | 被遠距離ダメージ         |   ○    | keepSneak4s  | 4秒間以上スニーク  |   ○    |
-|        onKilled        | Entityを殺害             |   ○    | keepSneak5s  | 5秒間以上スニーク  |   ○    |
-|    onKilledByMelee     | Entityを近接攻撃で殺害   |   ○    | keepSneak10s | 10秒間以上スニーク |   ○    |
-|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   ○    |   passive    | 常時               |   ○    |
+|        onClick         | 右クリック               |   o    |    sneak     | スニーク           |   o    |
+|          shot          | 発射                     |   ×    |   sneak1s    | 1秒間スニーク      |   o    |
+|        itemUse         | 使用                     |   o    |   sneak2s    | 2秒間スニーク      |   o    |
+|        onAttack        | Entityを攻撃             |   o    |   sneak3s    | 3秒間スニーク      |   o    |
+|    onAttackByMelee     | Entityを近接攻撃         |   o    |   sneak4s    | 4秒間スニーク      |   o    |
+|  onAttackByProjectile  | Entityを遠距離攻撃       |   o    |   sneak5s    | 5秒間スニーク      |   o    |
+|        onDamage        | 被ダメージ               |   o    |   sneak10s   | 10秒間スニーク     |   o    |
+|  onDamageFromExplode   | 被爆発ダメージ           |   o    |  keepSneak   | 0秒以上スニーク    |   o    |
+|    onDamageFromBurn    | 被延焼ダメージ           |   o    | keepSneak1s  | 1秒間以上スニーク  |   o    |
+|   onDamageFromEntity   | 被攻撃ダメージ           |   o    | keepSneak2s  | 2秒間以上スニーク  |   o    |
+|   onDamageFromMelee    | 被近接ダメージ           |   o    | keepSneak3s  | 3秒間以上スニーク  |   o    |
+| onDamageFromProjectile | 被遠距離ダメージ         |   o    | keepSneak4s  | 4秒間以上スニーク  |   o    |
+|        onKilled        | Entityを殺害             |   o    | keepSneak5s  | 5秒間以上スニーク  |   o    |
+|    onKilledByMelee     | Entityを近接攻撃で殺害   |   o    | keepSneak10s | 10秒間以上スニーク |   o    |
+|  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   o    |   passive    | 常時               |   o    |
 
 
 #### 信仰のリスト

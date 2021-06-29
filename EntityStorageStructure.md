@@ -2,35 +2,68 @@
 ```
 root : entity
 └ MobData : Compound
-  └ Defense : Compound
-    ├ Physical : float
-    ├ Magic : float
-    ├ Fire : float
-    ├ Water : float
-    └ Thunder : float
+   ├ Attack : Compound
+   │ ├ Base : double
+   │ ├ Physical : double
+   │ ├ Magic : double
+   │ ├ None : double
+   │ ├ Fire : double
+   │ ├ Water : double
+   │ └ Thunder : double
+   │
+   └ Defense : Compound
+      ├ Base : double
+      ├ Physical : double
+      ├ Magic : double
+      ├ None : double
+      ├ Fire : double
+      ├ Water : double
+      └ Thunder : double
 
 root : player
 ├ Name : String
 ├ LostItems : Item[]
 ├ Modifiers : Compound
-│ ├ Heal : float
-│ ├ Attack : float
-│ │ ├ Base : float
-│ │ ├ Physical : float
-│ │ ├ Magic : float
-│ │ ├ None : float
-│ │ ├ Fire : float
-│ │ ├ Water : float
-│ │ └ Thunder : float
+│ ├ Heal : double
+│ ├ MPRegen : double
+│ ├ Attack : Compound
+│ │ ├ Base : double
+│ │ ├ Physical : double
+│ │ ├ Magic : double
+│ │ ├ None : double
+│ │ ├ Fire : double
+│ │ ├ Water : double
+│ │ └ Thunder : double
 │ │
-│ └ Defense : Compound
-│ │ ├ Base : float
-│ │ ├ Physical : float
-│ │ ├ Magic : float
-│ │ ├ None : float
-│ │ ├ Fire : float
-│ │ ├ Water : float
-│ │ └ Thunder : float
+│ ├ Defense : Compound
+│ │ ├ Base : double
+│ │ ├ Physical : double
+│ │ ├ Magic : double
+│ │ ├ None : double
+│ │ ├ Fire : double
+│ │ ├ Water : double
+│ │ └ Thunder : double
+│ │ 
+│ └ Modifier : Compound
+│    ├ Heal : double[]
+│    ├ MPRegen : double[]
+│    ├ Attack : Compound
+│    │ ├ Base : double[]
+│    │ ├ Physical : double[]
+│    │ ├ Magic : double[]
+│    │ ├ None : double[]
+│    │ ├ Fire : double[]
+│    │ ├ Water : double[]
+│    │ └ Thunder : double[]
+│    │
+│    └ Defense : Compound
+│       ├ Base : double[]
+│       ├ Physical : double[]
+│       ├ Magic : double[]
+│       ├ None : double[]
+│       ├ Fire : double[]
+│       ├ Water : double[]
+│       └ Thunder : double[]
 │
 ├ ContextStash : Compound
 │ ├ id : Compound
