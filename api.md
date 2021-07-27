@@ -423,7 +423,8 @@ function api:player_modifier/<補正対象>/remove
 ```
 
 ## データ取得API
-実行者のデータを軽量に取得し、storageに代入します。
+実行者のデータを軽量に取得し、storageに代入します。  
+このAPIをMobに対して利用すると負荷が増えることが想定されるので利用しないでください。
 
 #### 対応するNBT
 * id
