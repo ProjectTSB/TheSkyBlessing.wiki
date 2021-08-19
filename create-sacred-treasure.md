@@ -123,7 +123,7 @@ autoは以下のトリガーが指定されてるとき、神器のスロット�
 |        onKilled        | Entityを殺害             |   o    | keepSneak5s  | 5秒間以上スニーク                                                  |   o    |
 |    onKilledByMelee     | Entityを近接攻撃で殺害   |   o    | keepSneak10s | 10秒間以上スニーク                                                 |   o    |
 |  onKilledByProjectile  | Entityを遠距離攻撃で殺害 |   o    |   passive    | 常時                                                               |   o    |
-|       equipping        | 装備した時               |   o    |    rejoin    | プレイヤーの再join時<br>必ず[ここ](RejoinRule)を読んで使用すること |   o    |
+|       equipping        | 装備の着脱時             |   o    |    rejoin    | プレイヤーの再join時<br>必ず[ここ](RejoinRule)を読んで使用すること |   o    |
 
 
 #### 信仰のリスト
@@ -165,7 +165,6 @@ AttackInfoに以下の要素を任意で設定してね。
 
 #### CoolDownの種類
 神器の発動間隔を制御できるクールダウンにはLocalCoolDownとSpecialCoolDownがあるよ。  
-
 * LocalCoolDown  
   そのアイテムにのみCoolDownがかかるよ。
 * SpecialCoolDown  
@@ -234,8 +233,7 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 ## 5. 基本的な情報
 * [コーディング規則](convetion)にしたがってね
 
-* 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。
-
+* 一時的にスコアを扱いたいときはobjective: `Temporary`を使ってね。  
   ※最後にresetを必ずしてね
 
 * 一時的にstorageを扱いたいときはstorage: `asset:temp`を使ってね。  
@@ -243,7 +241,7 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 
 * tickを跨ぐスコアを使いたい場合はテンプレート生成時に`神器/テンプレート: 初期化処理`を選択してスコアボードを追加してね
 
-* 神器でobject, tag, score_holderを定義する際はほかの神器と干渉しないように、名前の先頭に`神器IDを36進数に変換した値.`をつけてね  
+* 神器でobject, tag, score_holderを定義する際はほかの神器と干渉しないように、名前の先頭に`${神器IDを36進数に変換した値}.`をつけてね  
 神器IDが123の場合：123の36進数 = 3fなので、`3f.Owner`や`3f.Hit`などの命名にする  
 36進数への変換は[ここ](https://www.muryou-tools.com/sinsuu-change.php)でできるよ
 
@@ -251,9 +249,6 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
   10000 0(1) 10000にはシャルカーボックスがあるので注意。
 
 * -1 -1 ~ 0 0は常にロードされてるけど描画に影響する物には使わないでね
-
-* entity: 0-0-0-0-0はkillしたりしない限り自由に利用することができるよ(e.g. Pos代入, Pos取得)  
-  ただし、利用前の状況は想定できないので必ず上書き類の動作をしてね
 
 ### tickをまたぐ処理の実装の仕方
 tickをまたぐ処理を実装したくなることがあると思うんだけど、そういう時は必ず1tickループのscheduleを使用してね
@@ -296,22 +291,30 @@ tickをまたぐ処理を実装したくなることがあると思うんだけ�
 ```
 asset:context
 ├ id
-│ ├ auto : int
-│ ├ mainhand : int
-│ ├ offhand : int
-│ ├ head : int
-│ ├ chest : int
-│ ├ legs : int
-│ └ feet : int
+│ ├ auto : int | null
+│ ├ mainhand : int | null
+│ ├ offhand : int | null
+│ ├ head : int | null
+│ ├ chest : int | null
+│ ├ legs : int | null
+│ ├ feet : int | null
+│ └ all (trigger equip/dis_equip限定)
+│    ├ auto : int | null
+│    ├ mainhand : int | null
+│    ├ offhand : int | null
+│    ├ head : int | null
+│    ├ chest : int | null
+│    ├ legs : int | null
+│    └ feet : int | null
 │
 ├ Items
-│ ├ AutoSlot : string('auto' | 'mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet')
-│ ├ mainhand : Item
-│ ├ offhand : Item
-│ ├ head : Item
-│ ├ chest : Item
-│ ├ legs : Item
-│ └ feet : Item
+│ ├ AutoSlot : string('mainhand' | 'offhand' | 'head' | 'chest' | 'legs' | 'feet') | null
+│ ├ mainhand : Item | null
+│ ├ offhand : Item | null
+│ ├ head : Item | null
+│ ├ chest : Item | null
+│ ├ legs : Item | null
+│ └ feet : Item | null
 │
 └ Inventory : Readonly Item[]
 ```
