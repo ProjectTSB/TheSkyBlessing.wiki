@@ -127,11 +127,12 @@ function lib:motion/
 ```
 
 # 前方拡散Lib
-汎用Entity(0-0-0-0-0)を実行方向のランダムな位置に移動させます。
+実行entityを実行方向のランダムな位置に移動させます。
 
 #### 引数
 | 要求データ        | 必須  | 型     | 説明                             | デフォルト |
 | :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者            |   o   | Entity | 動かす実行者                     |     -      |
 | Argument.Distance |   o   | double | 実行位置からどのくらい離すか     |     -      |
 | Argument.Spread   |   o   | double | 離れた位置でどのくらい拡散するか |     -      |
 
@@ -145,14 +146,22 @@ function lib:forward_spreader/<square|circle>
 #### 例
 ```mcfunction
 # 10mで2.5mのブレが発生する矢を放つコマンド
-    # 0-0-0-0-0を視点10m先の2.5m以内のランダムな位置に移動させる
-        data modify storage lib: Argument.Distance set value 10.0
+    #> SpreadLib
+    # @private
+    #declare tag SpreadMarker
+
+    # 拡散させるEntityを召喚する
+        summon marker ~ ~ ~ {Tags:["SpreadMarker"]}
+    # ステータス設定
+        data modify storage lib: Argument.Distance set value 10
         data modify storage lib: Argument.Spread set value 2.5
-        function lib:forward_spreader/circle
+    # 拡散
+        execute as @e[type=marker,tag=SpreadMarker,limit=1] run function lib:forward_spreader/circle
     # 矢を召喚して飛ばす
         execute anchor eyes run summon arrow ^ ^ ^ {Tags:[ArrowInit]}
         scoreboard players set $VectorMagnitude 250
-        execute as @e[type=arrow,tag=ArrowInit,distance=..2] at @s facing entity 0-0-0-0-0 feet run function lib:motion/
+        execute as @e[type=arrow,tag=ArrowInit,distance=..2] at @s facing entity @e[type=marker,tag=SpreadMarker,limit=1] feet anchored eyes positioned ^ ^ ^ run function lib:motion/
     # リセット
         tag @e[type=arrow,tag=ArrowInit,distance=..2] remove ArrowInit
+        kill @e[type=marker,tag=SpreadMarker]
 ```
