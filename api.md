@@ -426,7 +426,8 @@ function api:player_modifier/<補正対象>/remove
 実行者のデータを軽量に取得し、storageに代入します。  
 このAPIをMobに対して利用すると負荷が増えることが想定されるので利用しないでください。
 
-#### 対応するNBT
+<details><summary>対応するNBT</summary>
+
 * id
 * Pos
 * Motion
@@ -487,6 +488,8 @@ function api:player_modifier/<補正対象>/remove
 * ShoulderEntityRight
 * seenCredits
 * recipeBook
+
+</details>
 
 #### 引数
 | 要求データ | 必須  | 型     | 説明                 |
