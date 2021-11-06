@@ -14,6 +14,7 @@
   - [対象に～する](#対象にする)
   - [いろいろ作りたくない！ coreになんかないの？](#いろいろ作りたくない-coreになんかないの)
   - [汎用能力タグについて](#汎用能力タグについて)
+  - [AttributeのUUIDの形式](#AttributeのUUIDの形式)
 - [6. Q & A](#6-q--a)
   - [Q. MOBがうまく動かないんだけど:anger:](#q-mobがうまく動かないんだけどanger)
   - [Q. GitEmojiの使い方わからない><](#q-gitemojiの使い方わからない)
@@ -173,6 +174,13 @@ MobAssetのMobはいくつかの汎用能力タグを利用することができ
 * `AntiFrozen `
   スケルトン限定のtagで、粉雪に入ることによるmobの種類の変化を防ぎます。**明示的に想定する場合を除いて必ず付与してください。**
 
+### AttributeのUUIDの形式
+UUID:[I;1,2,MOBID,任意]の形式で書いてね
+また、/attributeを使う場合は上記のUUIDを16進数になおしてね
+
+例: `00000001-0000-0002-0000-000500000000`
+
+16進数にする方法は[Minecraft UUID Converter](https://www.soltoder.com/mc-uuid-converter/)を使えばいいよ
 
 ## 6. Q & A
 ### Q. MOBがうまく動かないんだけど:anger:
