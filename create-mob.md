@@ -64,32 +64,32 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 
 下記の説明を読みながら9~55行の`… set value ～`の部分を記載してね
 
-|      設定名       | 必須  |     設定する型      | 説明                                                                                          | 例                                                                           |
-| :---------------: | :---: | :-----------------: | :-------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-|        ID         |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね                                       | `… value 1`                                                                  |
-|       Type        |   o   |       string        | MOBの種別<br>記述は[Typeについて](#typeについて)を参照                                        | `… value "Enemy"`                                                            |
-|   Interferable    |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                                                             | `… value true`                                                               |
-|       Name        |   x   | TextComponentString | MOBの名前                                                                                     | `… value '{"text":"MOB名","color":"red"}'`                                   |
-|  Weapon.Mainhand  |   x   |        Item         | MOBがメインハンドに持つアイテム                                                               | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
-|  Weapon.Offhand   |   x   |        Item         | MOBがオフハンドに持つアイテム                                                                 | `… value {id:"minecraft:shield"}`                                            |
-| WeaponDropChances |   x   |       Float[]       | MOBが持つアイテムのドロップ率                                                                 | `… value [1.0f,0.75f]`                                                       |
-|    Armor.Head     |   x   |        Item         | MOBが頭に装備するアイテム                                                                     | `… value {id:"minecraft:glass"}`                                             |
-|    Armor.Chest    |   x   |        Item         | MOBが胴に装備するアイテム                                                                     | `… value {id:"minecraft:iron_chestplate"}`                                   |
-|    Armor.Legs     |   x   |        Item         | MOBが脚に装備するアイテム                                                                     | `… value {id:"minecraft:golden_leggings"}`                                   |
-|    Armor.Feet     |   x   |        Item         | MOBが足に装備するアイテム                                                                     | `… value {id:"minecraft:golden_boots"}`                                      |
-| ArmorDropChances  |   x   |       Float[]       | MOBが装備するアイテムのドロップ率                                                             | `… value [0.15f,0.1f,0.0f,0.0f]`                                             |
-|      Health       |   x   |       double        | MOBの体力                                                                                     | `… value 50.0`                                                               |
-|   AttackDamage    |   x   |       double        | MOBの攻撃力                                                                                   | `… value 5.0`                                                                |
-|      Defense      |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt<br>小ダメージの場合約4%/1ptカット<br>20ptを上限とする | `… value 12.0`                                                               |
-|  SpecialDefense   |   x   |       double        | MOBの防具強度力<br>1ptにつきダメージを大きく減らす<br>30ptを上限とする                        | `… value 4.0`                                                                |
-|       Speed       |   x   |       double        | MOBの移動速度                                                                                 | `… value 2.3`                                                                |
-|    FollowRange    |   x   |       double        | MOBの探知範囲                                                                                 | `… value 25.0`                                                               |
-|  KnockBackResist  |   x   |       double        | MOBのノックバック耐性                                                                         | `… value 0.5`                                                                |
-|  Resist.Physical  |   x   |       double        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 0.9`                                                                |
-|   Resist.Magic    |   x   |       double        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1.0`                                                                |
-|    Resist.Fire    |   x   |       double        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 1.0`                                                                |
-|   Resist.Water    |   x   |       double        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.85`                                                               |
-|  Resist.Thunder   |   x   |       double        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.4`                                                                |
+|      設定名       | 必須  |     設定する型      | 説明                                                                                          | 例                                                                                    |
+| :---------------: | :---: | :-----------------: | :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------          |
+|        ID         |   o   |         int         | MOBのID<br>スプレッドシートのID欄の物をそのまま入れてね                                       | `… value 1`                                                                           |
+|       Type        |   o   |       string        | MOBの種別<br>記述は[Typeについて](#typeについて)を参照                                        | `… value "Enemy"`                                                                     |
+|   Interferable    |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                                                             | `… value true`                                                                        |
+|       Name        |   x   | TextComponentString | MOBの名前                                                                                     | `… value '{"text":"MOB名","color":"red"}'`                                            |
+|  Weapon.Mainhand  |   x   |        Item         | MOBがメインハンドに持つアイテム                                                               | `… value {id:"minecraft:stick",Count:1b,tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
+|  Weapon.Offhand   |   x   |        Item         | MOBがオフハンドに持つアイテム                                                                 | `… value {id:"minecraft:shield",Count:1b}`                                            |
+| WeaponDropChances |   x   |       Float[]       | MOBが持つアイテムのドロップ率                                                                 | `… value [1.0f,0.75f]`                                                                |
+|    Armor.Head     |   x   |        Item         | MOBが頭に装備するアイテム                                                                     | `… value {id:"minecraft:glass",Count:1b}`                                             |
+|    Armor.Chest    |   x   |        Item         | MOBが胴に装備するアイテム                                                                     | `… value {id:"minecraft:iron_chestplate",Count:1b}`                                   |
+|    Armor.Legs     |   x   |        Item         | MOBが脚に装備するアイテム                                                                     | `… value {id:"minecraft:golden_leggings",Count:1b}`                                   |
+|    Armor.Feet     |   x   |        Item         | MOBが足に装備するアイテム                                                                     | `… value {id:"minecraft:golden_boots",Count:1b}`                                      |
+| ArmorDropChances  |   x   |       Float[]       | MOBが装備するアイテムのドロップ率                                                             | `… value [0.15f,0.1f,0.0f,0.0f]`                                                      |
+|      Health       |   x   |       double        | MOBの体力                                                                                     | `… value 50.0`                                                                        |
+|   AttackDamage    |   x   |       double        | MOBの攻撃力                                                                                   | `… value 5.0`                                                                         |
+|      Defense      |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt<br>小ダメージの場合約4%/1ptカット<br>20ptを上限とする | `… value 12.0`                                                                        |
+|  SpecialDefense   |   x   |       double        | MOBの防具強度力<br>1ptにつきダメージを大きく減らす<br>30ptを上限とする                        | `… value 4.0`                                                                         |
+|       Speed       |   x   |       double        | MOBの移動速度                                                                                 | `… value 2.3`                                                                         |
+|    FollowRange    |   x   |       double        | MOBの探知範囲                                                                                 | `… value 25.0`                                                                        |
+|  KnockBackResist  |   x   |       double        | MOBのノックバック耐性                                                                         | `… value 0.5`                                                                         |
+|  Resist.Physical  |   x   |       double        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 0.9`                                                                         |
+|   Resist.Magic    |   x   |       double        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1.0`                                                                         |
+|    Resist.Fire    |   x   |       double        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 1.0`                                                                         |
+|   Resist.Water    |   x   |       double        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.85`                                                                        |
+|  Resist.Thunder   |   x   |       double        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.4`                                                                         |
 
 #### Typeについて
 IDは下記のもののみが使えるよ。それぞれの意味は[ここ](tags)見てね
