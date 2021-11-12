@@ -24,13 +24,16 @@
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
 * 推奨拡張機能の導入
 
-
 ## 2. テンプレートを作成する
 まずは[MC Datapack Utility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用してMOBアセットのテンプレートを作成するよ。
 `Datapack: Create Datapack template`を実行してね。デフォルトだと`Shift + Alt + D -> Shift + Alt + T`を押すと動作するよ。
+
 すると下記の画像みたいなメニューが出てくるから`データパックにテンプレートを追加する`を選択してね。
+
 ![image](https://user-images.githubusercontent.com/46134240/100603659-c3c40f00-3348-11eb-9c6b-a190e83f1dc1.png)
+
 出てきたダイアログでデータパックを選択できるから`Asset`フォルダを指定するよ。
+
 次にテンプレートを生成する名前空間を選択できるから下記の命名規則に沿って名前を入力してね。
 
 > #### MOB名の命名規則
