@@ -60,8 +60,7 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 
 生成されたテンプレートの中に`~/summon/2.summon.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
-//TODO
-![image]()
+![image](https://user-images.githubusercontent.com/61045441/141512706-65c2b163-9b2f-4f4e-8edf-c3227124d242.png)
 
 下記の説明を読みながら9~55行の`… set value ～`の部分を記載してね
 
