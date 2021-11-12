@@ -43,8 +43,7 @@
 
 MOB名を入力すると生成するテンプレートを選ぶメニューが出るから、MOBに合わせたトリガーにチェックを付けて`OK`を押してね。
 
-//TODO
-![image]()
+![image](https://user-images.githubusercontent.com/61045441/141456783-82266e9d-5395-4911-ac14-0ee355c0e3bf.png)
 
 そしたら、IDと元となるMOBのID(entity_type)を聞かれると思うから入力してね。
 これでテンプレートが`Asset/data/asset/functions/mob/<MOB名>/~`に生成されてるはずだよ。
