@@ -57,7 +57,7 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 >
 > `Asset/data/asset/functions/mob/<MOB名>/summon/1.trigger.mcfunction` -> `~/summon/1.trigger.mcf`
 
-生成されたテンプレートの中に`~/summon/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+生成されたテンプレートの中に`~/summon/2.summon.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
 //TODO
 ![image]()
@@ -70,15 +70,15 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 |      Type       |   o   |       string        | MOBの種別<br>記述は[Typeについて](#typeについて)を参照                                      | `… value "Enemy"`                                                            |
 |  Interferable   |   o   |       boolean       | そのMOBに神器等で干渉できるか否か                                                           | `… value true`                                                               |
 |      Name       |   x   | TextComponentString | MOBの名前                                                                                   | `… value '{"text":"MOB名","color":"red"}'`                                   |
-|     Health      |   x   |        Item         | MOBの体力                                                                                   | `… value 50.0`                                                               |
 | Weapon.Mainhand |   x   |        Item         | MOBがメインハンドに持つアイテム                                                             | `… value {id:"minecraft:stick",tag:{Enchantments:[{id:"sharpness",lvl:5}]}}` |
 | Weapon.Offhand  |   x   |        Item         | MOBがオフハンドに持つアイテム                                                               | `… value {id:"minecraft:shield"}`                                            |
 |   Armor.Head    |   x   |        Item         | MOBが頭に装備するアイテム                                                                   | `… value {id:"minecraft:glass"}`                                             |
 |   Armor.Chest   |   x   |        Item         | MOBが胴に装備するアイテム                                                                   | `… value {id:"minecraft:iron_chestplate"}`                                   |
 |   Armor.Legs    |   x   |        Item         | MOBが脚に装備するアイテム                                                                   | `… value {id:"minecraft:golden_leggings"}`                                   |
-|   Armor.Feet    |   x   |       double        | MOBが足に装備するアイテム                                                                   | `… value {id:"minecraft:golden_boots"}`                                      |
+|   Armor.Feet    |   x   |        Item         | MOBが足に装備するアイテム                                                                   | `… value {id:"minecraft:golden_boots"}`                                      |
+|     Health      |   x   |       double        | MOBの体力                                                                                   | `… value 50.0`                                                               |
 |  AttackDamage   |   x   |       double        | MOBの攻撃力                                                                                 | `… value 5.0`                                                                |
-|     Defense     |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt、小ダメージの場合約4%/1ptカット<br>20ptを上限とする | `… value 12.0`                                                               |
+|     Defense     |   x   |       double        | MOBの防御力<br>大ダメージの場合0.8%/1pt<br>小ダメージの場合約4%/1ptカット<br>20ptを上限とする | `… value 12.0`                                                               |
 | SpecialDefense  |   x   |       double        | MOBの防具強度力<br>1ptにつきダメージを大きく減らす<br>30ptを上限とする                      | `… value 4.0`                                                                |
 |      Speed      |   x   |       double        | MOBの移動速度                                                                               | `… value 2.3`                                                                |
 |   FollowRange   |   x   |       double        | MOBの探知範囲                                                                               | `… value 25.0`                                                               |
