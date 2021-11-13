@@ -86,10 +86,18 @@ MOB名を入力すると生成するテンプレートを選ぶメニューが�
 |    FollowRange    |   x   |       double        | MOBの探知範囲                                                                                 | `… value 25.0`                                                                        |
 |  KnockBackResist  |   x   |       double        | MOBのノックバック耐性                                                                         | `… value 0.5`                                                                         |
 |  Resist.Physical  |   x   |       double        | MOBの物理属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 0.9`                                                                         |
-|   Resist.Magic    |   x   |       double        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 1.0`                                                                         |
-|    Resist.Fire    |   x   |       double        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 1.0`                                                                         |
+|   Resist.Magic    |   x   |       double        | MOBの魔法属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                           | `… value 0.8`                                                                         |
+|    Resist.Fire    |   x   |       double        | MOBの火属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.8`                                                                         |
 |   Resist.Water    |   x   |       double        | MOBの水属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.85`                                                                        |
 |  Resist.Thunder   |   x   |       double        | MOBの雷属性倍率<br>防御,特殊防御力での軽減計算前に補正 1.0 = 100%                             | `… value 0.4`                                                                         |
+
+#### 未設定にした場合の初期値
+|      設定名       | 初期値              |
+| :---------------: | :------------------ |
+| 所持/装備アイテム | 何も無し            |
+|    ドロップ率     | 全て0f(0%)          |
+|       耐性        | 全て1f(100%)        |
+|      その他       | 元となるMOBそのまま |
 
 #### Typeについて
 IDは下記のもののみが使えるよ。それぞれの意味は[ここ](tags)見てね
@@ -99,6 +107,8 @@ IDは下記のもののみが使えるよ。それぞれの意味は[ここ](tag
 * Projectile
 * Npc
 * Object
+
+
 
 ## 4. MOBの処理を記載する
 MOBのステータスを記載したら、最後にそのMOBがそのトリガー時にする処理を記載するよ。  
