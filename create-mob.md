@@ -177,6 +177,8 @@ MobAssetのMobはいくつかの汎用能力タグを利用することができ
   PassengersのEntityに付与することで、下のEntityが死亡した際に自動的にキルされます。
 * `AlwaysInvisible`
   常に透明エフェクトが付与されます。何らかの要因でeffectがclearされても次tickには付与し直されます。
+* `AlwaysSlowFall`
+  常に落下速度低下エフェクトが付与されます。何らかの要因でeffectがclearされても次tickには付与し直されます。
 * `AntiBurn`
   炎上に耐性を持ちます。このタグが付いている間、炎上しても次のtickには消化されます。
 * `AlwaysBurn`
