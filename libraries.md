@@ -107,8 +107,15 @@ execute if predicate lib:dimension/is_<overworld|nether|end>
 ```
 
 ## MotionLib
-実行Entity(type=!player)に実行方向の$VectorMagnitude*0.01Block分のMotionを付与します。  
+実行Entity(type=!player)に実行方向のArgument.VectorMagnitude*0.01Block分のMotionを付与します。  
 at,rotatedと併用してください
+
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者            |   o   | Entity | 動かす実行者                     |     -      |
+| Argument.VectorMagnitude |   o   | double | 実行位置からどのくらい離すか     |     -      |
+| Argument.KnockbackResist   |   ×   | boolean | ノックバック耐性を考慮するか |     false      |
 
 #### 使い方
 ```mcfunction
@@ -118,11 +125,12 @@ function lib:motion/
 #### 例
 ```mcfunction
 # 5m以内のEntityに1Block分の視点方向のMotionをかけるコマンド
-    scoreboard players set $VectorMagnitude Lib 100
+    data modify storage lib: Argument.VectorMagnitude set value 100
     execute as @e[type=!player,distance=..5] at @s run function lib:motion/
 
-# 5m以内のEntityが自分めがけて飛んでくるコマンド
-    scoreboard players set $VectorMagnitude Lib 500
+# ノックバック耐性を考慮して5m以内のEntityが自分めがけて飛んでくるコマンド
+    data modify storage lib: Argument.VectorMagnitude set value 500
+    data modify storage lib: Argument.KnockbackResist set value true
     execute as @e[type=!player,distance=..5] at @s facing entity @p feet run function lib:motion/
 ```
 
