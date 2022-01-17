@@ -1,46 +1,45 @@
-# EntityStorageの構造について
-```
-root : entity
-└ MobData : Compound
-   └ Modifiers : Compound
-      ├ Attack : Compound
-      │ ├ Base : double
-      │ ├ Physical : double
-      │ ├ Magic : double
-      │ ├ None : double
-      │ ├ Fire : double
-      │ ├ Water : double
-      │ └ Thunder : double
-      │
-      ├ Defense : Compound
-      │ ├ Base : double
-      │ ├ Physical : double
-      │ ├ Magic : double
-      │ ├ None : double
-      │ ├ Fire : double
-      │ ├ Water : double
-      │ └ Thunder : double
-      │
-      └ Modifier : Compound
-         ├ Attack : Compound
-         │ ├ Base : Modifier[]
-         │ ├ Physical : Modifier[]
-         │ ├ Magic : Modifier[]
-         │ ├ None : Modifier[]
-         │ ├ Fire : Modifier[]
-         │ ├ Water : Modifier[]
-         │ └ Thunder : Modifier[]
-         │
-         └ Defense : Compound
-            ├ Base : Modifier[]
-            ├ Physical : Modifier[]
-            ├ Magic : Modifier[]
-            ├ None : Modifier[]
-            ├ Fire : Modifier[]
-            ├ Water : Modifier[]
-            └ Thunder : Modifier[]
+# Storageの構造について
 
-root : player
+## world_manager:gimmick
+```rs
+compound GimmickStorage {
+   /// テレポーターのシステム
+   TeleporterGroups: [GroupData]
+}
+
+compound GroupData {
+   /// 識別ID
+   ID: string,
+   /// 所属するテレポーターのリスト
+   Teleporters: [TeleporterData]
+}
+
+compound TeleporterData {
+   /// 座標
+   Pos: [double] @ 3,
+   /// メタデータ
+   Data: TeleporterMetaData
+}
+
+compound TeleporterMetaData {
+   /// そのテレポーターが起動しているか 未指定の場合、起動しているものとして扱われる
+   Activate?: boolean,
+   /// テレポーターを星として見た時の色 default: "White"
+   Color?: StarColor
+}
+
+enum(string) StarColor {
+   White = "White",
+   Yellow = "Yellow"
+}
+```
+
+
+# EntityStorageの構造について
+
+## Player
+```
+root
 ├ Name : String
 ├ LostItems : Item[]
 ├ Modifiers : Compound
@@ -169,7 +168,7 @@ root : player
    └ XpTotal : CacheData<?>
 ```
 
-### Modifier
+#### Modifier
 ```
 root : Modifier
 ├ UUID : int[]@4
@@ -177,13 +176,76 @@ root : Modifier
 └ Operation : string('add' | 'multiply_base' | 'multiply')
 ```
 
-### CacheData
+#### CacheData
 ```
 root : CacheData<T>
 ├ Time : int
 └ Data : T
 ```
 
+
+## AssetMob
+```
+root
+└ MobData : Compound
+   └ Modifiers : Compound
+      ├ Attack : Compound
+      │ ├ Base : double
+      │ ├ Physical : double
+      │ ├ Magic : double
+      │ ├ None : double
+      │ ├ Fire : double
+      │ ├ Water : double
+      │ └ Thunder : double
+      │
+      ├ Defense : Compound
+      │ ├ Base : double
+      │ ├ Physical : double
+      │ ├ Magic : double
+      │ ├ None : double
+      │ ├ Fire : double
+      │ ├ Water : double
+      │ └ Thunder : double
+      │
+      └ Modifier : Compound
+         ├ Attack : Compound
+         │ ├ Base : Modifier[]
+         │ ├ Physical : Modifier[]
+         │ ├ Magic : Modifier[]
+         │ ├ None : Modifier[]
+         │ ├ Fire : Modifier[]
+         │ ├ Water : Modifier[]
+         │ └ Thunder : Modifier[]
+         │
+         └ Defense : Compound
+            ├ Base : Modifier[]
+            ├ Physical : Modifier[]
+            ├ Magic : Modifier[]
+            ├ None : Modifier[]
+            ├ Fire : Modifier[]
+            ├ Water : Modifier[]
+            └ Thunder : Modifier[]
+```
+
+
+## Spawner
+Write In Progress...
+
+
+## Island
+Write In Progress...
+
+
+## Trader
+
+
+## Teleporter
+```
+root
+└ TeleporterData : Compound
+   └ GroupID? : Boolean
+```
+
+
 > note:
 > * ここでは通称としてEntityStorageと呼んでいるが、正式名称はOhMyDatである。
-> * ここに記載されている情報は`dev/chen`ブランチを主として記載しているため、`master`ブランチとは差異がある場合があります。
