@@ -13,4 +13,4 @@
 * [ライブラリ](libraries)
 * [コーディング規則](convetion)
 #### 高度な情報
-* [EntityStorageの構造について](EntityStorageStructure)
+* [EntityStorageの構造について](StorageStructure)
