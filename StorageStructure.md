@@ -1,5 +1,51 @@
 # Storageの構造について
 
+## api:
+Write In Progress...
+
+
+## asset:context
+Write In Progress...
+
+
+## asset:mob
+Write In Progress...
+
+
+## asset:sacred_treasure
+Write In Progress...
+
+
+## asset:island
+Write In Progress...
+
+
+## asset:spawner
+Write In Progress...
+
+
+## asset:trader
+Write In Progress...
+
+
+## lib:
+Write In Progress...
+
+
+## oh_my_dat:
+Write In Progress...
+
+
+## player_manager:god
+Write In Progress...
+
+
+## player_manager:lost_item
+Write In Progress...
+```rs
+```
+
+
 ## world_manager:gimmick
 ```rs
 compound GimmickStorage {
