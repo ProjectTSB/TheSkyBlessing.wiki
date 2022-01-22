@@ -128,7 +128,7 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
         data modify storage lib: Argument.AttackType set value "Physical"
         data modify storage lib: Argument.ElementType set value "Thunder"
     # 死亡メッセージ
-        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは%2$sに串刺しにされた。","with":[{"selector":"@s"},{"nbt":"_[-4][-4][-4][-4][-4][-4][-4][-4].LatestAttackInfo.Name","storage":"oh_my_dat:","interpret":true}]}]']
+        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは%2$sに串刺しにされた。","with":[{"selector":"@s"},{"nbt":"Return.AttackerName","storage":"lib:","interpret":true}]}]']
 # 補正
     function lib:damage/modifier
 # 実行
