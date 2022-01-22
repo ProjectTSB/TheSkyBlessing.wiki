@@ -12,15 +12,16 @@
 特別な理由がない限り補正function(`lib:damage/modifier`)を実行してください。
 
 ### 引数
-| 要求データ               | 必須  | 型                                      | 説明                                                      | デフォルト |
-| :----------------------- | :---: | :-------------------------------------- | :-------------------------------------------------------- | :--------: |
-| 実行者                   |   o   | Entity                                  | ダメージを与える対象                                      |     -      |
-| Argument.Damage          |   o   | float                                   | 与えるダメージ                                            |     -      |
-| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性                                        |     -      |
-| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性                                        |  `"None"`  |
-| Argument.FixedDamage     |   x   | boolean                                 | ダメージをプレイヤーの補正値で補正しないか否か            |   false    |
-| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か                            |   false    |
-| Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か |   false    |
+| 要求データ               | 必須  | 型                                      | 説明                                                                | デフォルト |
+| :----------------------- | :---: | :-------------------------------------- | :------------------------------------------------------------------ | :--------: |
+| 実行者                   |   o   | Entity                                  | ダメージを与える対象                                                |     -      |
+| Argument.Damage          |   o   | float                                   | 与えるダメージ                                                      |     -      |
+| Argument.AttackType      |   o   | `"Physical"`/`"Magic"`                  | ダメージの第一属性                                                  |     -      |
+| Argument.ElementType     |   x   | `"None"`/`"Fire"`/`"Water"`/`"Thunder"` | ダメージの第二属性                                                  |  `"None"`  |
+| Argument.FixedDamage     |   x   | boolean                                 | ダメージをプレイヤーの補正値で補正しないか否か                      |   false    |
+| Argument.DisableParticle |   x   | boolean                                 | パーティクルを無効化するか否か                                      |   false    |
+| Argument.BypassResist    |   x   | boolean                                 | 属性耐性・防御力/防具強度・耐性エフェクトを無視するか否か           |   false    |
+| Argument.DeathMessage    |   x   | TextComponent/TextComponent[]           | 通常の死亡メッセージと置き換えて出力するメッセージ (プレイヤー専用) |     -      |
 
 Note: 実装の都合上、function `lib:damage/`を呼び出してもArgumentはリセットされない為、実行後にリセットすること。  
 リセット方法は例を参照。
@@ -85,6 +86,53 @@ function lib:damage/
         data modify storage lib: Argument.BypassResist set value true
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/
+# リセット
+    data remove storage lib: Argument
+```
+
+### DeathMessageについて
+Argument.DeathMessageにTextComponentをそのままもしくは配列として指定することで、与えたダメージによってプレイヤーが死亡した際のメッセージを変更する事が可能です。  
+同tick内に別の箇所等から同じプレイヤーにダメージを与えられた場合、死亡メッセージは上書きされます。(上書きで未指定になる可能性を含みます)  
+TextComponentをダブルクォート`""`で囲うとエスケープが必要になるため、シングルクォート`''`で囲う事をおすすめします。
+#### 簡単に言えば:
+Argument.DeathMessageに例通りTextComponentを代入するとプレイヤーの死亡メッセージを置き換えれる。  
+配列`[]`で複数指定するとランダムで一つが選ばれる。  
+同tick内に他の所から同じプレイヤーに対してlib:damage/を実行すると、死亡メッセージが上書きされる。未指定なら未指定に上書き。
+
+### 例
+死亡メッセージが二つ、プレイヤー名のみの場合
+```mcfunction
+# 引数設定
+    # ダメージ量
+        data modify storage lib: Argument.Damage set value 27.0f
+    # 属性
+        data modify storage lib: Argument.AttackType set value "Physical"
+        data modify storage lib: Argument.ElementType set value "Water"
+    # 死亡メッセージ
+        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは大量の水に押し潰された。","with":[{"selector":"@s"}]}]','[{"translate": "%1$sは降ってきた大量の水に耐えられなかった。","with":[{"selector":"@s"}]}]']
+# 補正
+    function lib:damage/modifier
+# 実行
+    execute as @p[distance=..5] run function lib:damage/
+# リセット
+    data remove storage lib: Argument
+```
+
+死亡メッセージが一つ、プレイヤー名と攻撃元の場合  
+※ 一つだけなら配列でなくとも可
+```mcfunction
+# 引数設定
+    # ダメージ量
+        data modify storage lib: Argument.Damage set value 12.0f
+    # 属性
+        data modify storage lib: Argument.AttackType set value "Physical"
+        data modify storage lib: Argument.ElementType set value "Thunder"
+    # 死亡メッセージ
+        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは%2$sに串刺しにされた。","with":[{"selector":"@s"},{"nbt":"_[-4][-4][-4][-4][-4][-4][-4][-4].LatestAttackInfo.Name","storage":"oh_my_dat:","interpret":true}]}]']
+# 補正
+    function lib:damage/modifier
+# 実行
+    execute as @a[distance=..5] run function lib:damage/
 # リセット
     data remove storage lib: Argument
 ```
