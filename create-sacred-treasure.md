@@ -22,6 +22,7 @@
 - [6. Q & A](#6-q--a)
   - [Q. 神器が動かないんだけど:anger:](#q-神器が動かないんだけどanger)
   - [Q. GitEmojiの使い方わからない><](#q-gitemojiの使い方わからない)
+  - [Q. この音だけPlaysoundで鳴らないんだけど？](#q-この音だけplaysoundで鳴らないんだけど)
   - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
 
 ## 1. 事前に済ませてね
@@ -56,9 +57,9 @@
 ## 3. 神器の基本情報の設定
 > 注: ここから先基本的にfunction名は下記のような省略した形で記載するよ
 >
-> `Asset/data/asset/functions/sacred_treasure/<神器名>/_.give.mcfunction` -> `~/_.give.mcf`
+> `Asset/data/asset/functions/sacred_treasure/<神器名>/give/2.give.mcfunction` -> `~/give/2.give.mcf`
 
-生成されたテンプレートの中に`~/_.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+生成されたテンプレートの中に`~/give/2.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
 ![image](https://user-images.githubusercontent.com/46134240/104893390-b7f2e180-59b6-11eb-858f-a6d1b6de87ef.png)
 
@@ -198,20 +199,20 @@ Slot指定なし(Any)は干渉するから**使わないでね**
 
 だからトリガーイベントを受け取って処理する部分を作るよ。
 
-テンプレートの中に`~/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+テンプレートの中に`~/trigger/1.trigger.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
 ![image](https://user-images.githubusercontent.com/46134240/104895951-dad2c500-59b9-11eb-836c-1b49fe13fe9a.png)
 
-このファイルが呼び出された時にstorage: `asset:context`の`id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/2.check_condition.mcf`を実行してね。
+このファイルが呼び出された時にstorage: `asset:context`の`id`にプレイヤーの各装備のIDが入ってるからそれをチェックして、`~/trigger/2.check_condition.mcf`を実行してね。
 
 そのためにこのファイルの8行目、`id{<slot>:<id>}`を以下の形式で書き換えてね。
 
 slot: slotIDを記入してね
 
-id: `~/_.give.mcf`の12行目で定義した神器ID
+id: `~/give/2.give.mcf`の12行目で定義した神器ID
 
 ### 4.2. 発動条件をチェックする
-テンプレートの中に`~/2.check_condition.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+テンプレートの中に`~/trigger/2.check_condition.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
 ![image](https://user-images.githubusercontent.com/46134240/102341504-469cc900-3fdb-11eb-9d8f-b24b84f06f6c.png)
 
@@ -224,7 +225,7 @@ id: `~/_.give.mcf`の12行目で定義した神器ID
 書く場合は10行目からの部分に書いてね。発動条件が満たされてない場合はCanUsedタグをremoveするように処理するといいよ。
 
 ### 4.3. 神器の効果を作る
-テンプレートの中に`~/3.main.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
+テンプレートの中に`~/trigger/3.main.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
 ![image](https://user-images.githubusercontent.com/46134240/102341559-59af9900-3fdb-11eb-9bcf-c925255faaba.png)
 
@@ -257,34 +258,34 @@ tickをまたぐ処理を実装したくなることがあると思うんだけ�
 
 例:
 ```mcfunction
-#> asset:sacred_treasure/example/3.main
+#> asset:sacred_treasure/example/trigger/3.main
 #
 # 神器のメイン処理部
 #
-# @within function asset:sacred_treasure/example/2.check_condition
+# @within function asset:sacred_treasure/example/trigger/2.check_condition
 
 # 基本的な使用時の処理(MP消費や使用回数の処理など)を行う auto/feet/legs/chest/head/mainhand/offhandを記載してね
-    function asset:sacred_treasure/lib/use/auto
+    function asset:sacred_treasure/common/use/auto
 
 # ここから先は神器側の効果の処理を書く
     summon falling_block ~ ~ ~ {Tags:["example"],BlockState:{Name:"minecraft:smoker",Properties:{lit:"true"}},Time:1}
 # 煙を吐く
-    function asset:sacred_treasure/example/3.1.smoke
+    function asset:sacred_treasure/example/trigger/3.1.smoke
 ```
 
 ```mcfunction
-#> asset:sacred_treasure/example/3.1.smoke
+#> asset:sacred_treasure/example/trigger/3.1.smoke
 #
 # 煙を吐く
 #
 # @within function
-#   asset:sacred_treasure/example/3.main
-#   asset:sacred_treasure/example/3.1.smoke
+#   asset:sacred_treasure/example/trigger/3.main
+#   asset:sacred_treasure/example/trigger/3.1.smoke
 
 # 喫煙者から煙を吐く
     execute as @e[type=falling_block,tag=example] at @s run particle smoke ~ ~ ~ 1 1 1 0.5 50
 # 次tickの予約 //limit=1を付けることでif entityは軽量化が可能
-    execute if entity @e[type=falling_block,tag=example,limit=1] run schedule function asset:sacred_treasure/example/3.1.smoke 1t
+    execute if entity @e[type=falling_block,tag=example,limit=1] run schedule function asset:sacred_treasure/example/trigger/3.1.smoke 1t
 ```
 
 
@@ -322,11 +323,11 @@ asset:context
 ```
 
 ### テスト方法
-1. ワールドに入って`function asset:sacred_treasure/<神器名>/_.give`を実行してね。
+1. ワールドに入って`function asset:sacred_treasure/<神器名>/give/2.give`を実行してね。
 
-1. `function player_manager:believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
+1. `function lib:debug/change_believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
 
-  その他の方法: `lib:debug/debug_privilege/`を実行してね。MPと信仰を無視して神器が使えるよ。
+  その他の方法: `function lib:debug/debug_privilege/`を実行してね。MPと信仰を無視して神器が使えるよ。
 
 1. 本来の方法で神器を使ってね。
 
