@@ -92,12 +92,12 @@ function lib:damage/
 
 ### DeathMessageについて
 Argument.DeathMessageにTextComponentをそのままもしくは配列として指定することで、与えたダメージによってプレイヤーが死亡した際のメッセージを変更する事が可能です。  
-同tick内に別の箇所等から同じプレイヤーにダメージを与えられた場合、死亡メッセージは上書きされます。(上書きで未指定になる可能性を含みます)  
+同tick内に別の箇所等から同じプレイヤーに対してlib:damage/を実行した場合、死亡メッセージは上書きされます。(上書きで未指定になる可能性を含みます)  
 TextComponentをダブルクォート`""`で囲うとエスケープが必要になるため、シングルクォート`''`で囲う事をおすすめします。
 #### 簡単に言えば:
-Argument.DeathMessageに例通りTextComponentを代入するとプレイヤーの死亡メッセージを置き換えれる。  
-配列`[]`で複数指定するとランダムで一つが選ばれる。  
-同tick内に他の所から同じプレイヤーに対してlib:damage/を実行すると、死亡メッセージが上書きされる。未指定なら未指定に上書き。
+Argument.DeathMessageに例通りTextComponentを代入するとプレイヤーの死亡メッセージを置き換えられる。  
+複数指定するとランダムで一つが選ばれる。  
+同tick内に同じプレイヤーに対してlib:damage/を実行すると、死亡メッセージが上書きされる。未指定なら未指定に上書き。
 
 ### 例
 死亡メッセージが二つ、プレイヤー名のみの場合
@@ -109,7 +109,8 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
         data modify storage lib: Argument.AttackType set value "Physical"
         data modify storage lib: Argument.ElementType set value "Water"
     # 死亡メッセージ
-        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは大量の水に押し潰された。","with":[{"selector":"@s"}]}]','[{"translate": "%1$sは降ってきた大量の水に耐えられなかった。","with":[{"selector":"@s"}]}]']
+        data modify storage lib: Argument.DeathMessage append value '[{"translate": "%1$sは大量の水に押し潰された。","with":[{"selector":"@s"}]}]'
+        data modify storage lib: Argument.DeathMessage append value '[{"translate": "%1$sは降ってきた大量の水に耐えられなかった。","with":[{"selector":"@s"}]}]'
 # 補正
     function lib:damage/modifier
 # 実行
@@ -118,8 +119,7 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
     data remove storage lib: Argument
 ```
 
-死亡メッセージが一つ、プレイヤー名と攻撃元の場合  
-※ 一つだけなら配列でなくとも可
+死亡メッセージが一つ、プレイヤー名と攻撃元の場合
 ```mcfunction
 # 引数設定
     # ダメージ量
@@ -128,7 +128,7 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
         data modify storage lib: Argument.AttackType set value "Physical"
         data modify storage lib: Argument.ElementType set value "Thunder"
     # 死亡メッセージ
-        data modify storage lib: Argument.DeathMessage set value ['[{"translate": "%1$sは%2$sに串刺しにされた。","with":[{"selector":"@s"},{"nbt":"Return.AttackerName","storage":"lib:","interpret":true}]}]']
+        data modify storage lib: Argument.DeathMessage append value '[{"translate": "%1$sは%2$sに串刺しにされた。","with":[{"selector":"@s"},{"nbt":"Return.AttackerName","storage":"lib:","interpret":true}]}]'
 # 補正
     function lib:damage/modifier
 # 実行
