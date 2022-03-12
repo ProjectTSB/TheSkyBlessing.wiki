@@ -25,6 +25,7 @@
 ## 1. 事前に済ませてね
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
 * 推奨拡張機能の導入
+* スプレッドシートに記入
 
 ## 2. テンプレートを作成する
 まずは[MC Datapack Utility](https://marketplace.visualstudio.com/items?itemName=ChenCMD.mc-datapack-utility)を利用してMOBアセットのテンプレートを作成するよ。  
