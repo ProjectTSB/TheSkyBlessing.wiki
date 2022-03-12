@@ -8,7 +8,7 @@
 - [Uninterferable](#uninterferable)
 
 ## Friend
-味方Entityに付与されるtagです。
+プレイヤーを含む味方Entityに付与されるtagです。
 
 
 ## Enemy
