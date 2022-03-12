@@ -40,7 +40,7 @@
 次にテンプレートを生成する名前空間を選択できるから下記の命名規則に沿って名前を入力してね。
 
 > #### MOB名の命名規則
-> * `<四桁のID>.<MOB名(snake_case)>`で名前を記述してね
+> * `<四桁のID>.<MOB名(snake_case)>`で名前を記述してね。0パディングするよ
 > * MOB名は基本的に英語に翻訳したものを使うよ (英語が出来ない場合は[Google翻訳](https://translate.google.co.jp/?hl=ja&tab=wT)や[みらい翻訳](https://miraitranslate.com/trial), [DeepL](https://www.deepl.com/ja/translator)とか使ってみてね)
 > * 各単語を`_`区切ってね
 > * 英語に翻訳できないような物はローマ字にしてね
