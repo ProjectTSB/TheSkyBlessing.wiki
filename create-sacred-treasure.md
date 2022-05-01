@@ -184,6 +184,7 @@ AttackInfoに以下の要素を任意で設定してね。
 |   legs   | 4      |
 |  chest   | 5      |
 |   head   | 6      |
+|   hotbar   | 7      |
 
 例: `'{…,UUID:[I;1,1,164,2],Slot:"offhand"}'`
 
