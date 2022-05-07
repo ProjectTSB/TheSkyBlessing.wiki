@@ -7,6 +7,7 @@
 - [ディメンションチェックpredicate](#ディメンションチェックpredicate)
 - [MotionLib](#motionlib)
 - [前方拡散Lib](#前方拡散lib)
+- [Entity拡散Lib](#Entity拡散Lib)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -161,4 +162,24 @@ function lib:forward_spreader/<square|circle>
     # リセット
         tag @e[type=arrow,tag=ArrowInit,distance=..2] remove ArrowInit
         kill @e[type=marker,tag=SpreadMarker]
+```
+
+# Entity拡散Lib
+実行Entityを実行座標を中心としたランダムな座標へ移動させます。
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者            |   o   | Entity | 動かす対象Entity                     |     -      |
+| 実行座標 |   o   | Pos | 移動の中心座標     |     -      |
+| Argument.Bounds   |   o   | double[2][3] | X,Y,Zの-,+方向の最大移動範囲 |     -      |
+#### 使い方
+```mcfunction
+function function lib:spread_entity/
+```
+#### 例
+```mcfunction
+# 実行座標を中心として-x方向に1、+x方向に1、-y方向に0.2、+y方向に0.8、-z方向に1、+z方向に1の立方体内のランダムな位置にmarkerを移動
+    summon marker ~ ~0.5 ~ {Tags:["Exemple"]}
+    data modify storage lib: Argument.Bounds set value [[1d,1d],[0.2d,0.8d],[1d,1d]]
+    execute as @e[type=marker,tag=Exemple] at @s run function lib:spread_entity/
 ```
