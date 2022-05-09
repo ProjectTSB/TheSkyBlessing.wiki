@@ -98,7 +98,7 @@ note: slotがhotbarの神器を作る場合は「神器/テンプレート」は
 |   chest   |    胸防具    |   o    |
 |   head    |    頭防具    |   o    |
 | inventory | インベントリ |   x    |
-|  hotbar   |  ホットバー  |   x    |
+|  hotbar   |  ホットバー  |   o    |
 |   auto    |   自動判定   |   o    |
 
 #### slot: autoについて
