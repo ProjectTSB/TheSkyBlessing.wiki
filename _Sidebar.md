@@ -2,6 +2,7 @@
 ### How to
 * [Gitの基本的な使い方](How-to-use-Git)
   * [Github TIPS](TSB-GitHub-TIPS)
+  * [Conflitの解消方法](resolve-conflict)
 * [神器の作り方](create-sacred-treasure)
 * [Mobの作り方](create-mob)
 ---
