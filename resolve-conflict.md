@@ -6,7 +6,7 @@
 
 TSBで神器、mobを作る時はmcfunctionでConflictが起きることはほぼ無いですが、
 
-functionタグのjsonファイルは全ての神器やMobで共通のためConflictする可能性があります。
+functionタグのjsonファイルは全神器やMobで共通のものがあるためConflictする可能性があります。
 
 #### Conflictする可能性があるファイルの例
 * click.carrot_on_a_stick.json
@@ -18,7 +18,7 @@ A: ファイルによる。
 
 一般論ではファイルごとに対処方法は違うのでエラー起こさないようによしなにやってとなりますが、
 
-TSBの神器/Mob共通ファイルでは以下の手順で解消できます。
+TSBの神器やMobで使われるjsopnファイルでは以下の手順で解消できます。
 
 1. vscodeのgitのUIを開く
 1. Conflictが起こっている場合そのファイルが表示されているので開く
