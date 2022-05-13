@@ -8,7 +8,7 @@ TSBで神器、mobを作る時はmcfunctionでConflictが起きることはほ�
 
 functionタグのjsonファイルは全ての神器やMobで共通のためConflictする可能性があります。
 
-#### Conflictする可能性がファイルの例
+#### Conflictする可能性があるファイルの例
 * click.carrot_on_a_stick.json
 * gice.json
 * register.json
