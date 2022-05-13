@@ -10,7 +10,7 @@ functionタグのjsonファイルは全ての神器やMobで共通のためConfl
 
 #### Conflictする可能性があるファイルの例
 * click.carrot_on_a_stick.json
-* gice.json
+* give.json
 * register.json
 
 # どうやってConflictを解消するの？
