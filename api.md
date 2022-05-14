@@ -5,6 +5,7 @@
 - [ModifierAPI](#modifierapi)
 - [データ取得API](#データ取得api)
 - [EntityLinkAPI](#entitylinkapi)
+- [Mob召喚API](#mobsummonapi)
 
 ## DamageAPI
 実行者のエンティティにダメージを与えます。  
@@ -511,3 +512,18 @@ function api:data_get/<対応するNBT>
 
 ## EntityLinkAPI
 Work In Progress...
+
+## MobSummonAPI
+指定したIDのモブを召喚するAPI
+
+#### 引数
+| 要求データ | 必須  | 型     | 説明                 |
+| :--------- | :---: | :----- | :------------------- |
+| Argument.ID     |   o   | Int | MobのID |
+
+#### 例
+```mcfunction
+# ID15のモブを召喚
+    data modify storage api: Argument.ID set value 15
+    function api:mob/summon
+```
