@@ -52,7 +52,7 @@ function lib:damage/
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
-    data remove storage lib: Argument
+    function lib:damage/reset
 ```
 
 範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを与える（信仰等によるダメージ補正あり）
@@ -71,7 +71,7 @@ function lib:damage/
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
-    data remove storage lib: Argument
+    function lib:damage/reset
 ```
 
 範囲5Mのゾンビに7.5の魔法・雷属性の貫通ダメージを確定で与える
@@ -88,7 +88,7 @@ function lib:damage/
 # 範囲5m以内のゾンビを対象に
     execute as @e[type=zombie,distance=..5] run function lib:damage/
 # リセット
-    data remove storage lib: Argument
+    function lib:damage/reset
 ```
 
 ### DeathMessageについて
