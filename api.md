@@ -117,7 +117,7 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
 # 実行
     execute as @p[distance=..5] run function lib:damage/
 # リセット
-    data remove storage lib: Argument
+    function lib:damage/reset
 ```
 
 死亡メッセージが一つ、プレイヤー名と攻撃元の場合
@@ -135,7 +135,7 @@ Argument.DeathMessageに例通りTextComponentを代入するとプレイヤー�
 # 実行
     execute as @a[distance=..5] run function lib:damage/
 # リセット
-    data remove storage lib: Argument
+    function lib:damage/reset
 ```
 
 ## HealAPI
