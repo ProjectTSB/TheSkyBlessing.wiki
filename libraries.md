@@ -156,7 +156,7 @@ function lib:forward_spreader/<square|circle>
     # 拡散
         execute as @e[type=marker,tag=SpreadMarker,limit=1] run function lib:forward_spreader/circle
     # 矢を召喚して飛ばす
-        execute anchor eyes run summon arrow ^ ^ ^ {Tags:[ArrowInit]}
+        execute anchored eyes run summon arrow ^ ^ ^ {Tags:[ArrowInit]}
         scoreboard players set $VectorMagnitude 250
         execute as @e[type=arrow,tag=ArrowInit,distance=..2] at @s facing entity @e[type=marker,tag=SpreadMarker,limit=1] feet anchored eyes positioned ^ ^ ^ run function lib:motion/
     # リセット
