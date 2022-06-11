@@ -6,6 +6,8 @@
 - [Object](#object)
 - [Death](#death)
 - [Uninterferable](#uninterferable)
+- [PlayerShouldInvulnerable](#playershouldinvulnerable)
+
 
 ## Friend
 プレイヤーを含む味方Entityに付与されるtagです。
@@ -42,3 +44,6 @@
 
 ## Uninterferable
 干渉不能なEntityに付与されるtagです。
+
+##PlayerShouldInvulnerable
+クリエイティブモード、またはスペクテイターモードになっているプレイヤーに付与されるtagです。
