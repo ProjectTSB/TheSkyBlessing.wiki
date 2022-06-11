@@ -45,5 +45,5 @@
 ## Uninterferable
 干渉不能なEntityに付与されるtagです。
 
-##PlayerShouldInvulnerable
+## PlayerShouldInvulnerable
 クリエイティブモード、またはスペクテイターモードになっているプレイヤーに付与されるtagです。
