@@ -45,5 +45,10 @@
 ## Uninterferable
 干渉不能なEntityに付与されるtagです。
 
+
 ## PlayerShouldInvulnerable
 クリエイティブモード、またはスペクテイターモードになっているプレイヤーに付与されるtagです。
+
+
+##AutoKillWhenDieVehicle
+このtagの付与者は、乗っているエンティティが消滅した場合、自動で消滅するようになります。
