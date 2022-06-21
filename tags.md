@@ -50,5 +50,5 @@
 クリエイティブモード、またはスペクテイターモードになっているプレイヤーに付与されるtagです。
 
 
-##AutoKillWhenDieVehicle
+## AutoKillWhenDieVehicle
 このtagの付与者は、乗っているエンティティが消滅した場合、自動で消滅するようになります。
