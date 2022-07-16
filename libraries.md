@@ -8,6 +8,7 @@
 - [MotionLib](#motionlib)
 - [前方拡散Lib](#前方拡散lib)
 - [Entity拡散Lib](#Entity拡散Lib)
+- [スコア分移動Lib](#スコア分移動Lib)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -183,3 +184,23 @@ function function lib:spread_entity/
     data modify storage lib: Argument.Bounds set value [[1d,1d],[0.2d,0.8d],[1d,1d]]
     execute as @e[type=marker,tag=Exemple] at @s run function lib:spread_entity/
 ```
+
+# スコア分移動Lib
+実行Entityを指定したスコア分前進させます。
+基となったライブラリ
+https://github.com/Ai-Akaishi/ScoreToMove
+#### 使い方
+エンティティのScoreToMoveに、前進させたい距離(m)の10000倍をセットして、function score_to_move:applyを実行
+```mcfunction
+function function lib:score_to_move/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者            |   o   | Entity | 動かす実行者                     |     -      |
+| $Move |   o   | Scoreboard | 距離(m)の10000倍     |     -      |
+#### 例
+```mcfunction
+# Targetというタグの付いたエンティティを12.3456m前進
+    scoreboard players set $Move Lib 123456
+    execute as @e[tag=Target] at @s run lib:score_to_move/
