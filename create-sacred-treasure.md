@@ -328,9 +328,9 @@ asset:context
 ### テスト方法
 1. ワールドに入って`function asset:sacred_treasure/<神器名>/give/2.give`を実行してね。
 
-1. `function lib:debug/change_believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
+1. `function debug/change_believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
 
-  その他の方法: `function lib:debug/debug_privilege/`を実行してね。MPと信仰を無視して神器が使えるよ。
+  その他の方法: `function debug/debug_privilege/`を実行してね。MPと信仰を無視して神器が使えるよ。
 
 1. 本来の方法で神器を使ってね。
 
