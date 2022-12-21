@@ -364,6 +364,7 @@ function api:lost_items/give
   * Water (defense/water)
   * Thunder (defense/thunder)
 * Heal (heal)
+* Receive Heal (receive_heal)
 * MPRegen (mp_regen)
 
 ### 補正の追加
