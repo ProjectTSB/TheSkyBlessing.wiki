@@ -52,3 +52,7 @@
 
 ## AutoKillWhenDieVehicle
 このtagの付与者は、乗っているエンティティが消滅した場合、自動で消滅するようになります。
+
+## AllowProcessingCommonTag
+このTagの付与者は、上記タグの効果が発揮されるようになります。逆に言えば、AssetMobでないものは、上記のタグをつけても効果がありません。
+このTagはAssetMobではないものに付与することが想定されています。
