@@ -5,6 +5,7 @@
   * [Conflitの解消方法](resolve-conflict)
 * [神器の作り方](create-sacred-treasure)
 * [Mobの作り方](create-mob)
+* [エフェクトの作り方](create-effect)
 ---
 ### Document
 #### 一般的な情報
