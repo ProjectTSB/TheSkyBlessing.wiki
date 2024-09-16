@@ -6,6 +6,8 @@
 * [神器の作り方](create-sacred-treasure)
 * [Mobの作り方](create-mob)
 * [エフェクトの作り方](create-effect)
+* [オブジェクトの作り方](create-object)
+
 ---
 ### Document
 #### 一般的な情報
