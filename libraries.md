@@ -10,6 +10,7 @@
 - [Entity拡散Lib](#Entity拡散Lib)
 - [スコア分移動Lib](#スコア分移動Lib)
 - [回転可能dxyz](#回転可能dxyz)
+- [反射弾](#反射弾)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -204,7 +205,7 @@ function function lib:score_to_move/
 ```mcfunction
 # Targetというタグの付いたエンティティを12.3456m前進
     scoreboard players set $Move Lib 123456
-    execute as @e[tag=Target] at @s run lib:score_to_move/
+    execute as @e[tag=Target] at @s run function lib:score_to_move/
 ```
 
 # 回転可能dxyz
@@ -241,4 +242,25 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
     
 # tag付けされたプレイヤを表示
     say @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ]
+```
+# 反射弾
+実行者をブロックに反射する軌道で前進させます。\
+ブロックタグ#lib:no_collisionに登録されていないブロックに反射します。
+#### 使い方
+マクロ引数に各引数を指定して、function lib:reflection_bulletを実行
+```mcfunction
+function lib:reflection_bullet/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者 | o | Entity | 前進させたいエンティティ | - |
+| 実行座標 | o | Pos | 軌道の始点 | - |
+| 実行方向 | o | Rotation | 軌道の方向 | - |
+| $Speed | o | Scoreboard | 前進させたい距離(m)の10倍 | - |
+#### 例
+```mcfunction
+# 実行者を反射軌道で0.8m前進
+    scoreboard players set $Speed Lib 8
+    function lib:reflection_bullet/
 ```
