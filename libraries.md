@@ -9,6 +9,7 @@
 - [前方拡散Lib](#前方拡散lib)
 - [Entity拡散Lib](#Entity拡散Lib)
 - [スコア分移動Lib](#スコア分移動Lib)
+- [回転可能dxyz](#回転可能dxyz)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -204,3 +205,40 @@ function function lib:score_to_move/
 # Targetというタグの付いたエンティティを12.3456m前進
     scoreboard players set $Move Lib 123456
     execute as @e[tag=Target] at @s run lib:score_to_move/
+```
+
+# 回転可能dxyz
+実行方向に回転する直方体状の範囲内のエンティティに"DXYZ"というtagを付けます。\
+注意：通常のdx,dy,dzとは以下の違いがあります。\
+	・実行座標は直方体の中央になる。\
+	・値は中央から辺までの距離を表す。（そのため直方体の大きさは倍になる）\
+	・エンティティのヒットボックスの大きさは考慮しない。
+#### 使い方
+マクロ引数に各引数を指定して、function lib:rotatable_dxyz/mを実行
+```mcfunction
+function lib:rotatable_dxyz/m <マクロ引数指定>
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行座標 | o | Pos | 直方体範囲の中心 | - |
+| 実行方向 | o | Rotation | 直方体範囲の方向 | - |
+| dx | o | double | 中心からX軸方向の辺への距離 | - |
+| dy | o | double | 中心からX軸方向の辺への距離 | - |
+| dz | o | double | 中心からX軸方向の辺への距離 | - |
+| selector | o | string | 対象とするエンティティのセレクタ | - |
+#### 例
+```mcfunction
+# tagリセット
+    tag @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ] remove DXYZ
+
+# 1x2x3の立方体範囲内のプレイヤにtag付け
+    data modify storage lib: args.dx set value 0.5
+    data modify storage lib: args.dy set value 1.0
+    data modify storage lib: args.dz set value 1.5
+    data modify storage lib: args.selector set value "@a[tag=!PlayerShouldInvulnerable,distance=..5]"
+    function lib:rotatable_dxyz/m with storage lib: args
+    
+# tag付けされたプレイヤを表示
+    say @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ]
+```
