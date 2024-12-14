@@ -231,9 +231,6 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
 | selector | o | string | 対象とするエンティティのセレクタ | - |
 #### 例
 ```mcfunction
-# tagリセット
-    tag @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ] remove DXYZ
-
 # 1x2x3の立方体範囲内のプレイヤにtag付け
     data modify storage lib: args.dx set value 0.5
     data modify storage lib: args.dy set value 1.0
@@ -243,6 +240,9 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
     
 # tag付けされたプレイヤを表示
     say @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ]
+
+# tagリセット
+    tag @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ] remove DXYZ
 ```
 # 反射弾
 実行者をブロックに反射する軌道で前進させます。\
