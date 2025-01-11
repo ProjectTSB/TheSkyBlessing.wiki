@@ -11,6 +11,7 @@
 - [スコア分移動Lib](#スコア分移動Lib)
 - [回転可能dxyz](#回転可能dxyz)
 - [反射弾](#反射弾)
+- [距離測定](#距離測定)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -264,4 +265,16 @@ function lib:reflection_bullet/
 # 実行者を反射軌道で0.8m前進
     scoreboard players set $Speed Lib 8
     function lib:reflection_bullet/
+```
+# 距離測定
+実行者と実行座標の距離を測定します。
+#### 使い方
+```mcfunction
+execute as <実行者> positioned <実行座標> function lib:distance/as_to_at
+```
+#### 例
+```mcfunction
+# 実行者とワールド原点の距離を測定
+    execute positioned 0.0 0.0 0.0 run function lib:distance/as_to_at
+    data get storage lib: Return.Distance
 ```
