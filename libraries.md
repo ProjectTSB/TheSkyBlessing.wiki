@@ -231,9 +231,11 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
 | dy | o | double | 中心からX軸方向の辺への距離 | - |
 | dz | o | double | 中心からX軸方向の辺への距離 | - |
 | selector | o | string | 対象とするエンティティのセレクタ | - |
+#### イメージ図
+![回転可能dxyz説明](https://github.com/user-attachments/assets/fdfc6bda-6f32-4336-96a2-3d5f3e4f964e)
 #### 例
 ```mcfunction
-# 1x2x3の立方体範囲内のプレイヤにtag付け
+# 1x2x3の直方体範囲内のプレイヤにtag付け
     data modify storage lib: args.dx set value 0.5
     data modify storage lib: args.dy set value 1.0
     data modify storage lib: args.dz set value 1.5
