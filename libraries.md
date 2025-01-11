@@ -12,6 +12,7 @@
 - [回転可能dxyz](#回転可能dxyz)
 - [反射弾](#反射弾)
 - [距離測定](#距離測定)
+- [ディスプレイ回転](#ディスプレイ回転)
 
 ## 乱数ライブラリ
 ### 疑似乱数生成
@@ -277,4 +278,22 @@ execute as <実行者> positioned <実行座標> function lib:distance/as_to_at
 # 実行者とワールド原点の距離を測定
     execute positioned 0.0 0.0 0.0 run function lib:distance/as_to_at
     data get storage lib: Return.Distance
+```
+# ディスプレイ回転
+ディスプレイ系エンティティを実行方向へと正確に回転させます。\
+（エンティティの向きでディスプレイを回転させた場合に僅かに発生する誤差の対策です。）\
+注意：ディスプレイのscale[0]とscale[1]の値が異なるとせん断変形が起きます。
+#### 使い方
+```mcfunction
+execute as <ディスプレイ> rotated <実行向き> run function lib:rotate_display/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者 | o | Entity | 回転させたいディスプレイ | - |
+| 実行方向 | o | Rotation | 向かせたい方向 | - |
+#### 例
+```mcfunction
+# 実行者であるディスプレイを最寄りのプレイヤーに向ける
+    execute facing entity @p eyes run function lib:rotate_display/
 ```
