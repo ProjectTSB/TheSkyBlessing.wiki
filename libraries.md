@@ -213,8 +213,8 @@ function function lib:score_to_move/
 # 回転可能dxyz
 実行方向に回転する直方体状の範囲内のエンティティに"DXYZ"というtagを付けます。\
 注意：通常のdx,dy,dzとは以下の違いがあります。\
-	・実行座標が直方体の中央となる。\
-	・値は中央から辺までの距離を表す。（そのため直方体の大きさは倍になる）\
+	・**実行座標が直方体の中央となる**。\
+	・値は中央から辺までの距離を表す。（そのため**直方体の大きさは倍になる**）\
 	・エンティティのヒットボックスの大きさは考慮しない。\
 	・実行座標がロードされていないと実行が失敗する。
 #### 使い方
@@ -252,6 +252,7 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
 #### 使い方
 マクロ引数に各引数を指定して、function lib:reflection_bulletを実行
 ```mcfunction
+scoreboard players set $Speed Lib <前進させたい距離(m)の10倍>
 function lib:reflection_bullet/
 ```
 #### 引数
