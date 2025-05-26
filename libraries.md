@@ -10,6 +10,8 @@
 - [Entity拡散Lib](#Entity拡散Lib)
 - [スコア分移動Lib](#スコア分移動Lib)
 - [回転可能dxyz](#回転可能dxyz)
+- [円柱型当たり判定](#円柱型当たり判定)
+- [扇型当たり判定](#扇型当たり判定)
 - [反射弾](#反射弾)
 - [距離測定](#距離測定)
 - [ディスプレイ回転](#ディスプレイ回転)
@@ -215,8 +217,8 @@ function function lib:score_to_move/
 注意：通常のdx,dy,dzとは以下の違いがあります。\
 	・**実行座標が直方体の中央となる**。\
 	・値は中央から辺までの距離を表す。（そのため**直方体の大きさは倍になる**）\
-	・エンティティのヒットボックスの大きさは考慮しない。\
-	・実行座標がロードされていないと実行が失敗する。
+	・エンティティのヒットボックスの大きさは考慮しない。
+
 #### 使い方
 マクロ引数に各引数を指定して、function lib:rotatable_dxyz/mを実行
 ```mcfunction
@@ -248,6 +250,70 @@ function lib:rotatable_dxyz/m <マクロ引数指定>
 # tagリセット
     tag @a[tag=!PlayerShouldInvulnerable,distance=..5,tag=DXYZ] remove DXYZ
 ```
+
+# 円柱型当たり判定
+円柱型の範囲内のエンティティに"BoundingCylinder"というtagを付けます。
+#### 使い方
+ストレージ引数に各引数を指定して、function lib:bounding_cylinder/を実行
+```mcfunction
+function lib:bounding_cylinder/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行座標 | o | Pos | 円柱の底面の中心 | - |
+| lib: Argument.BoundingCylinder.Radius | o | double | 円柱の半径 | - |
+| lib: Argument.BoundingCylinder.Height | o | double | 円柱の高さ | - |
+| lib: Argument.BoundingCylinder.Selector | o | string | 対象とするエンティティのセレクタ | - |
+
+#### 例
+```mcfunction
+# 半径5高さ1の円柱型範囲内のプレイヤにtag付け
+    data modify storage lib: Argument.BoundingCylinder.Radius set value 5
+    data modify storage lib: Argument.BoundingCylinder.Height set value 1
+    data modify storage lib: Argument.BoundingCylinder.Selector set value "@a[tag=!PlayerShouldInvulnerable,distance=..6]"
+    function lib:bounding_cylinder/
+    
+# tag付けされたプレイヤを表示
+    say @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingCylinder]
+
+# tagリセット
+    tag @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingCylinder] remove BoundingCylinder
+```
+
+# 扇型当たり判定
+厚みを持った扇型の範囲内のエンティティに"BoundingFan"というtagを付けます。
+#### 使い方
+ストレージ引数に各引数を指定して、lib:bounding_fan/を実行
+```mcfunction
+function lib:bounding_fan/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行座標 | o | Pos | 底面の扇型の中心角 | - |
+| 実行方向 | o | Rotation | 扇型が広がる方向（水平方向のみ反映） | - |
+| lib: Argument.BoundingCylinder.Angle | o | double | 扇型の中心角の角度 | - |
+| lib: Argument.BoundingCylinder.Radius | o | double | 扇型の半径 | - |
+| lib: Argument.BoundingCylinder.Height | o | double | 扇型の厚み | - |
+| lib: Argument.BoundingCylinder.Selector | o | string | 対象とするエンティティのセレクタ | - |
+
+#### 例
+```mcfunction
+# 角度90半径5厚み1の扇型範囲内のプレイヤにtag付け
+    data modify storage lib: Argument.BoundingFan.Angle set value 90
+    data modify storage lib: Argument.BoundingFan.Radius set value 5
+    data modify storage lib: Argument.BoundingFan.Height set value 1
+    data modify storage lib: Argument.BoundingFan.Selector set value "@a[tag=!PlayerShouldInvulnerable,distance=..6]"
+    function lib:bounding_fan/
+    
+# tag付けされたプレイヤを表示
+    say @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingFan]
+
+# tagリセット
+    tag @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingFan] remove BoundingFan
+```
+
 # 反射弾
 実行者をブロックに反射する軌道で前進させます。\
 ブロックタグ#lib:no_collisionに登録されていないブロックに反射します。
