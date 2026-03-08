@@ -13,6 +13,7 @@
 - [円柱型当たり判定](#円柱型当たり判定)
 - [扇型当たり判定](#扇型当たり判定)
 - [反射弾](#反射弾)
+- [ブロックに引っかかる移動](#ブロックに引っかかる移動)
 - [距離測定](#距離測定)
 - [ディスプレイ回転](#ディスプレイ回転)
 
@@ -318,7 +319,7 @@ function lib:bounding_fan/
 実行者をブロックに反射する軌道で前進させます。\
 ブロックタグ#lib:no_collisionに登録されていないブロックに反射します。
 #### 使い方
-マクロ引数に各引数を指定して、function lib:reflection_bulletを実行
+スコアを指定して、function lib:reflection_bulletを実行
 ```mcfunction
 scoreboard players set $Speed Lib <前進させたい距離(m)の10倍>
 function lib:reflection_bullet/
@@ -335,6 +336,35 @@ function lib:reflection_bullet/
 # 実行者を反射軌道で0.8m前進
     scoreboard players set $Speed Lib 8
     function lib:reflection_bullet/
+```
+
+# ブロックに引っかかる移動
+ブロックに引っかかって滑るような軌道で実行者を前進させます。\
+デフォルトではブロックタグ#lib:no_collisionに登録されていないブロックに引っかかります。
+#### 使い方
+ストレージに各引数を指定して、function lib:reflection_bulletを実行
+```mcfunction
+data modify storage lib: Argument.SlideMove set value {Speed:<前進させたい距離>}
+function lib:slide_move/
+```
+#### 引数
+| 要求データ        | 必須  | 型     | 説明                             | デフォルト |
+| :---------------- | :---: | :----- | :------------------------------- | :--------: |
+| 実行者 | o | Entity | 前進させたいエンティティ | - |
+| 実行座標 | o | Pos | 軌道の始点 | - |
+| 実行方向 | o | Rotation | 軌道の方向 | - |
+| storage lib: Argument.SlideMove.Speed | o | double | 前進させたい距離 | - |
+| storage lib: Argument.SlideMove.Conditions | | string | 引っかかるブロックの条件 | "unless block ~ ~ ~ #lib:no_collision/" |
+#### 例
+```mcfunction
+# 実行者をスライド軌道で0.2m前進
+    data modify storage lib: Argument.SlideMove set value {Speed:0.2}
+    function lib:slide_move/
+```
+```mcfunction
+# ブロック条件を指定することも可能
+    data modify storage lib: Argument.SlideMove set value {Speed:0.2,Conditions:"unless block ~ ~ ~ #no_collision_without_fluid/"}
+    function lib:slide_move/
 ```
 # 距離測定
 実行者と実行座標の距離を測定します。
