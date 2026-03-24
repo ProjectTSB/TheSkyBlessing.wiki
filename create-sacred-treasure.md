@@ -52,14 +52,14 @@
 
 ![image](https://user-images.githubusercontent.com/46134240/100609016-abf08900-3350-11eb-824e-6d15a3d20237.png)
 
-これでテンプレートが`Asset/data/asset/functions/sacred_treasure/<神器名>/~`に生成されてるはずだよ。
+これでテンプレートが`Asset/data/asset/functions/artifact/<神器名>/~`に生成されてるはずだよ。
 
 note: slotがhotbarの神器を作る場合は「神器/テンプレート」は選択せず「神器/テンプレート(hotbar)」を選択してね。
 
 ## 3. 神器の基本情報の設定
 > 注: ここから先基本的にfunction名は下記のような省略した形で記載するよ
 >
-> `Asset/data/asset/functions/sacred_treasure/<神器名>/give/2.give.mcfunction` -> `~/give/2.give.mcf`
+> `Asset/data/asset/functions/artifact/<神器名>/give/2.give.mcfunction` -> `~/give/2.give.mcf`
 
 生成されたテンプレートの中に`~/give/2.give.mcf`ってfunctionがあるはずだよ。多分画像みたいになってるはずなんだけど。
 
