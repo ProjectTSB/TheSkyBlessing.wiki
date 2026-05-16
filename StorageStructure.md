@@ -66,7 +66,7 @@ compound AttackEvent {
    Type: string,
    /// バニラ起因の攻撃か (api:damage/ 経由なら false)
    IsVanilla: boolean,
-   /// 継続ダメージ判定 (詳細は神器の作り方の「IsDoT / IsHoT のルール」節参照)
+   /// 継続ダメージ判定 (詳細は別途リンク参照)
    IsDoT: boolean
 }
 
@@ -103,6 +103,8 @@ compound ReceiveHealEvent {
    IsHoT: boolean
 }
 ```
+
+`IsDoT` / `IsHoT` の詳細は [神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール) を参照。
 
 
 ## asset:mob

@@ -656,9 +656,10 @@ asset:context Attack : {
     Amount    : double,       # Amounts の最大値 (foreach で自動計算される)
     Type      : string,       # "vanilla_melee" / "vanilla_projectile" / "vanilla_explosion"
     IsVanilla : boolean,      # バニラ起因の攻撃か (api:damage/ 経由なら false)
-    IsDoT     : boolean       # 継続ダメージ判定 (詳細は IsDoT / IsHoT のルール節参照)
+    IsDoT     : boolean       # 継続ダメージ判定
 }
 ```
+`IsDoT` の詳細は [IsDoT / IsHoT のルール](#73-isdot-ishot-のルール) を参照。
 
 ##### `damage/*` トリガー
 `From` は **Mob 起因の被ダメージ時のみ** 存在する。 奈落・落下・自然ダメージ等の source なしダメージでは未設定。
@@ -734,33 +735,74 @@ asset:context Shot : {
 ### 6.1. 単発の装備神器
 1 部位の装備で完結する神器の例。`Equipment.Effects`で装備中エフェクトを付与、`Equipment.Modifiers`で能力補正を加算するパターン。
 
-#### 例: 雷の腕輪 (head 装備、雷属性攻防+1%)
+#### 例: エレキヘルム (`0632.elec_helm`、 head 装備、 雷属性攻防+1%)
 
 ```mcfunction
-# 神器のID
+#> asset:artifact/0632.elec_helm/give/2.give
+#
+# 神器の作成部 ここでID等を定義する
+#
+# @user
+# @within function asset:artifact/0632.elec_helm/give/1.trigger
+
+# 神器の説明や消費MPなどをここで設定する。
+# 最後にasset:artifact/common/giveを実行することで入手可能。
+
+# 神器のID (int) スプレッドシートの値を入れる
     data modify storage asset:artifact ID set value 632
-# 元アイテム
+# 神器のベースアイテム
     data modify storage asset:artifact Item set value "minecraft:leather_helmet"
-# 名前
-    data modify storage asset:artifact Name set value '{"text":"雷の冠","color":"yellow"}'
-# Lore
+# 神器の名前 (TextComponentString)
+    data modify storage asset:artifact Name set value '{"text":"エレキヘルム","color":"yellow"}'
+# 神器の説明文 (TextComponentString[])
     data modify storage asset:artifact Lore set value []
-# スロット & トリガー
+# 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
+    # data modify storage asset:artifact ConsumeItem.Item set value
+    # data modify storage asset:artifact ConsumeItem.Count set value
+    # data modify storage asset:artifact ConsumeItem.Extra set value
+# 使用回数 (int) (オプション)
+    # data modify storage asset:artifact RemainingCount set value
+# 神器を発動できるスロット (string) Wikiを参照
     data modify storage asset:artifact Slot set value "head"
+# 神器のトリガー (string) Wikiを参照
     data modify storage asset:artifact Trigger set value "equipping"
-# MP (装備時のコストは0でOK)
+# 神器の発動条件 (TextComponentString) (オプション)
+    # data modify storage asset:artifact Condition set value
+# 攻撃に関する情報 -Damage量 (literal[]/literal) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.Damage set value [0,0]
+# 攻撃に関する情報 -攻撃タイプ (string[]) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.AttackType set value [Physical,Magic]
+# 攻撃に関する情報 -攻撃属性 (string[]) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.ElementType set value [Fire,Water,Thunder,None]
+# 攻撃に関する情報 -防御無視 (boolean) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.BypassResist set value
+# 攻撃に関する情報 -範囲攻撃 (string) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.IsRangeAttack set value
+# 攻撃に関する情報 -攻撃範囲 (literal) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.AttackRange set value
+# MP消費量 (int)
     data modify storage asset:artifact MPCost set value 0
-# 装備時効果 (EffectAssetを付与)
-    data modify storage asset:artifact Equipment.Effects set value [{ID:235,Visible:true,IsSetEffect:false}]
-# 装備時補正 (与雷ダメージ+1%、被雷ダメージ-2%)
+# MP必要量 (int) (オプション)
+    # data modify storage asset:artifact MPRequire set value
+# 神器のクールダウン (int) (オプション)
+    # data modify storage asset:artifact LocalCooldown set value
+# 種別クールダウン ({Type: string, Duration: int}) (オプション)
+    # data modify storage asset:artifact TypeCooldown.Type set value
+    # data modify storage asset:artifact TypeCooldown.Duration set value
+# グローバルクールダウン (int) (オプション)
+    # data modify storage asset:artifact SpecialCooldown set value
+# 装備時効果 ({ID: int, Visible: boolean}[]) (オプション)
+    data modify storage asset:artifact Equipment.Effects set value [{ID:235,Visible:true,IsSetEffect:true}]
+# 装備時ステータス補正 ({Type: string, Amount: double, Operation: string, StackReduction?: double}[]) (オプション)
     data modify storage asset:artifact Equipment.Modifiers set value []
     data modify storage asset:artifact Equipment.Modifiers append value {Type:"attack/thunder",Amount:0.01d,Operation:"multiply_base"}
     data modify storage asset:artifact Equipment.Modifiers append value {Type:"defense/thunder",Amount:0.02d,Operation:"multiply_base"}
-# 信仰
-    data modify storage asset:artifact CanUsedGod set value "ALL"
-# 防具系はAttributeModifiersでarmor値も指定する
-    data modify storage asset:artifact CustomNBT set value {Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"generic.armor",Amount:2,Operation:0,UUID:[I;1,1,632,6],Slot:"head"}]}
+# 扱える神 (string[]) Wikiを参照
+    data modify storage asset:artifact CanUsedGod set value ["Flora", "Urban", "Nyaptov", "Wi-ki"]
+# カスタムNBT (NBTCompound) 追加で指定したいNBT (オプション)
+    data modify storage asset:artifact CustomNBT set value {HideFlags:68,display:{color:16776960},Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"generic.armor",Amount:2,Operation:0,UUID:[I;1,1,632,6],Slot:"head"},{AttributeName:"generic.armor_toughness",Name:"generic.armor_toughness",Amount:0.5,Operation:0,UUID:[I;1,1,632,6],Slot:"head"}]}
 
+# 神器の入手用function
     function asset:artifact/common/give
 ```
 
@@ -789,75 +831,157 @@ asset:context Shot : {
 #### 例: フレイムアーマーセット (EffectAsset ID 233 / 神器 624,625,626,627)
 
 ##### 4 部位の神器側 (`asset:artifact/0624.flame_helm` 〜 `0627.flame_boots`)
-それぞれの`give/2.give`で、**同じ`Equipment.Effects[].ID`を指定**する。
+それぞれの`give/2.give`で、**同じ`Equipment.Effects[].ID`を指定**する。 head 側の実物がこれ:
 
 ```mcfunction
-# head側 (0624.flame_helm)
+#> asset:artifact/0624.flame_helm/give/2.give
+#
+# 神器の作成部 ここでID等を定義する
+#
+# @user
+# @within function asset:artifact/0624.flame_helm/give/1.trigger
+
+# 神器の説明や消費MPなどをここで設定する。
+# 最後にasset:artifact/common/giveを実行することで入手可能。
+
+# 神器のID (int) スプレッドシートの値を入れる
+    data modify storage asset:artifact ID set value 624
+# 神器のベースアイテム
+    data modify storage asset:artifact Item set value "minecraft:leather_helmet"
+# 神器の名前 (TextComponentString)
+    data modify storage asset:artifact Name set value '{"text":"フレイムヘルム","color":"red"}'
+# 神器の説明文 (TextComponentString[])
+    data modify storage asset:artifact Lore set value []
+# 神器を発動できるスロット (string) Wikiを参照
     data modify storage asset:artifact Slot set value "head"
+# 神器のトリガー (string) Wikiを参照
     data modify storage asset:artifact Trigger set value "equipping"
+# MP消費量 (int)
+    data modify storage asset:artifact MPCost set value 0
+# 装備時効果 ({ID: int, Visible: boolean}[]) (オプション)
     data modify storage asset:artifact Equipment.Effects set value [{ID:233,Visible:true,IsSetEffect:true}]
+# 装備時ステータス補正 ({Type: string, Amount: double, Operation: string, StackReduction?: double}[]) (オプション)
     data modify storage asset:artifact Equipment.Modifiers set value []
-    data modify storage asset:artifact Equipment.Modifiers append value {Type:"defense/fire",Amount:0.075d,Operation:"multiply_base"}
-    # … 4部位とも同じ ID:233 を使う
+    data modify storage asset:artifact Equipment.Modifiers append value {Type:"attack/fire",Amount:0.01d,Operation:"multiply_base"}
+    data modify storage asset:artifact Equipment.Modifiers append value {Type:"defense/fire",Amount:0.02d,Operation:"multiply_base"}
+# 扱える神 (string[]) Wikiを参照
+    data modify storage asset:artifact CanUsedGod set value ["Urban", "Nyaptov", "Rumor"]
+# カスタムNBT (NBTCompound) 追加で指定したいNBT (オプション)
+    data modify storage asset:artifact CustomNBT set value {HideFlags:68,display:{color:16720899},Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"generic.armor",Amount:2,Operation:0,UUID:[I;1,1,624,6],Slot:"head"},{AttributeName:"generic.armor_toughness",Name:"generic.armor_toughness",Amount:0.5,Operation:0,UUID:[I;1,1,624,6],Slot:"head"}]}
+
+# 神器の入手用function
+    function asset:artifact/common/give
 ```
 
-```mcfunction
-# chest側 (0625.flame_armor)
-    data modify storage asset:artifact Slot set value "chest"
-    data modify storage asset:artifact Equipment.Effects set value [{ID:233,Visible:true,IsSetEffect:true}]
-    data modify storage asset:artifact Equipment.Modifiers set value []
-    data modify storage asset:artifact Equipment.Modifiers append value {Type:"defense/fire",Amount:0.075d,Operation:"multiply_base"}
-```
-
-legs / feet も同じ要領で書いてね。
+`0625.flame_armor` (chest) / `0626.flame_leggings` (legs) / `0627.flame_boots` (feet) も同じ要領で書く。 各部位で `Slot` と `CustomNBT` の `Slot`/`UUID[3]` (神器 ID) は変える必要があるけど、 **`Equipment.Effects[].ID` は 4 部位とも同じ 233** にすること。
 
 ##### EffectAsset 側 (`asset:effect/0233.flame_armor`)
-4 部位の集計を担当する EffectAsset 。`MaxStack`を`4`にすることで、装備数=Stack 数で自動カウントできる。
+4 部位の集計を担当する EffectAsset 。`MaxStack`を`4`にすることで、 装備数=Stack 数で自動カウントできる。 実物の register :
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/register
-data modify storage asset:effect ID set value 233
-data modify storage asset:effect Name set value '{"text":"フレイムアーマー","color":"red"}'
-data modify storage asset:effect Description set value ['{"text":"火属性ダメージカット"}']
-data modify storage asset:effect Duration set value -1
-data modify storage asset:effect MaxStack set value 4
-data modify storage asset:effect IsBadEffect set value false
-data modify storage asset:effect RequireClearLv set value 4
+#
+# Effectのデータを指定
+#
+# @within function asset:effect/0233.flame_armor/_/register
+
+# ExtendsSafe (boolean) (default = false)
+    # data modify storage asset:effect ExtendsSafe set value true
+# ID (int)
+    data modify storage asset:effect ID set value 233
+# 名前 (TextComponentString)
+    data modify storage asset:effect Name set value '{"text":"フレイムアーマー","color":"red"}'
+# 説明文 (TextComponentString[])
+    data modify storage asset:effect Description set value ['{"text":"火攻撃 +2%","color":"green"}','{"text":"火耐性 +2%","color":"green"}']
+# 効果時間 (int) (default = API || error)
+    data modify storage asset:effect Duration set value 2147483647
+# スタックの操作方法 (default = API || "replace")
+    data modify storage asset:effect StackOperation set value "forceReplace"
+# 最大スタック (int) (default = 2147483647)
+    data modify storage asset:effect MaxStack set value 4
+# 悪い効果か否か (boolean)
+    data modify storage asset:effect IsBadEffect set value false
+# 死亡時のエフェクトの処理 (default = "remove")
+    data modify storage asset:effect ProcessOnDied set value "keep"
+# 消すのに必要なレベル (int) (default = 1)
+    data modify storage asset:effect RequireClearLv set value 3
+# エフェクトをUIに表示するか (boolean) (default = true)
+    data modify storage asset:effect Visible set value false
 ```
 
 ##### EffectAsset の`given/.mcfunction` でフルセット判定
+初回付与時。 `Stack:4` (= 4 部位全装備済み) のときのみフルセット効果発動 + 次回 re-given のために `PrevStack` を Field に保存する。
+
 ```mcfunction
 #> asset:effect/0233.flame_armor/given/
-# Stack=4 のとき = 4部位全装備済み のときのみフルセット効果発動
+#
+# Effectが付与された時の処理
+#
+# @within function asset:effect/0233.flame_armor/_/given
+
+# フルセット効果を付与
     execute if data storage asset:context {Stack:4} run function asset:effect/0233.flame_armor/fullset/equip
+
+# スタックを記録
+    data modify storage asset:context this.PrevStack set from storage asset:context Stack
 ```
 
 ##### `re-given/.mcfunction` で監視
-スタック変化のたびに呼ばれるので、ここで「装備が崩れたら解除」も忘れずに。
+スタック変化のたびに呼ばれる。 `PreviousField.PrevStack` (前回保存した値) と現在の `Stack` を比較して、 フルセット成立 / 崩壊のエッジを検出する。
+
 ```mcfunction
 #> asset:effect/0233.flame_armor/re-given/
-    execute if data storage asset:context {Stack:4} run function asset:effect/0233.flame_armor/fullset/equip
-    execute unless data storage asset:context {Stack:4} run function asset:effect/0233.flame_armor/fullset/dis_equip
+#
+# Effectが上書きされた時の処理
+#
+# @within function asset:effect/0233.flame_armor/_/re-given
+
+# フルセット効果を削除
+    execute if data storage asset:context PreviousField{PrevStack:4} unless data storage asset:context {Stack:4} run function asset:effect/0233.flame_armor/fullset/dis_equip
+
+# フルセット効果を付与
+    execute unless data storage asset:context PreviousField{PrevStack:4} if data storage asset:context {Stack:4} run function asset:effect/0233.flame_armor/fullset/equip
+
+# スタックを記録
+    data modify storage asset:context this.PrevStack set from storage asset:context Stack
 ```
 
 ##### `fullset/equip.mcfunction` / `fullset/dis_equip.mcfunction`
-セット成立時の追加効果はここに書く。`api:modifier/<対象>/add`で補正追加 → `dis_equip`で`remove`、が定型パターン。
+セット成立時の追加効果はここに書く。`api:modifier/<対象>/add`で補正追加 → `dis_equip`で`remove`、 が定型パターン。
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/fullset/equip
-# 追加で 火耐性+20% を付与
-    data modify storage api: Argument.UUID set value [I;0,233,0,1]
-    data modify storage api: Argument.Amount set value 0.2d
+# @within function asset:effect/0233.flame_armor/*given/
+
+# 火攻撃
+    data modify storage api: Argument.UUID set value [I;1,3,233,0]
+    data modify storage api: Argument.Amount set value 0.02
+    data modify storage api: Argument.Operation set value "multiply_base"
+    function api:modifier/attack/fire/add
+
+# 火耐性
+    data modify storage api: Argument.UUID set value [I;1,3,233,0]
+    data modify storage api: Argument.Amount set value 0.02
     data modify storage api: Argument.Operation set value "multiply_base"
     function api:modifier/defense/fire/add
+
 # 演出
-    playsound minecraft:block.fire.ambient player @s ~ ~ ~ 0.5 1.2
+    particle flame ~ ~1.2 ~ 0.4 0.5 0.4 0 20 normal @a
+    playsound minecraft:entity.blaze.shoot player @a ~ ~ ~ 1 0.2 0
 ```
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/fullset/dis_equip
-# 追加補正の削除
-    data modify storage api: Argument.UUID set value [I;0,233,0,1]
+# @within function
+#   asset:effect/0233.flame_armor/re-given/
+#   asset:effect/0233.flame_armor/remove/
+
+# 火攻撃
+    data modify storage api: Argument.UUID set value [I;1,3,233,0]
+    function api:modifier/attack/fire/remove
+
+# 火耐性
+    data modify storage api: Argument.UUID set value [I;1,3,233,0]
     function api:modifier/defense/fire/remove
 ```
 
