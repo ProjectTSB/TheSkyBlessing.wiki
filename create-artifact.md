@@ -20,7 +20,7 @@
   - [storage: `asset:context`に入っている情報](#storage-assetcontextに入っている情報)
   - [テスト方法](#テスト方法)
   - [対象に～する](#対象にする)
-  - [いろいろ作りたくない！ core になんかないの？](#いろいろ作りたくない-core-になんかないの)
+  - [いろいろ作りたくない！core になんかないの？](#いろいろ作りたくないcore-になんかないの)
 - [6. 装備系神器・フルセット防具の作り方](#6-装備系神器フルセット防具の作り方)
   - [6.1. 単発の装備神器](#61-単発の装備神器)
   - [6.2. フルセット防具](#62-フルセット防具)
@@ -140,7 +140,7 @@
     function asset:artifact/common/give
 ```
 
-`<神器ID>` と `<slot>` はテンプレート生成時に自動で埋め込まれている。 その他の `… set value` の右側を、 下記の説明を読みながら埋めていってね。 テンプレートにコメントアウトされて並んでいる項目はオプションだから、 使うものだけコメントを外して値を書く。 テンプレートに無い項目もあるから、 必要なら自分で行を追加してね。
+`<神器ID>` と `<slot>` はテンプレート生成時に自動で埋め込まれている。その他の `… set value` の右側を、下記の説明を読みながら埋めていってね。テンプレートにコメントアウトされて並んでいる項目はオプションだから、使うものだけコメントを外して値を書く。テンプレートに無い項目もあるから、必要なら自分で行を追加してね。
 
 |             設定名             | 必須  |          設定する型           | 説明                                                                                       | 例                                                                                 |
 | :----------------------------: | :---: | :---------------------------: | :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
@@ -152,7 +152,7 @@
 |         RemainingCount         |   ×   |            Integer            | 使用回数<br>ここに書いた回数がそのまま使える回数だよ                                       | `… value 5`                                                                        |
 |              Slot              |   o   |       String(下記参照)        | 発動する際のスロット<br>記述は SlotID について参照                                           | `… value "auto"`                                                                   |
 |            Trigger             |   o   |       String(下記参照)        | 発動するトリガー<br>記述はトリガーのリスト参照                                             | `… value "onClick"`                                                                |
-|           Condition            |   ×   |         TextComponent         | トリガー以外に発動条件がある場合、 Lore に追記される条件説明文<br>(右クリック・スニーク等トリガーで表現できる条件は不要) | `… value '{"text":"自身の体力が30%以下の時"}'`                                     |
+|           Condition            |   ×   |         TextComponent         | トリガー以外に発動条件がある場合、Lore に追記される条件説明文<br>(右クリック・スニーク等トリガーで表現できる条件は不要) | `… value '{"text":"自身の体力が30%以下の時"}'`                                     |
 |           AttackInfo           |   ×   |           Component           | 攻撃に関する情報<br>下記 6 つのサブキーごとに `data modify` で個別設定する形式<br>([攻撃情報の書式](#攻撃情報の書式)参照) | `data modify storage asset:artifact AttackInfo.Damage set value [10,20]` 等 |
 |             MPCost             |   o   |            Integer            | MP 消費量                                                                                   | `… value 10`                                                                       |
 |           MPRequire            |   ×   |            Integer            | MP 必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                                       |
@@ -181,7 +181,7 @@
 |   auto    |   自動判定   |   o    |
 
 #### slot: auto について
-auto は以下のトリガーが指定されてるとき、神器のスロットを自動で判別してくれるよ  
+auto は以下のトリガーが指定されてるとき、神器のスロットを自動で判別してくれるよ。
 その他のトリガーを指定した時はエラーを出力するから気を付けてね。
 
 * 人参棒クリック
@@ -207,7 +207,7 @@ auto は以下のトリガーが指定されてるとき、神器のスロット
 |  onKilledByProjectile  | Entity を遠距離攻撃で撃破 |   o    |   passive    | 常時                                                               |   o    |
 |       equipping        | 装備の着脱時             |   o    |    rejoin    | プレイヤーの再 join 時<br>必ず[ここ](RejoinRule)を読んで使用すること |   o    |
 
-> note: `Trigger`の値はあくまで**Lore 表示用**だよ。実際にどのイベントで処理が動くかは、関数 tag(`#asset:artifact/attack`等)に登録した 1.trigger によって決まるから、ここの値と実装が必ずしも一致しなくても問題ないよ。  
+> note: `Trigger`の値はあくまで**Lore 表示用**だよ。実際にどのトリガーで処理を動かすかは、関数 tag(`#asset:artifact/attack`等)に登録した 1.trigger によって決まるから、ここの値と実装が必ずしも一致しなくても問題ないよ。  
 > 1 個の神器で複数のトリガーを使いたい時は[マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)を参照。
 
 #### 信仰のリスト
@@ -222,15 +222,15 @@ auto は以下のトリガーが指定されてるとき、神器のスロット
 `… value "ALL"`と書くことで`… value ["Flora","Urban","Nyaptov","Wi-ki","Rumor"]`を省略可能
 
 #### 消費アイテムの設定 (ConsumeItem)
-神器の使用時に消費するアイテムは `ConsumeItem` フィールドで指定する。 Lore には自動で `消費アイテム: <アイテム名> x <個数> (<追加表記>)` の形式で表示されるよ。
+神器の使用時に消費するアイテムは `ConsumeItem` フィールドで指定する。Lore には自動で `消費アイテム: <アイテム名> x <個数> (<追加表記>)` の形式で表示されるよ。
 
 |         キー         |      型       | 必須  | 意味                                                |
 | :------------------: | :-----------: | :---: | :-------------------------------------------------- |
 |  `ConsumeItem.Item`  | TextComponent |   o   | 表示するアイテム名 (translate 形式で書く)           |
 | `ConsumeItem.Count`  |      int      |   o   | 消費する個数 (Lore 表示用)                          |
-| `ConsumeItem.Extra`  | TextComponent |   ×   | 追加表記 (例: 「 25%」「矢 x 1 」 等)。 ある時だけ Lore に括弧付きで併記される |
+| `ConsumeItem.Extra`  | TextComponent |   ×   | 追加表記 (例:「25%」「矢 x 1」等)。ある時だけ Lore に括弧付きで併記される |
 
-`Item` は TextComponent なので、 バニラアイテムは translate を使って書いてね :
+`Item` は TextComponent なので、バニラアイテムは translate を使って書いてね :
 
 * アイテム: `{"translate":"item.minecraft.<itemID>"}`
 * ブロック: `{"translate":"block.minecraft.<itemID>"}`
@@ -241,7 +241,7 @@ data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"ite
 data modify storage asset:artifact ConsumeItem.Count set value 8
 ```
 
-##### 例: Extra に確率表記を追加 (`0005.musket_matchlock` の「 25%」表示)
+##### 例: Extra に確率表記を追加 (`0005.musket_matchlock` の「25%」表示)
 ```mcfunction
 data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.gunpowder"}'
 data modify storage asset:artifact ConsumeItem.Count set value 1
@@ -249,7 +249,7 @@ data modify storage asset:artifact ConsumeItem.Extra set value '"25%"'
 ```
 
 ##### 実際の消費処理
-`ConsumeItem` は **Lore 表示専用** だよ。 実際にプレイヤーのインベントリからアイテムを引く処理は `3.main` 側で [`api:inventory/clear`](api#inventoryapi) を呼んで自分で行う必要がある。
+`ConsumeItem` は **Lore 表示専用** だよ。実際にプレイヤーのインベントリからアイテムを引く処理は `3.main` 側で [`api:inventory/clear`](api#inventoryapi) を呼んで自分で行う必要がある。
 
 ```mcfunction
 # 骨粉を 8 個消費する
@@ -258,10 +258,10 @@ data modify storage api: Argument.Amount set value 8
 function api:inventory/clear
 ```
 
-「個数が足りるかどうかだけチェック」 したい時は `Argument.Amount` を `0` で呼ぶ。 削除は走らず、 所持数が `$Return.Amount Lib` に返ってくるよ。 これを `2.check_condition` で使えば「アイテム不足なら発動失敗」 のロジックが組める。
+「個数が足りるかどうかだけチェック」したい時は `Argument.Amount` を `0` で呼ぶ。これを `2.check_condition` で使えば「アイテム不足なら発動失敗」のロジックが組める。
 
 #### 攻撃情報の書式
-AttackInfo はサブキーごとに個別に `data modify storage asset:artifact AttackInfo.<キー> set value <値>` の形式で設定してね。テンプレート生成時にも各キーの`data modify`行がコメント付きで用意されているから、必要な行だけ有効化していく。
+AttackInfo はサブキーごとに個別に `data modify storage asset:artifact AttackInfo.<キー> set value <値>` の形式で設定してね。テンプレート生成時にも各キーの `data modify` 行がコメント付きで用意されているから、必要な行だけ有効化してね。
 
 以下のうち 1 つでも設定されていたら残りは初期値が設定されるよ。
 
@@ -300,14 +300,14 @@ data modify storage asset:artifact AttackInfo.ElementType set value [Fire,Thunde
 data modify storage asset:artifact AttackInfo.BypassResist set value 1b
 ```
 
-#### Cooldown の種類
+#### クールダウンの種類
 神器の発動間隔を制御できるクールダウンには 4 種類あるよ。組み合わせて使うことも可能。
 
 * **LocalCooldown**  
-  そのアイテム個体にのみ Cooldown がかかるよ。同じ神器を 2 個持っていても別々の Cooldown になる。  
+  そのアイテム個体にのみクールダウンがかかるよ。同じ神器を 2 個持っていても別々のクールダウンになる。  
   `… value <tick数>`の形式で指定してね。
 * **TypeCooldown (種別クールダウン)**  
-  同じ`Type`を持つ神器同士で Cooldown を共有するよ。例えば`shortRange`を指定した A 神器を使うと、`shortRange`を指定した B 神器も Cooldown に入る。  
+  同じ `Type` を持つ神器同士でクールダウンを共有するよ。例えば `shortRange` を指定した A 神器を使うと、`shortRange` を指定した B 神器も Cooldown に入る。  
   ```mcfunction
   data modify storage asset:artifact TypeCooldown.Type set value "shortRange"
   data modify storage asset:artifact TypeCooldown.Duration set value 10
@@ -315,19 +315,18 @@ data modify storage asset:artifact AttackInfo.BypassResist set value 1b
   種別の選択肢: `"shortRange"` (近接系) / `"longRange"` (遠距離系) / `"summon"` (召喚系) / `"heal"` (回復系)
 
 * **SecondaryTypeCooldown (第二の種別クールダウン)**  
-  TypeCooldown と同じ仕組みの第二の種別 CD 。同じ種別の選択肢 (`shortRange`/`longRange`/`summon`/`heal`) から任意で指定可能。 TypeCooldown と組み合わせて、 1 つの神器に 2 系統の CD を同時に効かせたい時に使う。  
+  TypeCooldown と同じ仕組みの第二の種別クールダウン。同じ種別の選択肢 (`shortRange`/`longRange`/`summon`/`heal`) から任意で指定可能。TypeCooldown と組み合わせて、1 つの神器に 2 系統のクールダウンを同時に効かせたい時に使う。  
   ```mcfunction
   data modify storage asset:artifact SecondaryTypeCooldown.Type set value "longRange"
   data modify storage asset:artifact SecondaryTypeCooldown.Duration set value 80
   ```
-  例: `0295.call_elemental_familiar` (エレメンタル・ファミリア召喚) では、主 CD で`summon` 600tick (他の召喚系神器の長 CD)、副 CD で`longRange` 80tick (他の遠距離系神器の短 CD) を併用している。
+  例: `0295.call_elemental_familiar` (エレメンタル・ファミリア召喚) では、第一の種別クールダウンで `summon` 600tick、第二の種別クールダウンで `longRange` 80tick を併用している。
 * **SpecialCooldown**  
-  そのワールド全体で、 SpecialCooldown を持つ神器全てに同時に Cooldown がかかるよ。プレイヤー単位ではなくサーバー単位。  
+  SpecialCooldown を持つ神器を使用すると、そのワールドで該当のクールダウンを持つ神器全てにクールダウンがかかるよ。プレイヤー単位ではなくワールド単位。  
   bossbar で残り時間が表示される。  
-  `… value <tick数>`の形式で指定してね。
 
 #### AttributeModifiers の UUID の形式
-`UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね
+`UUID:[I;1,1,神器ID,Attributeの対応SlotNo]`の形式で書いてね。
 
 |   Slot   | SlotNo |
 | :------: | :----- |
@@ -341,12 +340,12 @@ data modify storage asset:artifact AttackInfo.BypassResist set value 1b
 
 例: `'{…,UUID:[I;1,1,164,2],Slot:"offhand"}'`
 
-Slot 指定なし(Any)は干渉するから**使わないでね**
+Slot 指定なし(Any)は干渉するから**使わないでね**。
 
-複数のスロットに効果を適用したい場合は、**個別にスロット指定してね**
+複数のスロットに効果を適用したい場合は、**個別にスロット指定してね**。
 
 #### Equipment.Effects / Equipment.Modifiers (装備時効果)
-装備系神器(`equipping`を主トリガーとする神器)では、`Equipment`フィールドで装備中の効果と能力補正を定義できるよ。詳しい使い方は[6章](#6-装備系神器フルセット防具の作り方)を見てね。ここではフィールドの形式だけ紹介。
+`Equipment`フィールドを定義した神器は、トリガーの種類に関係なく、神器が対象スロットに置かれている間ずっと Effects と Modifiers が自動で適用されるよ。対象スロットは `Equipment.Slot` で指定する (省略時は `Slot` の値が使われる)。詳しい使い方は[装備系神器・フルセット防具の作り方](#6-装備系神器フルセット防具の作り方)を見てね。ここではフィールドの形式だけ紹介。
 
 ##### Equipment.Effects
 装備中に付与する EffectAsset の ID 一覧。
@@ -382,7 +381,7 @@ data modify storage asset:artifact Equipment.Modifiers append value {Type:"defen
 `Operation`の使い分けは[Operationの注意点](#63-modifier-の注意点)を参照。
 
 #### DisabledFlag (各種チェックの無効化)
-通常、神器の使用時には信仰・ CD ・ MP が自動でチェックされて、引っかかると失敗メッセージが表示されるよ。これを神器単位で個別に無効化したい時は`DisabledFlag`を使ってね。
+通常、神器の使用時には信仰・クールダウン・MP が自動でチェックされて、引っかかると失敗メッセージが表示されるよ。これを神器単位で個別に無効化したい時は `DisabledFlag` を使ってね。
 
 形式:
 ```mcfunction
@@ -402,27 +401,27 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 |       `TypeCooldown`         | TypeCooldown チェックをスキップ                                                      |
 |   `SecondaryTypeCooldown`    | SecondaryTypeCooldown チェックをスキップ                                             |
 |        `MPRequire`           | MP チェックをスキップ                                                                |
-|         `MPMessage`          | MP チェック失敗時の「 MP が足りない！」メッセージを非表示                              |
+|         `MPMessage`          | MP チェック失敗時の「MP が足りない！」メッセージを非表示                              |
 
 ##### Use 側 (`DisabledFlag.Use`)
 使用時処理 (`common/use/<slot>`) の挙動を抑制する。
 
 |      キー      | 効果                                                                       |
 | :------------: | :------------------------------------------------------------------------- |
-|  `ItemUpdate`  | アイテム NBT の更新(Lore 再生成・ LatestUsedTick 更新等)をスキップ        |
+|  `ItemUpdate`  | アイテム NBT の更新(Lore 再生成・LatestUsedTick 更新等)をスキップ        |
 |  `BreakSound`  | RemainingCount を使い切った時の破壊音 (`entity.item.break`) を鳴らさない    |
 
 ##### よくある使い方
-* セット効果用の副神器で、本体側で CD/MP 管理してるからこの神器ではチェック不要 → `Check`を全部`true`に
+* セット効果のあるサブ神器で、本体側で CD/MP 管理してるからこの神器ではチェック不要 → `Check`を全部`true`に
 * 通常のメッセージは出したくないけど挙動は通常通り → `BelieveMessage`/`CDMessage`/`MPMessage`を`true`に
 * アイテム更新でちらつく演出を避けたい → `Use.ItemUpdate:true`
-* 残量切れの破壊音を消したい → `Use.BreakSound:true`
+* 使用回数切れの破壊音を消したい → `Use.BreakSound:true`
 
 ## 4. 神器の処理の記述
 ### 4.1. トリガーのイベントを受け取る
-神器のトリガーには専用の関数 tag(`#asset:artifact/attack`等)があって、 トリガーが発火すると **そのトリガーを使う全ての神器の 1.trigger が一斉に呼ばれる** 仕組みになっているよ。だから「今は自分の神器の番か」を最初にチェックして、該当する時だけ次の処理(`2.check_condition`)に進める必要がある。
+神器のトリガーには専用の関数 tag(`#asset:artifact/attack`等)があって、トリガーが発火すると **そのトリガーを使う全ての神器の 1.trigger が一斉に呼ばれる** 仕組みになっているよ。だから「今は自分の神器の番か」を最初にチェックして、該当する時だけ次の処理 (`2.check_condition`) に進める必要がある。
 
-テンプレート生成で作られた`~/trigger/1.trigger.mcf`がそれ。中身はこんな感じ:
+テンプレート生成で作られた `~/trigger/1.trigger.mcf` がそれ。中身はこんな感じ:
 ```mcfunction
 #> asset:artifact/<神器名>/trigger/1.trigger
 #
@@ -441,7 +440,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 * マルチトリガーで追加の`1.trigger`を自分で書く → [マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)参照
 
 ### 4.2. 発動条件をチェックする
-`1.trigger`で自分の神器の番だと確認したら、次は「**今この神器を発動できる状態か**」を検査するのがこの`2.check_condition`の役割。 MP は足りているか、 CD が終わっているか、信仰条件を満たしているか、 アイテム残量はあるか…といった発動可否の判定をここでまとめてやるよ。
+`1.trigger`で自分の神器の番だと確認したら、次は「**今この神器を発動できる状態か**」を検査するのがこの`2.check_condition`の役割。MP は足りているか、クールダウンが終わっているか、信仰条件を満たしているか、アイテム残量はあるか…といった発動可否の判定をここでまとめてやるよ。
 
 テンプレート生成で作られた`~/trigger/2.check_condition.mcf`の中身はこんな感じ:
 
@@ -463,29 +462,29 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 `<slot>`は**テンプレート生成時に自動で埋め込まれている**から、基本的にここを手動で触る必要はないよ。
 
 #### 自動チェックの流れ
-`common/check_condition/<slot>`が呼ばれると、 内部で以下が順番にチェックされる:
+`common/check_condition/<slot>`が呼ばれると、内部で以下が順番にチェックされる:
 
 1. 信仰チェック (`CanUsedGod` と現在の信仰の一致)
-2. LocalCooldown (個体 CD)
-3. SpecialCooldown (グローバル CD)
-4. TypeCooldown / SecondaryTypeCooldown (種別 CD)
+2. LocalCooldown (個別クールダウン)
+3. SpecialCooldown (グローバルクールダウン)
+4. TypeCooldown / SecondaryTypeCooldown (種別クールダウン)
 5. MPRequire (MP 不足)
 
-全部通れば`@s`に`CanUsed`タグが付与される。 どれかで失敗すれば`CanUsed`タグは付かず、 同時に「現在の信仰では使えないようだ...」「クールダウンが終わっていません。」「 MP が足りない！」 等のメッセージが`tellraw`で表示される (失敗種別ごとにレート制限あり)。
+全部通れば`@s`に`CanUsed`タグが付与される。どれかで失敗すれば`CanUsed`タグは付かず、失敗時のメッセージが `tellraw` で表示される。
 
 各チェックを個別に無効化したい時は[DisabledFlag](#disabledflag-各種チェックの無効化)を参照。
 
 #### 追加のチェックを書きたい時
-信仰・ CD ・ MP 以外の独自の発動条件 (例: 雨が降ってる時のみ、 特定アイテムを持っている時のみ等) を加えたい場合は、 テンプレートのコメント `# 他にアイテム等確認する場合はここに書く` の下に書いていく。
+信仰・クールダウン・MP 以外の独自の発動条件 (例: 雨が降ってる時のみ、特定アイテムを持っている時のみ等) を加えたい場合は、テンプレートのコメント `# 他にアイテム等確認する場合はここに書く` の下に書いていく。
 
 書き方の鉄則 :
-* `common/check_condition/<slot>`の **後** に書く (= 既に`CanUsed`タグが付いている前提で動かす)
-* 追加条件を満たさない場合は`tag @s remove CanUsed`で`CanUsed`タグを剥がす
-* `execute if entity @s[tag=CanUsed] ...`で条件を絞ることで、 すでに失敗判定されている時の余計な検査を避けられる
+* `common/check_condition/<slot>`の**後**に書く (= 既に `CanUsed` タグが付いている前提で動かす)
+* 追加条件を満たさない場合は `tag @s remove CanUsed` で `CanUsed` タグを剥がす
+* `execute if entity @s[tag=CanUsed] ...` で条件を絞ることで、すでに失敗判定されている時の余計な検査を避けられる
 
 例: 雨が降ってる時しか使えない神器
 ```mcfunction
-# 基本チェック (信仰・CD・MP)
+# 基本チェック (信仰・クールダウン・MP)
     function asset:artifact/common/check_condition/mainhand
 
 # 追加チェック: 雨が降ってないなら CanUsed をはがす
@@ -505,7 +504,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 ```
 
 ### 4.3. 神器の効果を作る
-`2.check_condition`を通過した = 発動可と判定された後に呼ばれるのがこの`3.main`。 ここに **神器の実際の効果** (ダメージを与える、 召喚する、 演出を出す等) を書いていくよ。
+`2.check_condition`を通過した = 発動可と判定された後に呼ばれるのがこの`3.main`。ここに **神器の実際の効果** (ダメージを与える、召喚する、演出を出す等) を書いていくよ。
 
 テンプレート生成で作られた`~/trigger/3.main.mcf`の中身はこんな感じ:
 
@@ -526,28 +525,28 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 `<slot>`は**テンプレート生成時に自動で埋め込まれている**から、基本的にここを手動で触る必要はないよ。
 
 #### `common/use/<slot>`がやってくれること
-冒頭で呼んでいる`common/use/<slot>`が、 神器使用時の「消費系の後片付け」 を全部まとめて引き受けてくれる :
+冒頭で呼んでいる`common/use/<slot>`が、神器使用時の「消費系の後片付け」を全部まとめて引き受けてくれる :
 
 * MP 消費
 * LocalCooldown / TypeCooldown / SecondaryTypeCooldown / SpecialCooldown の開始
 * RemainingCount のデクリメント (残り使用回数を減らす)
-* `LatestUsedTick` の更新 (= 個体の最終使用 tick を記録、 LocalCD 判定で使う)
+* `LatestUsedTick` の更新 (= 個体の最終使用 tick を記録、LocalCD 判定で使う)
 * アイテム本体の NBT 更新 (Lore 再生成等)
 
-つまり制作者は、 `common/use/<slot>`の **後ろ** に「神器が何をするか」 だけ書けば、 消費周りは勝手に管理されるってこと。
+つまり制作者は、`common/use/<slot>`の **後ろ** に「神器が何をするか」だけ書けば、消費周りは勝手に管理されるってこと。
 
 #### 制作者が書くのは「ここから下」
-テンプレートで `say test: <神器名>` が仮置きされている行を消して、 自分の神器の効果に置き換えていく。 ダメージを与える、 エンティティを召喚する、 particle や playsound で演出を出す、 等々。 ライブラリや API を使う時は :
+テンプレートで `say test: <神器名>` が仮置きされている行を消して、自分の神器の効果に置き換えていく。ダメージを与える、エンティティを召喚する、particle や playsound で演出を出す、等々。ライブラリや API を使う時は :
 
 * ダメージ : [DamageAPI](api#damageapi)
 * 回復 : [HealAPI](api#healapi)
 * 召喚 : [Mob召喚](api#mob-api) / [Object召喚](api#object-api)
 * 補正の追加 : [ModifierAPI](api#modifierapi)
-* よく使う処理 (乱数、 当たり判定、 移動等) : [Libraries](libraries)
+* よく使う処理 (乱数、当たり判定、移動等) : [Libraries](libraries)
 
 #### 重要な注意点
-* `common/use/<slot>`を **呼び忘れると MP/CD が消費されずに無限連打できる** ので、 通常は`3.main`の冒頭で必ず呼ぶこと。 テンプレートには最初から書いてあるので消さないように
-* 副トリガー (マルチトリガー神器の追加効果側) で、 すでに主トリガーで消費が済んでいる場合は意図的に`common/use/<slot>`を呼ばずに書く設計もあるよ。 詳しくは[マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)参照
+* `common/use/<slot>`を **呼び忘れると MP/CD が消費されずに無限連打できる** ので、通常は`3.main`の冒頭で必ず呼ぶこと。テンプレートには最初から書いてあるので消さないように
+* 副トリガー (マルチトリガー神器の追加効果側) で、すでに主トリガーで消費が済んでいる場合は意図的に`common/use/<slot>`を呼ばずに書く設計もあるよ。詳しくは[マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)参照
 * tick を跨ぐ処理 (持続効果・遅延発動など) を書きたい時は[5.tickをまたぐ処理の実装の仕方](#tick-をまたぐ処理の実装の仕方)を参照
 
 ## 5. 基本的な情報
@@ -561,49 +560,29 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 
 * tick を跨ぐスコアを使いたい場合はテンプレート生成時に`神器/テンプレート: 初期化処理`を選択してスコアボードを追加してね
 
-* 神器で object, tag, score_holder を定義する際はほかの神器と干渉しないように、名前の先頭に`${神器IDを36進数に変換した値}.`をつけてね  
-神器 ID が 123 の場合： 123 の 36 進数 = 3f なので、`3f.Owner`や`3f.Hit`などの命名にする  
-36 進数への変換は[ここ](https://www.muryou-tools.com/sinsuu-change.php)でできるよ
-
-* 何らかの要因で forceload チャンクを利用したい場合、 10000 2 10000 ~ 10016 255 10016 の範囲を使ってね。  
-  10000 0(1) 10000 にはシャルカーボックスがあるので注意。
-
-* -1 -1 ~ 0 0 は常にロードされてるけど描画に影響する物には使わないでね
+* 神器で tag, score_holder, objective を定義する際はほかの神器と干渉しないように、名前の先頭に神器 ID 等の識別子を入れてね
 
 ### tick をまたぐ処理の実装の仕方
-tick をまたぐ処理を実装したくなることがあると思うんだけど、そういう時は必ず 1tick ループの schedule を使用してね
+持続エフェクトや弾・トラップみたいに複数 tick にわたる処理は、[ObjectAsset](create-object)を使うのを推奨するよ。個体ごとの状態保持や tick ループの仕組みが asset_manager 側に用意されてるから、神器側は `api:object/summon` を呼ぶだけで済む。
 
-例:
-```mcfunction
-#> asset:artifact/example/trigger/3.main
-#
-# 神器のメイン処理部
-#
-# @within function asset:artifact/example/trigger/2.check_condition
-
-# 基本的な使用時の処理(MP消費や使用回数の処理など)を行う
-    function asset:artifact/common/use/auto
-
-# ここから先は神器側の効果の処理を書く
-    summon falling_block ~ ~ ~ {Tags:["example"],BlockState:{Name:"minecraft:smoker",Properties:{lit:"true"}},Time:1}
-# 煙を吐く
-    function asset:artifact/example/trigger/3.1.smoke
-```
+例: 神器 (`0355.barrel`) の召喚部
 
 ```mcfunction
-#> asset:artifact/example/trigger/3.1.smoke
+#> asset:artifact/0355.barrel/trigger/summon_barrel
 #
-# 煙を吐く
+# 樽を召喚する
 #
-# @within function
-#   asset:artifact/example/trigger/3.main
-#   asset:artifact/example/trigger/3.1.smoke
+# @within function asset:artifact/0355.barrel/trigger/3.main
 
-# 喫煙者から煙を吐く
-    execute as @e[type=falling_block,tag=example] at @s run particle smoke ~ ~ ~ 1 1 1 0.5 50
-# 次tickの予約 //limit=1を付けることでif entityは軽量化が可能
-    execute if entity @e[type=falling_block,tag=example,limit=1] run schedule function asset:artifact/example/trigger/3.1.smoke 1t
+# 召喚パラメータをセット
+    data modify storage api: Argument.ID set value 1081
+    data modify storage api: Argument.FieldOverride.Damage set value 75.0f
+    execute store result storage api: Argument.FieldOverride.UserID int 1 run scoreboard players get @s UserID
+# 神器使用者の少し上に召喚
+    execute positioned ~ ~3.6 ~ run function api:object/summon
 ```
+
+ObjectAsset 側 (register / summon / tick) の書き方は[ObjectAsset の作り方](create-object)を参照。
 
 
 ### storage: `asset:context`に入っている情報
@@ -647,7 +626,7 @@ asset:context
 該当トリガーが発火している間だけ存在するフィールド。
 
 ##### `attack/*` トリガー
-攻撃者は常に神器を使用したプレイヤー (`@s`) なので、 `From` フィールドは存在しない。
+攻撃者は常に神器を使用したプレイヤー (`@s`) なので、`From` フィールドは存在しない。
 
 ```
 asset:context Attack : {
@@ -662,7 +641,7 @@ asset:context Attack : {
 `IsDoT` の詳細は [IsDoT / IsHoT のルール](#73-isdot-ishot-のルール) を参照。
 
 ##### `damage/*` トリガー
-`From` は **Mob 起因の被ダメージ時のみ** 存在する。 奈落・落下・自然ダメージ等の source なしダメージでは未設定。
+`From` は **Mob 起因の被ダメージ時のみ** 存在する。奈落・落下・自然ダメージ等の source なしダメージでは未設定。
 
 ```
 asset:context Damage : {
@@ -678,7 +657,7 @@ asset:context Damage : {
 ```
 
 ##### `heal` トリガー
-回復元は常に神器を使用したプレイヤー (`@s`) なので、 `From` フィールドは存在しない。
+回復元は常に神器を使用したプレイヤー (`@s`) なので、`From` フィールドは存在しない。
 
 ```
 asset:context Heal : {
@@ -690,7 +669,7 @@ asset:context Heal : {
 ```
 
 ##### `receive_heal` トリガー
-`From` は **ヒール元プレイヤーの UserID**。 プレイヤー間の回復時に入る。
+`From` は **ヒール元プレイヤーの UserID**。プレイヤー間の回復時に入る。
 
 ```
 asset:context ReceiveHeal : {
@@ -719,23 +698,23 @@ asset:context Shot : {
 
 1. `function debug/change_believe/<対応する神の名前>`を実行して対応する神への信仰を得てね。
 
-  その他の方法: `function debug/debug_privilege/`を実行してね。 MP と信仰を無視して神器が使えるよ。
+  その他の方法: `function debug/debug_privilege/`を実行してね。MP と信仰を無視して神器が使えるよ。
 
 1. 本来の方法で神器を使ってね。
 
 ### 対象に～する
 [API](api)のページを参照してね。
 
-### いろいろ作りたくない！ core になんかないの？
+### いろいろ作りたくない！core になんかないの？
 [Libraries](libraries)のページを参照してみてね。無かったら質問してくれたら実装するかも。
 
 ## 6. 装備系神器・フルセット防具の作り方
-`Trigger:"equipping"`を指定する装備系神器は、`Equipment`フィールドを使って装備中の効果と能力補正を表現するよ。 1 部位だけの単発装備でも、 4 部位そろえてフルセットにするのでも、書き方の基本は同じ。
+装備中の効果や能力補正を持たせたい神器は、`Equipment`フィールドで表現するよ。1 部位だけの単発装備でも、4 部位そろえてフルセットにするのでも、書き方の基本は同じ。
 
 ### 6.1. 単発の装備神器
 1 部位の装備で完結する神器の例。`Equipment.Effects`で装備中エフェクトを付与、`Equipment.Modifiers`で能力補正を加算するパターン。
 
-#### 例: エレキヘルム (`0632.elec_helm`、 head 装備、 雷属性攻防+1%)
+#### 例: エレキヘルム (`0632.elec_helm`、head 装備、雷属性攻防+1%)
 
 ```mcfunction
 #> asset:artifact/0632.elec_helm/give/2.give
@@ -806,18 +785,6 @@ asset:context Shot : {
     function asset:artifact/common/give
 ```
 
-#### `equipping`時の `3.main` の書き方
-`Trigger:"equipping"`の神器は、`Equipment`の効果(Effects/Modifiers)が**自動で適用**されるので、`3.main`に何も書かなくていい場合が多いよ。装着時の SE 再生や特殊な初期化処理がある時だけ書く。
-
-```mcfunction
-#> asset:artifact/0632.elec_helm/trigger/3.main
-#
-# @within function asset:artifact/0632.elec_helm/trigger/2.check_condition
-
-# 装着SE
-    playsound block.beacon.activate player @s ~ ~ ~ 0.5 1.5
-```
-
 ### 6.2. フルセット防具
 頭・胴・脚・足の 4 部位そろえた時だけ追加効果が発動する「フルセット効果」を作る場合は、神器側だけじゃなくて**EffectAsset の仕組み**を組み合わせて実現するよ。
 
@@ -826,12 +793,12 @@ asset:context Shot : {
 2. 対応する EffectAsset の`MaxStack`を`4`に設定する
 3. EffectAsset の`given/.mcfunction`で「`Stack:4`なら追加処理」を書く
 
-これでプレイヤーが装備するたびに Effect の Stack が +1 され、 4 になった瞬間にフルセット効果が発動する。 1 部位脱げば Stack が減ってフルセット効果も解除される、 という流れ。
+これでプレイヤーが装備するたびに Effect の Stack が +1 され、4 になった瞬間にフルセット効果が発動する。1 部位脱げば Stack が減ってフルセット効果も解除される、という流れ。
 
 #### 例: フレイムアーマーセット (EffectAsset ID 233 / 神器 624,625,626,627)
 
 ##### 4 部位の神器側 (`asset:artifact/0624.flame_helm` 〜 `0627.flame_boots`)
-それぞれの`give/2.give`で、 **同じ Equipment.Effects[].ID を指定** する。 head 側の実物がこれ:
+それぞれの`give/2.give`で、**同じ Equipment.Effects[].ID を指定** する。head 側の実物がこれ:
 
 ```mcfunction
 #> asset:artifact/0624.flame_helm/give/2.give
@@ -873,10 +840,10 @@ asset:context Shot : {
     function asset:artifact/common/give
 ```
 
-`0625.flame_armor` (chest) / `0626.flame_leggings` (legs) / `0627.flame_boots` (feet) も同じ要領で書く。 各部位で `Slot` と `CustomNBT` の `Slot`/`UUID[3]` (神器 ID) は変える必要があるけど、 **Equipment.Effects[].ID は 4 部位とも同じ 233** にすること。
+`0625.flame_armor` (chest) / `0626.flame_leggings` (legs) / `0627.flame_boots` (feet) も同じ要領で書く。各部位で `Slot` と `CustomNBT` の `Slot`/`UUID[3]` (神器 ID) は変える必要があるけど、**Equipment.Effects[].ID は 4 部位とも同じ 233** にすること。
 
 ##### EffectAsset 側 (`asset:effect/0233.flame_armor`)
-4 部位の集計を担当する EffectAsset 。`MaxStack`を`4`にすることで、 装備数=Stack 数で自動カウントできる。 実物の register :
+4 部位の集計を担当する EffectAsset。`MaxStack`を`4`にすることで、装備数=Stack 数で自動カウントできる。実物の register :
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/register
@@ -910,7 +877,7 @@ asset:context Shot : {
 ```
 
 ##### EffectAsset の`given/.mcfunction` でフルセット判定
-初回付与時。 `Stack:4` (= 4 部位全装備済み) のときのみフルセット効果発動 + 次回 re-given のために `PrevStack` を Field に保存する。
+初回付与時。`Stack:4` (= 4 部位全装備済み) のときのみフルセット効果発動 + 次回 re-given のために `PrevStack` を Field に保存する。
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/given/
@@ -927,7 +894,7 @@ asset:context Shot : {
 ```
 
 ##### `re-given/.mcfunction` で監視
-スタック変化のたびに呼ばれる。 `PreviousField.PrevStack` (前回保存した値) と現在の `Stack` を比較して、 フルセット成立 / 崩壊のエッジを検出する。
+スタック変化のたびに呼ばれる。`PreviousField.PrevStack` (前回保存した値) と現在の `Stack` を比較して、フルセット成立 / 崩壊のエッジを検出する。
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/re-given/
@@ -947,7 +914,7 @@ asset:context Shot : {
 ```
 
 ##### `fullset/equip.mcfunction` / `fullset/dis_equip.mcfunction`
-セット成立時の追加効果はここに書く。`api:modifier/<対象>/add`で補正追加 → `dis_equip`で`remove`、 が定型パターン。
+セット成立時の追加効果はここに書く。`api:modifier/<対象>/add`で補正追加 → `dis_equip`で`remove`、が定型パターン。
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/fullset/equip
@@ -997,8 +964,8 @@ asset:context Shot : {
 | Operation | 計算式 | 用途 |
 |---|---|---|
 | `add` | ベース値 + Amount | 固定値加算 (例: 最大 HP+10) |
-| `multiply_base` | ベース値 × (1 + Amount) | **倍率増減の基本**。 +10%は`0.1d` |
-| `multiply` | 前段の結果 × (1 + Amount) | 多段重複の乗算。 Modifier が複数あると順番に適用 |
+| `multiply_base` | ベース値 × (1 + Amount) | **倍率増減の基本**。+10%は`0.1d` |
+| `multiply` | 前段の結果 × (1 + Amount) | 多段重複の乗算。Modifier が複数あると順番に適用 |
 
 詳しい挙動は[Gamepedia](https://minecraft.fandom.com/wiki/Attribute#Operations)参照。
 
@@ -1039,7 +1006,7 @@ asset/functions/artifact/0292.craving_sword/
     kill/                          # キル時の処理 (副)
         1.trigger.mcfunction       # → tags/.../killed.json に登録
         2.check_condition.mcfunction
-        3.main.mcfunction          # 副なのでMP/CDは消費しない、 HP回復のみ
+        3.main.mcfunction          # MP/CD は消費しない、HP回復のみ
 ```
 
 ##### 副トリガーの`1.trigger.mcfunction`
@@ -1094,7 +1061,7 @@ asset/functions/artifact/0292.craving_sword/
 * `equip/` `dis_equip/` (装備変化時)
 * `tick/` (毎 tick)
 
-読み手にわかりやすければ自由に命名して OK 。
+読み手にわかりやすければ自由に命名して OK。
 
 ### 7.2. トリガーで使えるタグ (Victim/Attacker/Healer/Receiver)
 attack / damage / heal / receive_heal の各トリガーが発火している時、関連する Entity に自動でタグが付与されるよ。神器の処理中だけ存在する一時タグで、トリガー処理が終わったら自動で外される。
@@ -1134,8 +1101,8 @@ attack / damage / heal / receive_heal の各トリガーが発火している時
 
 #### 注意点
 * `Victim` / `Attacker`は**プレイヤーには付かない** (`#lib:living_without_player`限定)。プレイヤー対プレイヤーの状況では使えない。
-* `Receiver` / `Healer`は逆に**プレイヤーにしか付かない** (`@a`)。 Mob を回復しても Mob には付かないので、神器の効果として Mob を回復した場合、ターゲット側に付与する処理は自前で書く必要があるよ。
-* 150m の距離制限がある (`Victim`/`Attacker`)。遠距離攻撃で遠くから飛んできた弾で被弾した場合、 150m 超だと Attacker タグが付かないことがある。
+* `Receiver` / `Healer`は逆に**プレイヤーにしか付かない** (`@a`)。Mob を回復しても Mob には付かないので、神器の効果として Mob を回復した場合、ターゲット側に付与する処理は自前で書く必要があるよ。
+* 150m の距離制限がある (`Victim`/`Attacker`)。遠距離攻撃で遠くから飛んできた弾で被弾した場合、150m 超だと Attacker タグが付かないことがある。
 
 ### 7.3. IsDoT / IsHoT のルール
 継続ダメージ (DoT = Damage over Time) や継続回復 (HoT = Heal over Time) のたびに神器トリガーが発火すると、毒や燃焼で神器が連発されて困ったことになるよね。なので TSB にはこれを抑止する仕組みがあるよ。
@@ -1157,7 +1124,7 @@ attack / damage / heal / receive_heal の各トリガーが発火している時
 * 神器側の`2.check_condition`で`IsDoT:true`を弾く処理が一般的
 
 #### 神器側で除外する書き方
-攻撃系の神器で「 DoT では発動したくない」場合は、`2.check_condition`にこの一行を入れておくと安心。
+攻撃系の神器で「DoT では発動したくない」場合は、`2.check_condition`にこの一行を入れておくと安心。
 
 ```mcfunction
 #> asset:artifact/<name>/melee/2.check_condition
@@ -1192,7 +1159,7 @@ game output はランチャーの設定から`ゲーム開始時に出力ログ�
 よくあるハマりポイントもまとめておくよ:
 * **MP/CD が消費されない** → `3.main`の冒頭で`common/use/<slot>`を呼んでない可能性
 * **常に発動できる/全然発動できない** → `1.trigger`で`id{<slot>:<id>}`の`<slot>`と`<id>`が`2.give`と一致してるか確認
-* **Equipment.Modifiers が想定の 4 倍効いてる** → フルセットで全部位に同じ補正を書いた結果。 1/4 にするか、`fullset/equip`方式に変える ([Modifier の注意点](#63-modifier-の注意点)参照)
+* **Equipment.Modifiers が想定の 4 倍効いてる** → フルセットで全部位に同じ補正を書いた結果。1/4 にするか、`fullset/equip`方式に変える ([Modifier の注意点](#63-modifier-の注意点)参照)
 * **DoT で神器が連発される** → `2.check_condition`で`IsDoT:true`/`IsHoT:true`を弾く ([IsDoT / IsHoT のルール](#73-isdot-ishot-のルール)参照)
 * **副トリガーの神器が誤発動する** → `1.trigger`の`id{<slot>:<id>}`が正しいか、副トリガー用の`2.check_condition`で`DisabledCheckFlag`を意図通りに設定しているか
 
@@ -1201,7 +1168,7 @@ A. PullRequest を master に merge するときにこっちでつけるから�
 
 ### Q. この音だけ Playsound で鳴らないんだけど？
 A. 一部の SoundEvent はリソースパックで無効化されています。  
-代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。 (装備音は variant が複数あって、 リソパ側で 1 〜 N の中からランダム選択される)
+代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。(装備音は variant が複数あって、リソパ側で 1 〜 N の中からランダム選択される)
 
 |     無効化されている SoundEvent      | 置き換え先                                                    |
 | :----------------------------------- | :------------------------------------------------------------ |

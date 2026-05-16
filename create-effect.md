@@ -6,7 +6,7 @@
   - [ProcessOnDiedについて](#processondied-について)
   - [RequireClearLvについて](#requireclearlv-について)
 - [4. エフェクトの処理を記述する](#4-エフェクトの処理を記述する)
-  - [4.1. ライフサイクル一覧](#41-ライフサイクル一覧)
+  - [4.1. 処理一覧](#41-処理一覧)
   - [4.2. given (付与時)](#42-given-付与時)
   - [4.3. re-given (再付与時)](#43-re-given-再付与時)
   - [4.4. tick (毎tick)](#44-tick-毎-tick)
@@ -46,7 +46,7 @@
 >
 >   ローマ字にしたときに表記ゆれがあるような物は[ヘボン式](https://www.ezairyu.mofa.go.jp/passport/hebon.html)に従ってね
 
-テンプレートの種別では「エフェクト/テンプレート」を選んでね。さらに必要なライフサイクル (`given`/`tick`/`end`/`remove`/`re-given`) のチェックも入れる。
+テンプレートの種別では「エフェクト/テンプレート」を選んでね。さらに必要な処理 (`given`/`tick`/`end`/`remove`/`re-given`) のチェックも入れる。
 
 これでテンプレートが`Asset/data/asset/functions/effect/<エフェクト名>/~`に生成されてるはずだよ。生成されるファイル構成はおおまかにこんな感じ:
 
@@ -134,9 +134,9 @@ asset/functions/effect/<エフェクト名>/
 * 専用の解除アイテム・解除イベント等で `api:entity/mob/effect/remove/from_level` を呼ぶ設計にする時は、 対象 Lv を考えて呼び出す
 
 ## 4. エフェクトの処理を記述する
-ライフサイクルごとに実装ファイル (`given/.mcf`, `tick/.mcf` 等) を書いていくよ。 実行コンテキストは全部 `as 対象エンティティ at @s`。 必要なデータは `asset:context` 経由で参照する。
+処理ごとに実装ファイル (`given/.mcf`, `tick/.mcf` 等) を書いていくよ。 実行コンテキストは全部 `as 対象エンティティ at @s`。 必要なデータは `asset:context` 経由で参照する。
 
-### 4.1. ライフサイクル一覧
+### 4.1. 処理一覧
 | イベント   | 呼ばれるタイミング                                            | 実装ファイル                |
 | :--------- | :------------------------------------------------------------ | :-------------------------- |
 | `given`    | 初回付与時 (まだそのエフェクトを持っていない状態からの付与)   | `given/.mcfunction`         |
@@ -268,7 +268,7 @@ Attribute 補正 (攻撃力、 魔法耐性 等) を付けたい場合、 `given
 つまり ID 272 のエフェクトなら `[I;1,3,272,0]` 。
 
 #### 実装パターン
-慣例として `modifier/add.mcfunction` と `modifier/remove.mcfunction` をエフェクト直下に切り出して、 ライフサイクル側からは `function` 呼びにする。
+慣例として `modifier/add.mcfunction` と `modifier/remove.mcfunction` をエフェクト直下に切り出して、 各処理側からは `function` 呼びにする。
 
 例: `0272.inspiration` (物理攻撃 +20%)
 ```mcfunction
