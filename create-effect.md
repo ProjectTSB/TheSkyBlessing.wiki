@@ -143,7 +143,7 @@ asset/functions/effect/<エフェクト名>/
 | `re-given` | 再付与時 (既に持っている状態に再付与、 スタック変化を含む)    | `re-given/.mcfunction`      |
 | `tick`     | 毎 tick (持っている間ずっと)                                   | `tick/.mcfunction`          |
 | `end`      | 効果時間が 0 になった時                                         | `end/.mcfunction`           |
-| `remove`   | 明示的に削除された時 (`api:entity/mob/effect/remove/*`)       | `remove/.mcfunction`        |
+| `remove`   | 外部から削除された時 (`api:entity/mob/effect/remove/*` 等)    | `remove/.mcfunction`        |
 
 実行コンテキストでは以下が参照可能:
 * `@s` = 対象エンティティ

@@ -123,7 +123,7 @@ data modify storage asset:object Field.ElementType set value "None"
 * `tag @s this` = 自分自身であることを示すタグ
 
 ### 4.2. summon (召喚時)
-新規エンティティを実際に生成する処理。 `0-0-0-0-0` (TSB が常駐させている UUID `0-0-0-0-0` の marker) をテンプレートにすると座標・向きの引き継ぎが楽。
+新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`) をテンプレートに使うと、 座標・向きの引き継ぎが楽。
 
 #### 例: 矢の召喚 (`1009.arrow`)
 ```mcfunction

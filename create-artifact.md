@@ -271,7 +271,7 @@ AttackInfo はサブキーごとに個別に `data modify storage asset:artifact
 |  AttackType   | `AttackInfo.AttackType`     |          String[]          | AttackType<br>`[Physical,Magic]`の List にしてね                                                                                                        | `[Physical]`               |
 |  ElementType  | `AttackInfo.ElementType`    |          String[]          | ElementType<br>`[Fire,Water,Thunder,None]`の List にしてね                                                                                              | `[None]`                   |
 | BypassResist  | `AttackInfo.BypassResist`   |          Boolean           | 防御を貫通するか否か                                                                                                                                  | `0b`                       |
-| IsRangeAttack | `AttackInfo.IsRangeAttack`  |           String           | 範囲攻撃/単体攻撃の種類<br>'never','probability','condition','every'<br>のいずれかを設定してね、それぞれ<br>単体,確率範囲,条件範囲,常時範囲をしめすよ | `secret`(範囲-不明 と表示) |
+| IsRangeAttack | `AttackInfo.IsRangeAttack`  |           String           | 範囲攻撃/単体攻撃の種類<br>'never','probability','condition','every'<br>のいずれかを設定してね、それぞれ<br>単体,確率範囲,条件範囲,常時範囲を示すよ | `secret`(範囲-不明 と表示) |
 |  AttackRange  | `AttackInfo.AttackRange`    |          Literal           | 攻撃範囲<br> お好みの値を入れてね                                                                                                                     | `不明`                     |
 
 例:
@@ -641,7 +641,7 @@ asset:context
 └ Inventory : Readonly Item[]
 ```
 
-`asset:context Items.…`を書き換えることでプレイヤーの神器の情報を書き換えることが可能だよ、必要に応じて使用してね。
+`asset:context Items.…`を書き換えることで、プレイヤーが装備中の神器の情報を変更できるよ。必要に応じて使用してね。
 
 #### トリガー別の追加情報
 該当トリガーが発火している間だけ存在するフィールド。
@@ -826,7 +826,7 @@ asset:context Shot : {
 2. 対応する EffectAsset の`MaxStack`を`4`に設定する
 3. EffectAsset の`given/.mcfunction`で「`Stack:4`なら追加処理」を書く
 
-これでプレイヤーが装備するたびに Effect の Stack が+1 され、 4 になった瞬間にフルセット効果が発動。 1 部位脱げば Stack が減ってフルセット効果も解除される、という流れ。
+これでプレイヤーが装備するたびに Effect の Stack が +1 され、 4 になった瞬間にフルセット効果が発動する。 1 部位脱げば Stack が減ってフルセット効果も解除される、 という流れ。
 
 #### 例: フレイムアーマーセット (EffectAsset ID 233 / 神器 624,625,626,627)
 
@@ -1138,7 +1138,7 @@ attack / damage / heal / receive_heal の各トリガーが発火している時
 * 150m の距離制限がある (`Victim`/`Attacker`)。遠距離攻撃で遠くから飛んできた弾で被弾した場合、 150m 超だと Attacker タグが付かないことがある。
 
 ### 7.3. IsDoT / IsHoT のルール
-継続ダメージ (DoT = Damage over Time) や継続回復 (HoT = Heal over Time) のたびに神器トリガーが発火すると、毒や燃焼で神器が連発される困ったことになるよね。なので TSB にはこれを抑止する仕組みがあるよ。
+継続ダメージ (DoT = Damage over Time) や継続回復 (HoT = Heal over Time) のたびに神器トリガーが発火すると、毒や燃焼で神器が連発されて困ったことになるよね。なので TSB にはこれを抑止する仕組みがあるよ。
 
 #### 仕組み
 `api:damage/`や`api:heal/`を呼ぶ前に`Argument.ApplyTrigger`を`false`にしておくと、そのダメージ/回復は**神器のトリガーを発火させない**継続効果として扱われる。
