@@ -7,7 +7,7 @@
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムの設定 (ConsumeItem)](#消費アイテムの設定-consumeitem)
     - [攻撃情報の書式](#攻撃情報の書式)
-    - [CoolDown の種類](#cooldown-の種類)
+    - [Cooldown の種類](#cooldown-の種類)
     - [AttributeModifiers の UUID の形式](#attributemodifiers-の-uuid-の形式)
     - [Equipment.Effects / Equipment.Modifiers (装備時効果)](#equipmenteffects-equipmentmodifiers-装備時効果)
     - [DisabledFlag (各種チェックの無効化)](#disabledflag-各種チェックの無効化)
@@ -158,7 +158,7 @@
 |           MPRequire            |   ×   |            Integer            | MP 必要量<br>設定しなかった場合消費量と同じになるよ                                         | `… value 50`                                                                       |
 |         MPHealWhenHit          |   ×   |            Integer            | 攻撃を当てる毎に回復する MP 量<br>DamageAPI で攻撃した分だけ加算されるよ                      | `… value 2`                                                                        |
 |         LocalCooldown          |   ×   |            Integer            | 神器のクールダウン<br>tick で指定してね                                                     | `… value 80`                                                                       |
-|          TypeCooldown          |   ×   | {Type: String, Duration: int} | 種別クールダウン<br>同じ Type の神器同士で CoolDown を共有するよ                               | `data modify storage asset:artifact TypeCooldown.Type set value "shortRange"` 等   |
+|          TypeCooldown          |   ×   | {Type: String, Duration: int} | 種別クールダウン<br>同じ Type の神器同士で Cooldown を共有するよ                               | `data modify storage asset:artifact TypeCooldown.Type set value "shortRange"` 等   |
 |     SecondaryTypeCooldown      |   ×   | {Type: String, Duration: int} | 第二の種別クールダウン<br>TypeCooldown と同じ Type の候補から任意で指定可能<br>TypeCooldown と組み合わせて 2 系統の CD を同時に効かせたい時に使う | `data modify storage asset:artifact SecondaryTypeCooldown.Type set value "longRange"` 等 |
 |        SpecialCooldown         |   ×   |            Integer            | 特殊クールダウン<br>これが設定されている神器は共通のクールダウンを持つよ<br>tick で指定してね | `… value 20`                                                                       |
 |           CanUsedGod           |   o   |    String\[\]\(下記参照\)     | 使用することのできる信仰<br>記述は[信仰のリスト](#信仰のリスト)参照                        | `… value ["Flora","Nyaptov","Wi-ki"]`                                              |
@@ -300,14 +300,14 @@ data modify storage asset:artifact AttackInfo.ElementType set value [Fire,Thunde
 data modify storage asset:artifact AttackInfo.BypassResist set value 1b
 ```
 
-#### CoolDown の種類
+#### Cooldown の種類
 神器の発動間隔を制御できるクールダウンには 4 種類あるよ。組み合わせて使うことも可能。
 
 * **LocalCooldown**  
-  そのアイテム個体にのみ CoolDown がかかるよ。同じ神器を 2 個持っていても別々の CoolDown になる。  
+  そのアイテム個体にのみ Cooldown がかかるよ。同じ神器を 2 個持っていても別々の Cooldown になる。  
   `… value <tick数>`の形式で指定してね。
 * **TypeCooldown (種別クールダウン)**  
-  同じ`Type`を持つ神器同士で CoolDown を共有するよ。例えば`shortRange`を指定した A 神器を使うと、`shortRange`を指定した B 神器も CoolDown に入る。  
+  同じ`Type`を持つ神器同士で Cooldown を共有するよ。例えば`shortRange`を指定した A 神器を使うと、`shortRange`を指定した B 神器も Cooldown に入る。  
   ```mcfunction
   data modify storage asset:artifact TypeCooldown.Type set value "shortRange"
   data modify storage asset:artifact TypeCooldown.Duration set value 10
@@ -322,7 +322,7 @@ data modify storage asset:artifact AttackInfo.BypassResist set value 1b
   ```
   例: `0295.call_elemental_familiar` (エレメンタル・ファミリア召喚) では、主 CD で`summon` 600tick (他の召喚系神器の長 CD)、副 CD で`longRange` 80tick (他の遠距離系神器の短 CD) を併用している。
 * **SpecialCooldown**  
-  そのワールド全体で、 SpecialCooldown を持つ神器全てに同時に CoolDown がかかるよ。プレイヤー単位ではなくサーバー単位。  
+  そのワールド全体で、 SpecialCooldown を持つ神器全てに同時に Cooldown がかかるよ。プレイヤー単位ではなくサーバー単位。  
   bossbar で残り時間が表示される。  
   `… value <tick数>`の形式で指定してね。
 
@@ -377,7 +377,7 @@ data modify storage asset:artifact Equipment.Modifiers append value {Type:"defen
 |   `Operation`    | string |   o   | `"add"` / `"multiply_base"` / `"multiply"` のいずれか               |
 | `StackReduction` | double |   ×   | スタック時の減衰率<br>フルセット時に補正が単純 4 倍になるのを抑制する用 |
 
-`Type`に指定できる値は[ModifierAPI](api#modifierapi)の「補正対象」と同じだよ。例: `attack/base`、`attack/physical`、`defense/thunder`、`heal`、`mp_regen`、`max_health`、`max_mp` 等。
+`Type`に指定できる値は[ModifierAPI](api#modifierapi)の「補正対象」と同じだよ。例: `attack/base`、`attack/physical`、`defense/thunder`、`heal`、`mp_heal`、`max_health`、`max_mp` 等。
 
 `Operation`の使い分けは[Operationの注意点](#63-modifier-の注意点)を参照。
 
@@ -407,14 +407,16 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 ##### Use 側 (`DisabledFlag.Use`)
 使用時処理 (`common/use/<slot>`) の挙動を抑制する。
 
-|     キー      | 効果                                                                  |
-| :-----------: | :-------------------------------------------------------------------- |
-| `ItemUpdate`  | アイテム NBT の更新(Lore 再生成・ LatestUsedTick 更新等)をスキップ |
+|      キー      | 効果                                                                       |
+| :------------: | :------------------------------------------------------------------------- |
+|  `ItemUpdate`  | アイテム NBT の更新(Lore 再生成・ LatestUsedTick 更新等)をスキップ        |
+|  `BreakSound`  | RemainingCount を使い切った時の破壊音 (`entity.item.break`) を鳴らさない    |
 
 ##### よくある使い方
 * セット効果用の副神器で、本体側で CD/MP 管理してるからこの神器ではチェック不要 → `Check`を全部`true`に
 * 通常のメッセージは出したくないけど挙動は通常通り → `BelieveMessage`/`CDMessage`/`MPMessage`を`true`に
 * アイテム更新でちらつく演出を避けたい → `Use.ItemUpdate:true`
+* 残量切れの破壊音を消したい → `Use.BreakSound:true`
 
 ## 4. 神器の処理の記述
 ### 4.1. トリガーのイベントを受け取る
