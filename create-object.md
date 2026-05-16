@@ -123,13 +123,16 @@ data modify storage asset:object Field.ElementType set value "None"
 * `tag @s this` = 自分自身であることを示すタグ
 
 ### 4.2. summon (召喚時)
-新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`) をテンプレートに使うと、 座標・向きの引き継ぎが楽。
+新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`、 別名 `commonMarker`) をテンプレートに使うと、 座標・向きの引き継ぎが楽。
+
+> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 the_nether / the_end のプレイヤーから素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が別 dimension に飛ばされて、 以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。 後述のコード例の `in minecraft:overworld` はこのためのもの。
 
 #### 例: 矢の召喚 (`1009.arrow`)
 ```mcfunction
 #> asset:object/1009.arrow/summon/
 
 # 元となるEntityを召喚する (0-0-0-0-0をベースに座標 / 向きを揃える)
+# in minecraft:overworld で dimension を overworld に固定してから tp する (鉄則)
     execute as 0-0-0-0-0 in minecraft:overworld positioned as @s run tp @s ~ ~ ~ ~ ~
 
 # 召喚に必要なFieldを取り出す
