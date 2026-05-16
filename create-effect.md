@@ -1,21 +1,21 @@
 - [1. 事前に済ませてね](#1-事前に済ませてね)
 - [2. テンプレートを作成する](#2-テンプレートを作成する)
 - [3. エフェクトの基本情報の設定](#3-エフェクトの基本情報の設定)
-  - [register.mcfunctionで設定する項目](#registermcfunctionで設定する項目)
-  - [DurationOperation / StackOperationについて](#durationoperation--stackoperationについて)
-  - [ProcessOnDiedについて](#processondiedについて)
-  - [RequireClearLvについて](#requireclearlvについて)
+  - [register.mcfunctionで設定する項目](#registermcfunction-で設定する項目)
+  - [DurationOperation / StackOperationについて](#durationoperation-stackoperation-について)
+  - [ProcessOnDiedについて](#processondied-について)
+  - [RequireClearLvについて](#requireclearlv-について)
 - [4. エフェクトの処理を記述する](#4-エフェクトの処理を記述する)
   - [4.1. ライフサイクル一覧](#41-ライフサイクル一覧)
   - [4.2. given (付与時)](#42-given-付与時)
   - [4.3. re-given (再付与時)](#43-re-given-再付与時)
-  - [4.4. tick (毎tick)](#44-tick-毎tick)
+  - [4.4. tick (毎tick)](#44-tick-毎-tick)
   - [4.5. end (期間満了)](#45-end-期間満了)
   - [4.6. remove (明示的削除)](#46-remove-明示的削除)
-- [5. Fieldを使ったカスタムデータ](#5-fieldを使ったカスタムデータ)
-  - [PreviousFieldで前状態と比較する](#previousfieldで前状態と比較する)
+- [5. Fieldを使ったカスタムデータ](#5-field-を使ったカスタムデータ)
+  - [PreviousFieldで前状態と比較する](#previousfield-で前状態と比較する)
 - [6. 継承 (extends) の仕組み](#6-継承-extends-の仕組み)
-- [7. エフェクトの付与・削除 (APIから呼ぶ側)](#7-エフェクトの付与削除-apiから呼ぶ側)
+- [7. エフェクトの付与・削除 (APIから呼ぶ側)](#7-エフェクトの付与削除-api-から呼ぶ側)
 - [8. ハマりポイント](#8-ハマりポイント)
 
 エフェクトは、 Mob やプレイヤーに**一定期間 / 永続で効果を付与**する仕組みだよ。`Asset/data/asset/functions/effect/<ID>.<エフェクト名>/`に実装が置かれていて、 ID で参照する。
@@ -345,7 +345,7 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 ```
 
 ## 7. エフェクトの付与・削除 (API から呼ぶ側)
-詳細は[API](api#effect付与api)を参照。簡単な使い方だけ:
+詳細は[API](api#effect-付与-api)を参照。簡単な使い方だけ:
 
 ```mcfunction
 # 付与
@@ -362,12 +362,12 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
     execute as @s run function api:entity/mob/effect/remove/from_level
 ```
 
-神器の`Equipment.Effects`で指定したエフェクトは、 装備時に自動で `api:entity/mob/effect/give` 経由で付与される。 詳細は [神器の作り方](create-artifact#equipmenteffects--equipmentmodifiers-装備時効果) を参照。
+神器の`Equipment.Effects`で指定したエフェクトは、 装備時に自動で `api:entity/mob/effect/give` 経由で付与される。 詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
 
 ## 8. ハマりポイント
 * **`given`と`re-given`の使い分け** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
 * **`end`と`remove`を両方書き忘れる** → 自然消滅と明示削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
 * **`tick`で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
-* **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot--ishotのルール)参照)
+* **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
 * **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
 * **`ProcessOnDied`を指定し忘れる** → 死亡で消えるのが嫌なエフェクトは `"keep"` を明示する

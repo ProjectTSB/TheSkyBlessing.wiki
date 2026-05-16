@@ -1,38 +1,38 @@
 - [1. 事前に済ませてね](#1-事前に済ませてね)
 - [2. テンプレートを作成する](#2-テンプレートを作成する)
 - [3. 神器の基本情報の設定](#3-神器の基本情報の設定)
-    - [SlotID について](#slotidについて)
-    - [slot: auto について](#slot-autoについて)
+    - [SlotID について](#slotid-について)
+    - [slot: auto について](#slot-auto-について)
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムの設定 (ConsumeItem)](#消費アイテムの設定-consumeitem)
     - [攻撃情報の書式](#攻撃情報の書式)
-    - [CoolDown の種類](#cooldownの種類)
-    - [AttributeModifiers の UUID の形式](#attributemodifiersのuuidの形式)
-    - [Equipment.Effects / Equipment.Modifiers (装備時効果)](#equipmenteffects--equipmentmodifiers-装備時効果)
+    - [CoolDown の種類](#cooldown-の種類)
+    - [AttributeModifiers の UUID の形式](#attributemodifiers-の-uuid-の形式)
+    - [Equipment.Effects / Equipment.Modifiers (装備時効果)](#equipmenteffects-equipmentmodifiers-装備時効果)
     - [DisabledFlag (各種チェックの無効化)](#disabledflag-各種チェックの無効化)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
   - [4.2. 発動条件をチェックする](#42-発動条件をチェックする)
   - [4.3. 神器の効果を作る](#43-神器の効果を作る)
 - [5. 基本的な情報](#5-基本的な情報)
-  - [tick をまたぐ処理の実装の仕方](#tickをまたぐ処理の実装の仕方)
+  - [tick をまたぐ処理の実装の仕方](#tick-をまたぐ処理の実装の仕方)
   - [storage: `asset:context`に入っている情報](#storage-assetcontextに入っている情報)
   - [テスト方法](#テスト方法)
   - [対象に～する](#対象にする)
-  - [いろいろ作りたくない！ core になんかないの？](#いろいろ作りたくない-coreになんかないの)
+  - [いろいろ作りたくない！ core になんかないの？](#いろいろ作りたくない-core-になんかないの)
 - [6. 装備系神器・フルセット防具の作り方](#6-装備系神器フルセット防具の作り方)
   - [6.1. 単発の装備神器](#61-単発の装備神器)
   - [6.2. フルセット防具](#62-フルセット防具)
-  - [6.3. Modifier の注意点](#63-modifierの注意点)
+  - [6.3. Modifier の注意点](#63-modifier-の注意点)
 - [7. 高度なトピック](#7-高度なトピック)
   - [7.1. マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)
   - [7.2. トリガーで使えるタグ (Victim/Attacker/Healer/Receiver)](#72-トリガーで使えるタグ-victimattackerhealerreceiver)
-  - [7.3. IsDoT / IsHoT のルール](#73-isdot--ishotのルール)
-- [8. Q & A](#8-q--a)
+  - [7.3. IsDoT / IsHoT のルール](#73-isdot-ishot-のルール)
+- [8. Q & A](#8-q-a)
   - [Q. 神器が動かないんだけど:anger:](#q-神器が動かないんだけどanger)
-  - [Q. GitEmoji の使い方わからない><](#q-gitemojiの使い方わからない)
-  - [Q. この音だけ Playsound で鳴らないんだけど？](#q-この音だけplaysoundで鳴らないんだけど)
+  - [Q. GitEmoji の使い方わからない><](#q-gitemoji-の使い方わからない)
+  - [Q. この音だけ Playsound で鳴らないんだけど？](#q-この音だけ-playsound-で鳴らないんだけど)
   - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
 
 ## 1. 事前に済ませてね
@@ -379,7 +379,7 @@ data modify storage asset:artifact Equipment.Modifiers append value {Type:"defen
 
 `Type`に指定できる値は[ModifierAPI](api#modifierapi)の「補正対象」と同じだよ。例: `attack/base`、`attack/physical`、`defense/thunder`、`heal`、`mp_regen`、`max_health`、`max_mp` 等。
 
-`Operation`の使い分けは[Operationの注意点](#63-modifierの注意点)を参照。
+`Operation`の使い分けは[Operationの注意点](#63-modifier-の注意点)を参照。
 
 #### DisabledFlag (各種チェックの無効化)
 通常、神器の使用時には信仰・ CD ・ MP が自動でチェックされて、引っかかると失敗メッセージが表示されるよ。これを神器単位で個別に無効化したい時は`DisabledFlag`を使ってね。
@@ -546,7 +546,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 #### 重要な注意点
 * `common/use/<slot>`を **呼び忘れると MP/CD が消費されずに無限連打できる** ので、 通常は`3.main`の冒頭で必ず呼ぶこと。 テンプレートには最初から書いてあるので消さないように
 * 副トリガー (マルチトリガー神器の追加効果側) で、 すでに主トリガーで消費が済んでいる場合は意図的に`common/use/<slot>`を呼ばずに書く設計もあるよ。 詳しくは[マルチトリガー神器の作り方](#71-マルチトリガー神器の作り方)参照
-* tick を跨ぐ処理 (持続効果・遅延発動など) を書きたい時は[5.tickをまたぐ処理の実装の仕方](#tickをまたぐ処理の実装の仕方)を参照
+* tick を跨ぐ処理 (持続効果・遅延発動など) を書きたい時は[5.tickをまたぐ処理の実装の仕方](#tick-をまたぐ処理の実装の仕方)を参照
 
 ## 5. 基本的な情報
 * [コーディング規則](convetion)にしたがってね
@@ -1058,8 +1058,8 @@ game output はランチャーの設定から`ゲーム開始時に出力ログ�
 よくあるハマりポイントもまとめておくよ:
 * **MP/CD が消費されない** → `3.main`の冒頭で`common/use/<slot>`を呼んでない可能性
 * **常に発動できる/全然発動できない** → `1.trigger`で`id{<slot>:<id>}`の`<slot>`と`<id>`が`2.give`と一致してるか確認
-* **Equipment.Modifiers が想定の 4 倍効いてる** → フルセットで全部位に同じ補正を書いた結果。 1/4 にするか、`fullset/equip`方式に変える ([Modifier の注意点](#63-modifierの注意点)参照)
-* **DoT で神器が連発される** → `2.check_condition`で`IsDoT:true`/`IsHoT:true`を弾く ([IsDoT / IsHoT のルール](#73-isdot--ishotのルール)参照)
+* **Equipment.Modifiers が想定の 4 倍効いてる** → フルセットで全部位に同じ補正を書いた結果。 1/4 にするか、`fullset/equip`方式に変える ([Modifier の注意点](#63-modifier-の注意点)参照)
+* **DoT で神器が連発される** → `2.check_condition`で`IsDoT:true`/`IsHoT:true`を弾く ([IsDoT / IsHoT のルール](#73-isdot-ishot-のルール)参照)
 * **副トリガーの神器が誤発動する** → `1.trigger`の`id{<slot>:<id>}`が正しいか、副トリガー用の`2.check_condition`で`DisabledCheckFlag`を意図通りに設定しているか
 
 ### Q. GitEmoji の使い方わからない><
