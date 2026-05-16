@@ -1205,15 +1205,15 @@ A. 一部の SoundEvent はリソースパックで無効化されています�
 
 |     無効化されている SoundEvent      | 置き換え先                                                    |
 | :----------------------------------- | :------------------------------------------------------------ |
-| minecraft:entity.player.levelup      | ogg:random/levelup                                            |
-| minecraft:item.armor.equip_chain     | ogg:item/armor/equip_chain1 〜 equip_chain6 (ランダム)        |
-| minecraft:item.armor.equip_diamond   | ogg:item/armor/equip_diamond1 〜 equip_diamond6 (ランダム)    |
-| minecraft:item.armor.equip_elytra    | ogg:item/armor/equip_leather1 〜 equip_leather6 (※leather と共通) |
-| minecraft:item.armor.equip_gold      | ogg:item/armor/equip_gold1 〜 equip_gold6 (ランダム)          |
-| minecraft:item.armor.equip_iron      | ogg:item/armor/equip_iron1 〜 equip_iron6 (ランダム)          |
-| minecraft:item.armor.equip_leather   | ogg:item/armor/equip_leather1 〜 equip_leather6 (ランダム)    |
-| minecraft:item.armor.equip_netherite | ogg:item/armor/equip_netherite1 〜 equip_netherite4 (ピッチ違い含む計 8 variant) |
-| minecraft:item.armor.equip_turtle    | ogg:mob/turtle/armor (ピッチ違い計 3 variant)                 |
+| minecraft:entity.player.levelup      | ogg:random.levelup                                            |
+| minecraft:item.armor.equip_chain     | ogg:item.armor.equip_chain1 〜 equip_chain6 (ランダム)        |
+| minecraft:item.armor.equip_diamond   | ogg:item.armor.equip_diamond1 〜 equip_diamond6 (ランダム)    |
+| minecraft:item.armor.equip_elytra    | ogg:item.armor.equip_leather1 〜 equip_leather6 (※leather と共通) |
+| minecraft:item.armor.equip_gold      | ogg:item.armor.equip_gold1 〜 equip_gold6 (ランダム)          |
+| minecraft:item.armor.equip_iron      | ogg:item.armor.equip_iron1 〜 equip_iron6 (ランダム)          |
+| minecraft:item.armor.equip_leather   | ogg:item.armor.equip_leather1 〜 equip_leather6 (ランダム)    |
+| minecraft:item.armor.equip_netherite | ogg:item.armor.equip_netherite1 〜 equip_netherite4 (ピッチ違い含む計 8 variant) |
+| minecraft:item.armor.equip_turtle    | ogg:mob.turtle.armor (ピッチ違い計 3 variant)                 |
 
 ### Q. 情報が足りないんだけど:anger:
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。
