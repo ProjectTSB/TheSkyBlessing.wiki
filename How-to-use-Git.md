@@ -114,7 +114,7 @@ $ git config --global user.email <メールアドレス>
       e.g. `dev/chen_0001`, `dev/haru_0256`
 
 1. 機能の開発やバグ修正を行う  
-   神器の開発方法は[こちら](create-sacred-treasure)
+   神器の開発方法は[こちら](create-artifact)
 
 1. 編集したファイルをコミットする  
    1. サイドバーからソース管理に移動する(画像参照)  

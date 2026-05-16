@@ -3,7 +3,7 @@
 * [Gitの基本的な使い方](How-to-use-Git)
   * [Github TIPS](TSB-GitHub-TIPS)
   * [Conflitの解消方法](resolve-conflict)
-* [神器の作り方](create-sacred-treasure)
+* [神器の作り方](create-artifact)
 * [Mobの作り方](create-mob)
 * [エフェクトの作り方](create-effect)
 * [オブジェクトの作り方](create-object)

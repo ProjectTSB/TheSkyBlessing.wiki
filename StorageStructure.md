@@ -1,18 +1,109 @@
-# Storageの構造について
+# Storage の構造について
 
 ## api:
 Write In Progress...
 
 
 ## asset:context
-Write In Progress...
+神器・モブ・オブジェクトの各トリガー処理中に参照される一時コンテキスト。 トリガーが終わると自動でリセットされる。
+
+神器側で実用する場合の使い方詳細は [神器の作り方 - asset:contextに入っている情報](create-artifact#storage-assetcontextに入っている情報) を参照。
+
+```rs
+compound Context {
+   /// 神器処理時: 装備中の神器ID マップ (SlotIdMap)
+   /// ObjectAsset / EffectAsset 処理時: 現在処理中の Asset の ID (int)
+   id: SlotIdMap | int,
+   /// 装備中アイテム情報 (神器処理時のみ)
+   Items?: SlotItems,
+   /// インベントリ全部 (読み取り専用、 神器処理時のみ)
+   Inventory?: [Item],
+
+   // 以下、 該当トリガー発火中のみ存在
+   Attack?: AttackEvent,
+   Damage?: DamageEvent,
+   Heal?: HealEvent,
+   ReceiveHeal?: ReceiveHealEvent,
+   Killed?: KilledEvent,
+   Shot?: ShotEvent,
+
+   // ObjectAsset / EffectAsset 処理時のみ
+   this?: compound,      // Field の中身 (this ポインタ相当)
+   originID?: int,       // 召喚時の元 ID (継承中も最初の ID を保持)
+   method?: string       // メソッド呼び出し中のメソッド名
+}
+
+compound SlotIdMap {
+   auto?: int,
+   mainhand?: int,
+   offhand?: int,
+   head?: int,
+   chest?: int,
+   legs?: int,
+   feet?: int,
+   /// equip/dis_equip トリガー時のみ。 変化前後両方のIDを保持
+   all?: SlotIdMap
+}
+
+compound SlotItems {
+   AutoSlot?: string,  // "mainhand"|"offhand"|"head"|"chest"|"legs"|"feet"|null
+   mainhand?: Item,
+   offhand?: Item,
+   head?: Item,
+   chest?: Item,
+   legs?: Item,
+   feet?: Item
+}
+
+compound AttackEvent {
+   /// 攻撃者の MobUUID (プレイヤーの時は null)
+   From?: int,
+   /// 攻撃対象の MobUUID 配列
+   To: [int],
+   /// 各対象に与えるダメージ
+   Amounts: [double],
+   /// Amounts の最大値 (foreach で自動計算)
+   Amount: double,
+   /// "vanilla_melee" | "vanilla_projectile" | "vanilla_explosion"
+   Type: string,
+   /// 継続ダメージ判定 (詳細は神器の作り方の「IsDoT / IsHoT のルール」節参照)
+   IsDoT: boolean
+}
+
+compound DamageEvent {
+   /// 攻撃元の MobUUID (奈落・落下等は null)
+   From?: int,
+   /// "vanilla_melee" | "vanilla_drowning" | "vanilla_projectile" | "vanilla_explosion"
+   /// | "vanilla_fire" | "vanilla_freezing" | "vanilla_lightning" | "vanilla_other"
+   Type: string,
+   /// 受けたダメージ量
+   Amount: double,
+   /// シールド等でブロックしたか
+   Blocked: boolean,
+   IsDoT: boolean
+}
+
+compound HealEvent {
+   From: int,
+   To: [int],
+   Amounts: [double],
+   Amount: double,
+   IsHoT: boolean
+}
+
+compound ReceiveHealEvent {
+   From?: int,
+   Amount: double,
+   IsHoT: boolean
+}
+```
 
 
 ## asset:mob
 Write In Progress...
 
 
-## asset:sacred_treasure
+## asset:artifact
 Write In Progress...
 
 
@@ -42,8 +133,6 @@ Write In Progress...
 
 ## player_manager:lost_item
 Write In Progress...
-```rs
-```
 
 
 ## world_manager:gimmick
@@ -81,7 +170,7 @@ enum(string) StarColor {
 ```
 
 
-# EntityStorageの構造について
+# EntityStorage の構造について
 
 ## Player
 ```
@@ -112,7 +201,7 @@ root
 │ └ Modifier : Compound
 │    ├ Heal : Modifier[]
 │    ├ MPRegen : Modifier[]
-│    ├ Attack Modifier[]
+│    ├ Attack : Compound
 │    │ ├ Base : Modifier[]
 │    │ ├ Physical : Modifier[]
 │    │ ├ Magic : Modifier[]
@@ -283,6 +372,7 @@ Write In Progress...
 
 
 ## Trader
+Write In Progress...
 
 
 ## Teleporter
@@ -294,4 +384,4 @@ root
 
 
 > note:
-> * ここでは通称としてEntityStorageと呼んでいるが、正式名称はOhMyDatである。
+> * ここでは通称として EntityStorage と呼んでいるが、正式名称は OhMyDat である。
