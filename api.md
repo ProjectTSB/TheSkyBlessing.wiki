@@ -19,7 +19,7 @@
 ## 共通の使い方
 全ての API 関数は以下の規約に従う。
 
-1. **引数を `storage api: Argument.<Name>` に set** してから関数を呼ぶ。
+1. 引数を `storage api: Argument.<Name>` に **set** してから関数を呼ぶ。
 2. 関数を `function api:<module>/<function>` で実行 (実行者は `as @s at @s` で渡す)。
 3. 返り値は `storage api: Return.<Name>` か `execute store result ...` で取得。
 4. 関数側で引数は自動 remove される。 ただし `damage`/`heal`系のように reset 関数を別途呼ぶ必要があるものもある。
@@ -629,4 +629,4 @@ tellraw @s [{"storage":"api:","nbt":"Return.ButtonTextComponent","interpret":tru
 * **Argument を消し忘れる** → 次回呼び出しに前回値が混ざる。 神器・モブ間で同じ storage を共有してるので注意。 多くの API は関数末尾で自動 remove するけど、 `damage` / `heal` 系は `reset` 関数を別途呼ぶ必要があるよ。
 * **Return を取り出す前に新規 API 呼ぶ** → Return が上書きされる。 まず取り出して、 必要なら別 storage に退避。
 * **DoT 扱いにし忘れて神器が連発** → 継続ダメージ・継続回復は `Argument.ApplyTrigger:false` で IsDoT / IsHoT 扱いに。 詳細は[神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)。
-* **`PersistentArgument`** → 複数 API をまたいで値を持ち回せる特殊な引数 (`api: PersistentArgument.*`)。 主に `AdditionalMPHeal` で使われる。 通常の Argument と prefix が違うので混同しない。
+* **PersistentArgument** → 複数 API をまたいで値を持ち回せる特殊な引数 (`api: PersistentArgument.*`)。 主に `AdditionalMPHeal` で使われる。 通常の Argument と prefix が違うので混同しない。

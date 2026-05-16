@@ -420,7 +420,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 
 ## 4. 神器の処理の記述
 ### 4.1. トリガーのイベントを受け取る
-神器のトリガーには専用の関数 tag(`#asset:artifact/attack`等)があって、 トリガーが発火すると**そのトリガーを使う全ての神器の`1.trigger`が一斉に呼ばれる**仕組みになっているよ。だから「今は自分の神器の番か」を最初にチェックして、該当する時だけ次の処理(`2.check_condition`)に進める必要がある。
+神器のトリガーには専用の関数 tag(`#asset:artifact/attack`等)があって、 トリガーが発火すると **そのトリガーを使う全ての神器の 1.trigger が一斉に呼ばれる** 仕組みになっているよ。だから「今は自分の神器の番か」を最初にチェックして、該当する時だけ次の処理(`2.check_condition`)に進める必要がある。
 
 テンプレート生成で作られた`~/trigger/1.trigger.mcf`がそれ。中身はこんな感じ:
 ```mcfunction
@@ -831,7 +831,7 @@ asset:context Shot : {
 #### 例: フレイムアーマーセット (EffectAsset ID 233 / 神器 624,625,626,627)
 
 ##### 4 部位の神器側 (`asset:artifact/0624.flame_helm` 〜 `0627.flame_boots`)
-それぞれの`give/2.give`で、**同じ`Equipment.Effects[].ID`を指定**する。 head 側の実物がこれ:
+それぞれの`give/2.give`で、 **同じ Equipment.Effects[].ID を指定** する。 head 側の実物がこれ:
 
 ```mcfunction
 #> asset:artifact/0624.flame_helm/give/2.give
@@ -873,7 +873,7 @@ asset:context Shot : {
     function asset:artifact/common/give
 ```
 
-`0625.flame_armor` (chest) / `0626.flame_leggings` (legs) / `0627.flame_boots` (feet) も同じ要領で書く。 各部位で `Slot` と `CustomNBT` の `Slot`/`UUID[3]` (神器 ID) は変える必要があるけど、 **`Equipment.Effects[].ID` は 4 部位とも同じ 233** にすること。
+`0625.flame_armor` (chest) / `0626.flame_leggings` (legs) / `0627.flame_boots` (feet) も同じ要領で書く。 各部位で `Slot` と `CustomNBT` の `Slot`/`UUID[3]` (神器 ID) は変える必要があるけど、 **Equipment.Effects[].ID は 4 部位とも同じ 233** にすること。
 
 ##### EffectAsset 側 (`asset:effect/0233.flame_armor`)
 4 部位の集計を担当する EffectAsset 。`MaxStack`を`4`にすることで、 装備数=Stack 数で自動カウントできる。 実物の register :
@@ -1178,7 +1178,7 @@ HoT 側も同じ要領。`Heal{IsHoT:true}` / `ReceiveHeal{IsHoT:true}` で判�
 エフェクト側 (例: `asset:effect/0307.bleeding/tick/damage`) では`ApplyTrigger:false`を指定して、神器側では DoT を弾く、というのが定型のペア。
 
 #### Vanilla ダメージの扱い
-バニラ由来のダメージ(火・毒・落下・奈落 等)は実装上**すべて`IsDoT:false`扱い**になってるよ。本来は毒は`true`にしたいけど判定が技術的に難しいので、現状全部`false`。  
+バニラ由来のダメージ(火・毒・落下・奈落 等)は実装上 **すべて IsDoT:false 扱い** になってるよ。本来は毒は`true`にしたいけど判定が技術的に難しいので、現状全部`false`。  
 → つまり、神器側で`IsDoT`を見て弾く設計にすれば、自前で立てた DoT だけを除外できる。
 
 ## 8. Q & A

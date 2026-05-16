@@ -102,8 +102,8 @@ data modify storage asset:object Field.ElementType set value "None"
 召喚 API 側で`Argument.FieldOverride`を指定すれば、 個別の召喚時に Field を上書きできる。 例: 「速度 2 倍の矢」 「赤い矢」 みたいな個別調整。
 
 ### IsAbstract / IsTicking について
-* **`IsAbstract:true`** = 「抽象クラス」 として扱う。 直接召喚しようとするとエラー。 継承用の親クラス (例: `1001.abstract_projectile`) で使う
-* **`IsTicking:true`** = 毎 tick の処理を実行する。 tick 処理が必要なオブジェクト (= ほぼ全てのオブジェクト) で `true` にする。 静的な装飾オブジェクトなら `false`
+* **IsAbstract:true** = 「抽象クラス」 として扱う。 直接召喚しようとするとエラー。 継承用の親クラス (例: `1001.abstract_projectile`) で使う
+* **IsTicking:true** = 毎 tick の処理を実行する。 tick 処理が必要なオブジェクト (= ほぼ全てのオブジェクト) で `true` にする。 静的な装飾オブジェクトなら `false`
 
 ## 4. オブジェクトの処理を記述する
 ### 4.1. ライフサイクル一覧
@@ -356,9 +356,9 @@ scoreboard players reset @s ObjectID
 `Asset/data/asset/functions/object/<番号>.<名前>/` で直接読める。
 
 ## 9. ハマりポイント
-* **`alias/` を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、 必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
-* **召喚時に `Tags:["ObjectInit"]` を付け忘れる** → init/.mcfunction が呼ばれない。 さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
-* **`IsAbstract:true` を直接召喚** → エラーになる。 派生クラス (`IsAbstract:false`) を作って召喚する
-* **`IsTicking` を `false` のまま tick を書く** → tick 関数があっても呼ばれない。 動かしたいなら必ず `true` にする
-* **`super.tick` の呼び出し位置** → 子の tick の中で呼ぶと「子の処理 → 親の処理」 の順で実行される。 親 → 子 にしたいなら子 tick の先頭で super を呼ぶ
+* **alias/ を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、 必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
+* **召喚時に Tags:["ObjectInit"] を付け忘れる** → init/.mcfunction が呼ばれない。 さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
+* **IsAbstract:true を直接召喚** → エラーになる。 派生クラス (`IsAbstract:false`) を作って召喚する
+* **IsTicking を false のまま tick を書く** → tick 関数があっても呼ばれない。 動かしたいなら必ず `true` にする
+* **super.tick の呼び出し位置** → 子の tick の中で呼ぶと「子の処理 → 親の処理」 の順で実行される。 親 → 子 にしたいなら子 tick の先頭で super を呼ぶ
 * **重い処理を tick で書く** → 同時に数百個のオブジェクトが存在することもあるから、 1 個あたりの tick コストには気を配ること。 寿命カウンタで早めに削除するのも大事

@@ -287,7 +287,7 @@ $particle dust 1.0 0.5 0.2 ~ ~1 ~ 0.3 0.3 0.3 0 $(Intensity) force @a
 
 マクロ関数の決まりごと :
 * ファイル名末尾を `m.mcfunction` または `.m.mcfunction` にする (例: `tick/m.mcfunction`、 `summon/m.mcfunction`)
-* マクロ展開を使う行の **冒頭に `$`** を付ける
+* マクロ展開を使う行の **冒頭** に `$` を付ける
 * マクロ引数は `$(<キー>)` で展開
 * 呼び出し側は `function <パス> with storage <storage> <パス>` で引数 storage を渡す
 
@@ -370,9 +370,9 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 神器の`Equipment.Effects`で指定したエフェクトは、 装備時に自動で `api:entity/mob/effect/give` 経由で付与される。 詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
 
 ## 8. ハマりポイント
-* **`given`と`re-given`の使い分け** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
-* **`end`と`remove`を両方書き忘れる** → 効果時間終了と外部からの削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
-* **`tick`で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
+* **given と re-given の使い分け** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
+* **end と remove を両方書き忘れる** → 効果時間終了と外部からの削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
+* **tick で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
 * **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
 * **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
-* **`ProcessOnDied`を指定し忘れる** → 死亡で消えるのが嫌なエフェクトは `"keep"` を明示する
+* **ProcessOnDied を指定し忘れる** → 死亡で消えるのが嫌なエフェクトは `"keep"` を明示する
