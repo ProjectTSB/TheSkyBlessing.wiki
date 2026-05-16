@@ -125,7 +125,7 @@ data modify storage asset:object Field.ElementType set value "None"
 ### 4.2. summon (召喚時)
 新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`、 別名 `commonMarker`) をテンプレートに使うと、 座標・向きの引き継ぎが楽。
 
-> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 the_nether / the_end のプレイヤーから素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が別 dimension に飛ばされて、 以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。 後述のコード例の `in minecraft:overworld` はこのためのもの。
+> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 overworld 以外で素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が実行 dimension 側に飛ばされて、 以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。 後述のコード例の `in minecraft:overworld` はこのためのもの。
 
 #### 例: 矢の召喚 (`1009.arrow`)
 ```mcfunction
@@ -178,7 +178,7 @@ scoreboard players set @s LifeTime 200
 1. `asset_manager:object/triggers/tick` から呼ばれる
 2. `@s` = AssetObject タグ付きエンティティ
 3. `tag @s this` で「自分自身」 タグが付く (selector で `tag=this` が使える)
-4. OhMyDat スロットが自動で解決され、 `storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].ObjectField` (8 段の `_[-4]` ネスト先) が `storage asset:context this` にロード済み
+4. OhMyDat スロットが自動で解決され、 `storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].ObjectField` が `storage asset:context this` にロード済み
 
 #### 例: 矢の tick (move → 衝突判定 → 寿命チェック)
 ```mcfunction
