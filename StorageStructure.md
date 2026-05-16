@@ -56,9 +56,7 @@ compound SlotItems {
 }
 
 compound AttackEvent {
-   /// 攻撃者の MobUUID (プレイヤーの時は null)
-   From?: int,
-   /// 攻撃対象の MobUUID 配列
+   /// 攻撃対象の MobUUID 配列 (※攻撃者は常に神器使用者 @s なので From は無い)
    To: [int],
    /// 各対象に与えるダメージ
    Amounts: [double],
@@ -66,12 +64,14 @@ compound AttackEvent {
    Amount: double,
    /// "vanilla_melee" | "vanilla_projectile" | "vanilla_explosion"
    Type: string,
+   /// バニラ起因の攻撃か (api:damage/ 経由なら false)
+   IsVanilla: boolean,
    /// 継続ダメージ判定 (詳細は神器の作り方の「IsDoT / IsHoT のルール」節参照)
    IsDoT: boolean
 }
 
 compound DamageEvent {
-   /// 攻撃元の MobUUID (奈落・落下等は null)
+   /// 攻撃元の MobUUID (Mob 起因の時のみ存在。 奈落・落下等の source なしダメージでは未設定)
    From?: int,
    /// "vanilla_melee" | "vanilla_drowning" | "vanilla_projectile" | "vanilla_explosion"
    /// | "vanilla_fire" | "vanilla_freezing" | "vanilla_lightning" | "vanilla_other"
@@ -80,6 +80,8 @@ compound DamageEvent {
    Amount: double,
    /// シールド等でブロックしたか
    Blocked: boolean,
+   /// バニラ起因か (api:damage/ 経由なら false)
+   IsVanilla: boolean,
    IsDoT: boolean
 }
 

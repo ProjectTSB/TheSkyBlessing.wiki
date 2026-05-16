@@ -647,27 +647,32 @@ asset:context
 該当トリガーが発火している間だけ存在するフィールド。
 
 ##### `attack/*` トリガー
+攻撃者は常に神器を使用したプレイヤー (`@s`) なので、 `From` フィールドは存在しない。
+
 ```
 asset:context Attack : {
-    From    : int | null,     # 攻撃者の MobUUID (プレイヤーの時は null)
-    To      : int[],          # 攻撃対象の MobUUID 配列
-    Amounts : double[],       # 各対象に与えるダメージ
-    Amount  : double,         # Amountsの最大値 (foreachで自動計算される)
-    Type    : string,         # "vanilla_melee" / "vanilla_projectile" / "vanilla_explosion"
-    IsDoT   : boolean         # 継続ダメージ判定 (詳細は IsDoT / IsHoT のルール節参照)
+    To        : int[],        # 攻撃対象の MobUUID 配列
+    Amounts   : double[],     # 各対象に与えるダメージ
+    Amount    : double,       # Amounts の最大値 (foreach で自動計算される)
+    Type      : string,       # "vanilla_melee" / "vanilla_projectile" / "vanilla_explosion"
+    IsVanilla : boolean,      # バニラ起因の攻撃か (api:damage/ 経由なら false)
+    IsDoT     : boolean       # 継続ダメージ判定 (詳細は IsDoT / IsHoT のルール節参照)
 }
 ```
 
 ##### `damage/*` トリガー
+`From` は **Mob 起因の被ダメージ時のみ** 存在する。 奈落・落下・自然ダメージ等の source なしダメージでは未設定。
+
 ```
 asset:context Damage : {
-    From    : int | null,     # 攻撃元の MobUUID (奈落・落下等は null)
-    Type    : string,         # "vanilla_melee" / "vanilla_drowning" / "vanilla_projectile"
+    From?     : int,          # 攻撃元の MobUUID (Mob 起因の時のみ存在)
+    Type      : string,       # "vanilla_melee" / "vanilla_drowning" / "vanilla_projectile"
                               # "vanilla_explosion" / "vanilla_fire" / "vanilla_freezing"
                               # "vanilla_lightning" / "vanilla_other"
-    Amount  : double,         # 受けたダメージ量
-    Blocked : boolean,        # シールド等でブロックしたか
-    IsDoT   : boolean
+    Amount    : double,       # 受けたダメージ量
+    Blocked   : boolean,      # シールド等でブロックしたか
+    IsVanilla : boolean,      # バニラ起因か (api:damage/ 経由なら false)
+    IsDoT     : boolean
 }
 ```
 
