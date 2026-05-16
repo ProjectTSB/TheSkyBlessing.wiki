@@ -528,7 +528,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 #### `common/use/<slot>`がやってくれること
 冒頭で呼んでいる`common/use/<slot>`が、 神器使用時の「消費系の後片付け」 を全部まとめて引き受けてくれる :
 
-* MPCost ぶんの MP 消費
+* MP 消費
 * LocalCooldown / TypeCooldown / SecondaryTypeCooldown / SpecialCooldown の開始
 * RemainingCount のデクリメント (残り使用回数を減らす)
 * `LatestUsedTick` の更新 (= 個体の最終使用 tick を記録、 LocalCD 判定で使う)
