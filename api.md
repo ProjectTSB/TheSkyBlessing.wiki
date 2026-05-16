@@ -22,7 +22,7 @@
 1. 引数を `storage api: Argument.<Name>` に **set** してから関数を呼ぶ。
 2. 関数を `function api:<module>/<function>` で実行 (実行者は `as @s at @s` で渡す)。
 3. 返り値は `storage api: Return.<Name>` か `execute store result ...` で取得。
-4. 関数側で引数は自動 remove される。 ただし `damage`/`heal`/`entity/mob/effect` 系のように **reset 関数を別途呼ぶ必要があるもの** もある。 reset を忘れると次の呼び出しに前回値が混ざってバグの原因になるよ。
+4. 関数側で引数は自動 remove される。 ただし `damage` / `heal` / `effect` 系のように **複数対象への連続適用を想定して内部で自動 remove していないもの** もある。 これらは呼び出し側で `reset` 関数を呼ぶ責任があるよ (忘れると次の呼び出しに前回値が混ざってバグる)。
 
 呼び出し例:
 ```mcfunction
@@ -354,7 +354,7 @@ function api:modifier/<補正対象>/get
 ## Effect 付与 API
 EffectAsset の付与・解除を行う API 。詳細は[エフェクトの作り方](create-effect)を参照。
 
-> **重要 (reset)**: Effect API (`give` / `remove/*` / `get/*`) は、 呼んだ後に **`api:entity/mob/effect/reset`** を必ず実行すること。 Argument が自動 remove されないので、 reset を忘れると次の呼び出しに `Duration` / `Stack` / `FieldOverride` などの前回値が混ざってバグる。
+> **重要 (reset)**: **複数対象に連続適用する想定** の `give` / `remove/from_id` / `remove/from_level` は内部で Argument を自動 remove しないので、 呼び出し側で **`api:entity/mob/effect/reset`** を実行する責任がある。 忘れると次の呼び出しに `Duration` / `Stack` / `FieldOverride` などの前回値が混ざってバグる。 一方 `get/*` は内部で自動 remove するので reset 不要。
 
 ### Effect 付与
 ```mcfunction
@@ -394,19 +394,20 @@ function api:entity/mob/effect/reset    # 必須
 ```
 
 ### Effect 取得
+get 系は内部で Argument を自動 remove するので、 呼び出し側で reset を呼ぶ必要はないよ。
+
 ```mcfunction
 # 特定IDのEffect情報を取得
 data modify storage api: Argument.ID set value <ID>
 execute as <target> run function api:entity/mob/effect/get/from_id
-# Return.* を取り出した後で reset
-function api:entity/mob/effect/reset    # 必須 (size/* 系のように引数を取らないものは不要)
+# Return.Effect に格納される
 
-# Bad Effectの個数 (引数を取らない get なので reset 不要)
+# Bad Effectの個数
 execute as <target> store result score $Bad Temporary run function api:entity/mob/effect/get/size/bad
 ```
 
 ### Effect リセット
-全 Effect API で共通の Argument リセット関数。 呼び出し後に必ず実行する。
+`give` / `remove/from_id` / `remove/from_level` を呼んだ後で実行する。 これらは「1 回 set した Argument を複数対象に連続適用する」 ことを想定しているので、 内部で Argument を消さない設計になっている (= 呼ぶたびに自動 remove されると都度 set し直しになって非効率)。 そのぶん最後に呼び出し側でリセットする責務を持つ。
 
 ```mcfunction
 function api:entity/mob/effect/reset
