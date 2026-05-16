@@ -360,6 +360,7 @@ data modify storage api: Argument.ID set value 999
 data modify storage api: Argument.Duration set value 100
 data modify storage api: Argument.FieldOverride set value {Color:16711680, Intensity:10}    # 赤色、 強度10
 execute as @s run function api:entity/mob/effect/give
+function api:entity/mob/effect/reset    # 必須
 ```
 
 ### PreviousField で前状態と比較する
@@ -418,15 +419,20 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
     data modify storage api: Argument.ID set value 31           # エフェクトID
     data modify storage api: Argument.Duration set value 200    # 効果時間 (tick) -- register側で指定済みなら省略可
     execute as @s run function api:entity/mob/effect/give
+    function api:entity/mob/effect/reset    # 必須
 
 # 削除 (IDから)
     data modify storage api: Argument.ID set value 31
     execute as @s run function api:entity/mob/effect/remove/from_id
+    function api:entity/mob/effect/reset    # 必須
 
 # 削除 (解除レベルから)
     data modify storage api: Argument.ClearLv set value 3
     execute as @s run function api:entity/mob/effect/remove/from_level
+    function api:entity/mob/effect/reset    # 必須
 ```
+
+> **重要 (reset)**: Effect 系 API は呼び出し後に **`api:entity/mob/effect/reset`** を必ず実行すること。 `damage`/`heal` 系と同じく Argument が自動 remove されないので、 reset を忘れると次の呼び出しに `Duration` / `Stack` / `FieldOverride` などの前回値が混ざってバグるよ。
 
 神器の`Equipment.Effects`で指定したエフェクトは、 装備時に自動で `api:entity/mob/effect/give` 経由で付与される。 詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
 
@@ -434,6 +440,7 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 * **given と re-given を取り違える** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
 * **end と remove の片方しか書かない** → 効果時間終了 (end) と外部からの削除 (remove) のうち、 書いてない方のケースで後片付けが走らない。 通常は両方で同じ処理を書く (片方からもう片方を `function` で呼ぶのでも OK)
 * **modifier の UUID を間違える / 揃え忘れる** → 形式は `[I;1,3,<エフェクトID>,0]` 固定。 付与時と削除時で UUID がズレると remove API が「対象なし」 で何もせず、 補正が残り続ける。 共通化のために `modifier/remove.mcfunction` に切り出すのが定型
+* **Effect API の `reset` を呼び忘れる** → `api:entity/mob/effect/{give, remove/*, get/from_id}` は Argument を自動で remove しないので、 呼び出し後に `function api:entity/mob/effect/reset` を必ず実行する。 忘れると次の呼び出しに `Duration`/`Stack`/`FieldOverride` などの前回値が混ざる
 * **tick で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
 * **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
 * **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
