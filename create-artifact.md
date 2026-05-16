@@ -73,11 +73,74 @@
 >
 > `Asset/data/asset/functions/artifact/<神器名>/give/2.give.mcfunction` -> `~/give/2.give.mcf`
 
-生成されたテンプレートの中に`~/give/2.give.mcf`って function があるはずだよ。多分画像みたいになってるはずなんだけど。
+生成されたテンプレートの中に`~/give/2.give.mcf`って function があるはずだよ。中身はこんな感じ:
 
-![image](https://user-images.githubusercontent.com/46134240/104893390-b7f2e180-59b6-11eb-858f-a6d1b6de87ef.png)
+```mcfunction
+#> asset:artifact/<神器名>/give/2.give
+#
+# 神器の作成部 ここでID等を定義する
+#
+# @user
+# @within function asset:artifact/<神器名>/give/1.trigger
 
-下記の説明を読みながら`… set value ～`の部分を記載してね。テンプレートに書かれていない項目もあるから、必要なものは自分で行を追加することになるよ。
+# 神器の説明や消費MPなどをここで設定する。
+# 最後にasset:artifact/common/giveを実行することで入手可能。
+
+# 神器のID (int) スプレッドシートの値を入れる
+    data modify storage asset:artifact ID set value <神器ID>
+# 神器のベースアイテム
+    data modify storage asset:artifact Item set value 
+# 神器の名前 (TextComponentString)
+    data modify storage asset:artifact Name set value 
+# 神器の説明文 (TextComponentString[])
+    data modify storage asset:artifact Lore set value []
+# 消費アイテム ({Item: TextComponent, Count: int, Extra?: TextComponent}) (オプション)
+    # data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.stick"}'
+    # data modify storage asset:artifact ConsumeItem.Count set value 1
+    # data modify storage asset:artifact ConsumeItem.Extra set value 
+# 使用回数 (int) (オプション)
+    # data modify storage asset:artifact RemainingCount set value 
+# 神器を発動できるスロット (string) Wikiを参照
+    data modify storage asset:artifact Slot set value "<slot>"
+# 神器のトリガー (string) Wikiを参照
+    data modify storage asset:artifact Trigger set value 
+# 神器の発動条件 (TextComponentString) (オプション)
+    # data modify storage asset:artifact Condition set value 
+# 攻撃に関する情報 -Damage量 (literal[]/literal) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.Damage set value [0,0]
+# 攻撃に関する情報 -攻撃タイプ (string[]) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.AttackType set value [Physical,Magic]
+# 攻撃に関する情報 -攻撃属性 (string[]) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.ElementType set value [Fire,Water,Thunder,None]
+# 攻撃に関する情報 -防御無視 (boolean) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.BypassResist set value 
+# 攻撃に関する情報 -範囲攻撃 (string) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.IsRangeAttack set value 
+# 攻撃に関する情報 -攻撃範囲 (literal) Wikiを参照 (オプション)
+    # data modify storage asset:artifact AttackInfo.AttackRange set value 
+# MP消費量 (int) 
+    # data modify storage asset:artifact MPCost set value 
+# MP必要量 (int) (オプション)
+    # data modify storage asset:artifact MPRequire set value 
+# MP回復量 (int) 
+    # data modify storage asset:artifact MPHealWhenHit set value 
+# 神器のクールダウン (int) (オプション)
+    # data modify storage asset:artifact LocalCooldown set value 
+# 種別クールダウン ({Type: string, Duration: int}) (オプション)
+    # data modify storage asset:artifact TypeCooldown.Type set value 
+    # data modify storage asset:artifact TypeCooldown.Duration set value
+# グローバルクールダウン (int) (オプション)
+    # data modify storage asset:artifact SpecialCooldown set value 
+# 扱える神 (string[]) Wikiを参照
+    data modify storage asset:artifact CanUsedGod set value []
+# カスタムNBT (NBTCompound) 追加で指定したいNBT (オプション)
+    # data modify storage asset:artifact CustomNBT set value {}
+
+# 神器の入手用function
+    function asset:artifact/common/give
+```
+
+`<神器ID>` と `<slot>` はテンプレート生成時に自動で埋め込まれている。 その他の `… set value` の右側を、 下記の説明を読みながら埋めていってね。 テンプレートにコメントアウトされて並んでいる項目はオプションだから、 使うものだけコメントを外して値を書く。 テンプレートに無い項目もあるから、 必要なら自分で行を追加してね。
 
 |             設定名             | 必須  |          設定する型           | 説明                                                                                       | 例                                                                                 |
 | :----------------------------: | :---: | :---------------------------: | :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
@@ -98,9 +161,6 @@
 |          TypeCooldown          |   ×   | {Type: String, Duration: int} | 種別クールダウン<br>同じ Type の神器同士で CoolDown を共有するよ                               | `data modify storage asset:artifact TypeCooldown.Type set value "shortRange"` 等   |
 |     SecondaryTypeCooldown      |   ×   | {Type: String, Duration: int} | 第二の種別クールダウン<br>TypeCooldown と同じ Type の候補から任意で指定可能<br>TypeCooldown と組み合わせて 2 系統の CD を同時に効かせたい時に使う | `data modify storage asset:artifact SecondaryTypeCooldown.Type set value "longRange"` 等 |
 |        SpecialCooldown         |   ×   |            Integer            | 特殊クールダウン<br>これが設定されている神器は共通のクールダウンを持つよ<br>tick で指定してね | `… value 20`                                                                       |
-|     DisableCooldownMessage     |   ×   |            Boolean            | 神器のクールダウンが未終了状態で使用時<br>出てくるメッセージを無効化するか否か             | `… value true`                                                                     |
-|        DisableMPMessage        |   ×   |            Boolean            | MP 不足時のメッセージを無効化するか否か                                                     | `… value true`                                                                     |
-|       DisableBreakSound        |   ×   |            Boolean            | RemainingCount を使い切った時の破壊音を鳴らさないか否か                                    | `… value true`                                                                     |
 |           CanUsedGod           |   o   |    String\[\]\(下記参照\)     | 使用することのできる信仰<br>記述は[信仰のリスト](#信仰のリスト)参照                        | `… value ["Flora","Nyaptov","Wi-ki"]`                                              |
 |           Equipment            |   ×   |           Component           | 装備時の効果・補正(装備系神器のみ)<br>詳細は[6章](#6-装備系神器フルセット防具の作り方)参照 | `… value {Effects:[{ID:1,Visible:true,IsSetEffect:true}],Modifiers:[…]}`           |
 |          DisabledFlag          |   ×   |           Component           | 各種チェック・処理の無効化フラグ<br>詳細は[DisabledFlag](#disabledflag-各種チェックの無効化)参照 | `… value {Check:{Believe:true}}`                                              |
@@ -324,7 +384,7 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 
 ##### よくある使い方
 * セット効果用の副神器で、本体側で CD/MP 管理してるからこの神器ではチェック不要 → `Check`を全部`true`に
-* 通常のメッセージは出したくないけど挙動は通常通り → `BelieveMessage`/`CDMessage`/`MPMessage`を`true`に (`DisableCooldownMessage` / `DisableMPMessage`の上位互換と思っていいよ)
+* 通常のメッセージは出したくないけど挙動は通常通り → `BelieveMessage`/`CDMessage`/`MPMessage`を`true`に
 * アイテム更新でちらつく演出を避けたい → `Use.ItemUpdate:true`
 
 ## 4. 神器の処理の記述
