@@ -12,6 +12,7 @@
   - [4.4. tick (毎tick)](#44-tick-毎-tick)
   - [4.5. end (効果時間終了時)](#45-end-効果時間終了時)
   - [4.6. remove (外部からの削除)](#46-remove-外部からの削除)
+  - [4.7. 補正 (Modifier) の付与](#47-補正-modifier-の付与)
 - [5. Fieldを使ったカスタムデータ](#5-field-を使ったカスタムデータ)
   - [PreviousFieldで前状態と比較する](#previousfield-で前状態と比較する)
 - [6. 継承 (extends) の仕組み](#6-継承-extends-の仕組み)
@@ -249,6 +250,66 @@ API や牛乳等で外部から削除された時の処理。
 
 `end`と`remove`で同じ処理を書きたい場合、 一方からもう一方を `function asset:effect/<name>/end/` で呼んでも OK 。
 
+### 4.7. 補正 (Modifier) の付与
+Attribute 補正 (攻撃力、 魔法耐性 等) を付けたい場合、 `given` で `api:modifier/<カテゴリ>/<種類>/add` を呼んで補正を加え、 `remove` (および必要なら `end`) で対応する remove API を呼んで取り除く。 識別は `Argument.UUID` で行うよ。
+
+#### エフェクト modifier の UUID 形式
+```
+[I;1,3,<エフェクトID>,0]
+```
+
+| 位置 | 値 | 意味 |
+| :-: | :--------------: | :-- |
+| 1   | `1`              | 固定 |
+| 2   | `3`              | エフェクト由来を示すマーカー (神器は `1` 、 モブは `2`) |
+| 3   | `<エフェクトID>` | このエフェクトの ID |
+| 4   | `0`              | 固定 |
+
+つまり ID 272 のエフェクトなら `[I;1,3,272,0]` 。
+
+#### 実装パターン
+慣例として `modifier/add.mcfunction` と `modifier/remove.mcfunction` をエフェクト直下に切り出して、 ライフサイクル側からは `function` 呼びにする。
+
+例: `0272.inspiration` (物理攻撃 +20%)
+```mcfunction
+#> asset:effect/0272.inspiration/modifier/add
+# 物理攻撃 +20%
+    data modify storage api: Argument.UUID set value [I;1,3,272,0]
+    data modify storage api: Argument.Amount set value 0.2
+    data modify storage api: Argument.Operation set value "multiply"
+    function api:modifier/attack/physical/add
+```
+
+```mcfunction
+#> asset:effect/0272.inspiration/modifier/remove
+# 物理攻撃 +20% を解除
+    data modify storage api: Argument.UUID set value [I;1,3,272,0]
+    function api:modifier/attack/physical/remove
+```
+
+`given/.mcfunction` から `modifier/add` を、 `remove/.mcfunction` (および必要なら `end/.mcfunction`) から `modifier/remove` を呼ぶ。
+
+#### 複数の補正を 1 つのエフェクトで付ける場合
+modifier API を複数並べる。 UUID は **全部同じ `[I;1,3,<エフェクトID>,0]`** で OK ── modifier 種別 (`attack/physical` / `receive_heal` 等) が違うので別管理される。
+
+例: `0231.wandering_dream` (魔法耐性 +12% / 被回復量 +12%)
+```mcfunction
+#> asset:effect/0231.wandering_dream/modifier/add
+# 魔法耐性
+    data modify storage api: Argument.UUID set value [I;1,3,231,0]
+    data modify storage api: Argument.Amount set value 0.12
+    data modify storage api: Argument.Operation set value "multiply"
+    function api:modifier/defense/magic/add
+
+# 被回復量
+    data modify storage api: Argument.UUID set value [I;1,3,231,0]
+    data modify storage api: Argument.Amount set value 0.12
+    data modify storage api: Argument.Operation set value "multiply"
+    function api:modifier/receive_heal/add
+```
+
+`remove` 側もペアで両方の API を順番に呼ぶ。 UUID は付与時と同じ。
+
 ## 5. Field を使ったカスタムデータ
 `register.mcf`で`Field`を定義しておくと、 各エフェクト個体に固有のデータを持たせられるよ。 tick などから`asset:context.this.<キー>`で参照可能。
 
@@ -372,6 +433,7 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 ## 8. ハマりポイント
 * **given と re-given の使い分け** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
 * **end と remove を両方書き忘れる** → 効果時間終了と外部からの削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
+* **modifier の UUID を間違える / 揃え忘れる** → 形式は `[I;1,3,<エフェクトID>,0]` 固定。 付与時と削除時で UUID がズレると remove API が「対象なし」 で何もせず、 補正が残り続ける。 共通化のために `modifier/remove.mcfunction` に切り出すのが定型
 * **tick で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
 * **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
 * **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
