@@ -987,8 +987,8 @@ asset:context Shot : {
 
 #### 既存のフルセット実装の例
 * `flame_armor` (EffectID 233 / Artifact 624,625,626,627)
-* `flame_devil_armor` (EffectID 246 / Artifact 1038,1039,1040 ※boots なし)
-* `hardened_leather_*` `hardened_iron_*` `hardened_golden_*` `hardened_diamond_*` `hardened_netherite_*` シリーズ
+* `flame_devil_armor` (EffectID 246 / Artifact 1038,1039,1040,1041)
+* `aurora_armor` (EffectID 244 / Artifact 787,788,789,790)
 
 実装に迷ったらこれらを読むと参考になるよ。
 
@@ -1022,7 +1022,7 @@ asset:context Shot : {
 * 副トリガーで`common/use/<slot>`を呼ぶかどうかは設計者次第。主側で MP/CD を管理してるなら副側では呼ばずに、演出と効果だけ書くパターンが多いよ。
 
 #### 例: 渇望の剣 (`0292.craving_sword`)
-* `Trigger:"onAttackByMelee"` (主) - 近接攻撃時に魔法ダメージ
+* `Trigger:"onAttackByMelee"` (主) - 近接攻撃時に物理ダメージ
 * キル時の追加効果 (副) - 撃破時に HP 回復
 
 ##### ディレクトリ構成
@@ -1035,7 +1035,7 @@ asset/functions/artifact/0292.craving_sword/
     melee/                         # 近接攻撃時の処理
         1.trigger.mcfunction       # → tags/.../attack/melee.json に登録
         2.check_condition.mcfunction
-        3.main.mcfunction          # MP消費 + ダメージ加算 + 演出
+        3.main.mcfunction          # MP消費 + 物理ダメージ加算 + 演出
     kill/                          # キル時の処理 (副)
         1.trigger.mcfunction       # → tags/.../killed.json に登録
         2.check_condition.mcfunction
