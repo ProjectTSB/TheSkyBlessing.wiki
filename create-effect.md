@@ -10,8 +10,8 @@
   - [4.2. given (付与時)](#42-given-付与時)
   - [4.3. re-given (再付与時)](#43-re-given-再付与時)
   - [4.4. tick (毎tick)](#44-tick-毎-tick)
-  - [4.5. end (期間満了)](#45-end-期間満了)
-  - [4.6. remove (明示的削除)](#46-remove-明示的削除)
+  - [4.5. end (効果時間終了時)](#45-end-効果時間終了時)
+  - [4.6. remove (外部からの削除)](#46-remove-外部からの削除)
 - [5. Fieldを使ったカスタムデータ](#5-field-を使ったカスタムデータ)
   - [PreviousFieldで前状態と比較する](#previousfield-で前状態と比較する)
 - [6. 継承 (extends) の仕組み](#6-継承-extends-の仕組み)
@@ -45,7 +45,7 @@
 >
 >   ローマ字にしたときに表記ゆれがあるような物は[ヘボン式](https://www.ezairyu.mofa.go.jp/passport/hebon.html)に従ってね
 
-テンプレートの種別では「エフェクト/テンプレート」を選んでね。さらに必要なライフサイクル (given/tick/end/remove/re-given) のチェックも入れる。
+テンプレートの種別では「エフェクト/テンプレート」を選んでね。さらに必要なライフサイクル (`given`/`tick`/`end`/`remove`/`re-given`) のチェックも入れる。
 
 これでテンプレートが`Asset/data/asset/functions/effect/<エフェクト名>/~`に生成されてるはずだよ。生成されるファイル構成はおおまかにこんな感じ:
 
@@ -60,8 +60,8 @@ asset/functions/effect/<エフェクト名>/
     _/re-given.mcfunction        # dispatcher (re-given用)
     given/.mcfunction            # 実装本体 (付与時)
     tick/.mcfunction             # 実装本体 (毎tick)
-    end/.mcfunction              # 実装本体 (期間満了)
-    remove/.mcfunction           # 実装本体 (明示的削除)
+    end/.mcfunction              # 実装本体 (効果時間終了時)
+    remove/.mcfunction           # 実装本体 (外部からの削除)
     re-given/.mcfunction         # 実装本体 (再付与)
 ```
 
@@ -231,16 +231,16 @@ re-given で「直前の状態」 と「今の状態」 を比較するために
     function api:damage/reset
 ```
 
-### 4.5. end (期間満了)
-`Duration`が 0 になって自然消滅した時の処理。バニラエフェクトの解除など、 後片付けを書く。
+### 4.5. end (効果時間終了時)
+`Duration`が 0 になって効果時間が終了した時の処理。バニラエフェクトの解除など、 後片付けを書く。
 
 ```mcfunction
 #> asset:effect/0031.slow_falling/end/
     effect clear @s slow_falling
 ```
 
-### 4.6. remove (明示的削除)
-API や牛乳等で明示的に削除された時の処理。
+### 4.6. remove (外部からの削除)
+API や牛乳等で外部から削除された時の処理。
 
 ```mcfunction
 #> asset:effect/0031.slow_falling/remove/
@@ -371,7 +371,7 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 
 ## 8. ハマりポイント
 * **`given`と`re-given`の使い分け** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
-* **`end`と`remove`を両方書き忘れる** → 自然消滅と明示削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
+* **`end`と`remove`を両方書き忘れる** → 効果時間終了と外部からの削除で挙動が変わってしまう。 通常は両方で同じ後片付けを書く
 * **`tick`で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
 * **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
 * **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
