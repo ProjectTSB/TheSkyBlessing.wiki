@@ -191,7 +191,7 @@ auto は以下のトリガーが指定されてるとき、神器のスロット
 |           ID           | トリガー                 | 実装済 |      ID      | トリガー                                                           | 実装済 |
 | :--------------------: | :----------------------- | :----: | :----------: | :----------------------------------------------------------------- | :----: |
 |        onClick         | 右クリック               |   o    |    sneak     | スニーク                                                           |   o    |
-|          shot          | 発射                     |   ×    |   sneak1s    | 1 秒間スニーク                                                      |   o    |
+|          shot          | 発射                     |   o    |   sneak1s    | 1 秒間スニーク                                                      |   o    |
 |        itemUse         | 使用                     |   o    |   sneak2s    | 2 秒間スニーク                                                      |   o    |
 |        onAttack        | Entity を攻撃             |   o    |   sneak3s    | 3 秒間スニーク                                                      |   o    |
 |    onAttackByMelee     | Entity を近接攻撃         |   o    |   sneak4s    | 4 秒間スニーク                                                      |   o    |
@@ -202,9 +202,9 @@ auto は以下のトリガーが指定されてるとき、神器のスロット
 |   onDamageFromEntity   | 被攻撃ダメージ           |   o    | keepSneak2s  | 2 秒間以上スニーク                                                  |   o    |
 |   onDamageFromMelee    | 被近接ダメージ           |   o    | keepSneak3s  | 3 秒間以上スニーク                                                  |   o    |
 | onDamageFromProjectile | 被遠距離ダメージ         |   o    | keepSneak4s  | 4 秒間以上スニーク                                                  |   o    |
-|        onKilled        | Entity を殺害             |   o    | keepSneak5s  | 5 秒間以上スニーク                                                  |   o    |
-|    onKilledByMelee     | Entity を近接攻撃で殺害   |   o    | keepSneak10s | 10 秒間以上スニーク                                                 |   o    |
-|  onKilledByProjectile  | Entity を遠距離攻撃で殺害 |   o    |   passive    | 常時                                                               |   o    |
+|        onKilled        | Entity を撃破             |   o    | keepSneak5s  | 5 秒間以上スニーク                                                  |   o    |
+|    onKilledByMelee     | Entity を近接攻撃で撃破   |   o    | keepSneak10s | 10 秒間以上スニーク                                                 |   o    |
+|  onKilledByProjectile  | Entity を遠距離攻撃で撃破 |   o    |   passive    | 常時                                                               |   o    |
 |       equipping        | 装備の着脱時             |   o    |    rejoin    | プレイヤーの再 join 時<br>必ず[ここ](RejoinRule)を読んで使用すること |   o    |
 
 > note: `Trigger`の値はあくまで**Lore 表示用**だよ。実際にどのイベントで処理が動くかは、関数 tag(`#asset:artifact/attack`等)に登録した 1.trigger によって決まるから、ここの値と実装が必ずしも一致しなくても問題ないよ。  
