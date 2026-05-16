@@ -5,7 +5,7 @@
     - [slot: auto について](#slot-autoについて)
     - [トリガーのリスト](#トリガーのリスト)
     - [信仰のリスト](#信仰のリスト)
-    - [消費アイテムに関する説明の形式](#消費アイテムに関する説明の形式)
+    - [消費アイテムの設定 (ConsumeItem)](#消費アイテムの設定-consumeitem)
     - [攻撃情報の書式](#攻撃情報の書式)
     - [CoolDown の種類](#cooldownの種類)
     - [AttributeModifiers の UUID の形式](#attributemodifiersのuuidの形式)
@@ -221,15 +221,44 @@ auto は以下のトリガーが指定されてるとき、神器のスロット
 
 `… value "ALL"`と書くことで`… value ["Flora","Urban","Nyaptov","Wi-ki","Rumor"]`を省略可能
 
-#### 消費アイテムに関する説明の形式
-`アイテム x個数`の形式で書いてね  
-要求するアイテムがバニラアイテムの場合、 translate を使って記載してね
+#### 消費アイテムの設定 (ConsumeItem)
+神器の使用時に消費するアイテムは `ConsumeItem` フィールドで指定する。 Lore には自動で `消費アイテム: <アイテム名> x <個数> (<追加表記>)` の形式で表示されるよ。
 
-アイテム: `{"translate":"item.minecraft.<itemID>"}`
+|         キー         |      型       | 必須  | 意味                                                |
+| :------------------: | :-----------: | :---: | :-------------------------------------------------- |
+|  `ConsumeItem.Item`  | TextComponent |   o   | 表示するアイテム名 (translate 形式で書く)           |
+| `ConsumeItem.Count`  |      int      |   o   | 消費する個数 (Lore 表示用)                          |
+| `ConsumeItem.Extra`  | TextComponent |   ×   | 追加表記 (例: 「 25%」「矢 x 1 」 等)。 ある時だけ Lore に括弧付きで併記される |
 
-ブロック: `{"translate":"block.minecraft.<itemID>"}`
+`Item` は TextComponent なので、 バニラアイテムは translate を使って書いてね :
 
-例: `'[{"translate":"item.minecraft.gunpower"},{"text":" x3"}]'`
+* アイテム: `{"translate":"item.minecraft.<itemID>"}`
+* ブロック: `{"translate":"block.minecraft.<itemID>"}`
+
+##### 例: 骨粉 x 8 を消費するクワ (`0088.fertility_hoe`)
+```mcfunction
+data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.bone_meal"}'
+data modify storage asset:artifact ConsumeItem.Count set value 8
+```
+
+##### 例: Extra に確率表記を追加 (`0005.musket_matchlock` の「 25%」表示)
+```mcfunction
+data modify storage asset:artifact ConsumeItem.Item set value '{"translate":"item.minecraft.gunpowder"}'
+data modify storage asset:artifact ConsumeItem.Count set value 1
+data modify storage asset:artifact ConsumeItem.Extra set value '"25%"'
+```
+
+##### 実際の消費処理
+`ConsumeItem` は **Lore 表示専用** だよ。 実際にプレイヤーのインベントリからアイテムを引く処理は `3.main` 側で [`api:inventory/clear`](api#inventoryapi) を呼んで自分で行う必要がある。
+
+```mcfunction
+# 骨粉を 8 個消費する
+data modify storage api: Argument.Target set value {id:"minecraft:bone_meal"}
+data modify storage api: Argument.Amount set value 8
+function api:inventory/clear
+```
+
+「個数が足りるかどうかだけチェック」 したい時は `Argument.Amount` を `0` で呼ぶ。 削除は走らず、 所持数が `$Return.Amount Lib` に返ってくるよ。 これを `2.check_condition` で使えば「アイテム不足なら発動失敗」 のロジックが組める。
 
 #### 攻撃情報の書式
 AttackInfo はサブキーごとに個別に `data modify storage asset:artifact AttackInfo.<キー> set value <値>` の形式で設定してね。テンプレート生成時にも各キーの`data modify`行がコメント付きで用意されているから、必要な行だけ有効化していく。
