@@ -86,14 +86,18 @@ compound DamageEvent {
 }
 
 compound HealEvent {
-   From: int,
+   /// 回復対象の UserID 配列 (※回復元は常に神器使用者 @s なので From は無い)
    To: [int],
+   /// 各対象への回復量
    Amounts: [double],
+   /// Amounts の最大値 (foreach で自動計算)
    Amount: double,
+   /// 継続回復判定
    IsHoT: boolean
 }
 
 compound ReceiveHealEvent {
+   /// 回復元プレイヤーの UserID (プレイヤー間の回復時のみ存在)
    From?: int,
    Amount: double,
    IsHoT: boolean

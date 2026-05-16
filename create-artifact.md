@@ -677,20 +677,23 @@ asset:context Damage : {
 ```
 
 ##### `heal` トリガー
+回復元は常に神器を使用したプレイヤー (`@s`) なので、 `From` フィールドは存在しない。
+
 ```
 asset:context Heal : {
-    From    : int,            # 回復元のUserID
-    To      : int[],          # 回復対象のUserID配列
-    Amounts : double[],
-    Amount  : double,         # Amountsの最大値
-    IsHoT   : boolean
+    To      : int[],          # 回復対象の UserID 配列
+    Amounts : double[],       # 各対象への回復量
+    Amount  : double,         # Amounts の最大値 (foreach で自動計算)
+    IsHoT   : boolean         # 継続回復判定
 }
 ```
 
 ##### `receive_heal` トリガー
+`From` は **ヒール元プレイヤーの UserID**。 プレイヤー間の回復時に入る。
+
 ```
 asset:context ReceiveHeal : {
-    From    : int | null,     # 回復元のUserID (環境効果等はnull)
+    From?   : int,            # 回復元プレイヤーの UserID
     Amount  : double,
     IsHoT   : boolean
 }
@@ -739,7 +742,7 @@ asset:context Shot : {
 # 元アイテム
     data modify storage asset:artifact Item set value "minecraft:leather_helmet"
 # 名前
-    data modify storage asset:artifact Name set value '{"text":"雷の腕輪","color":"yellow"}'
+    data modify storage asset:artifact Name set value '{"text":"雷の冠","color":"yellow"}'
 # Lore
     data modify storage asset:artifact Lore set value []
 # スロット & トリガー
