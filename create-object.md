@@ -80,7 +80,7 @@ note: alias は MCDatapackUtility のテンプレート生成時に自動で作�
 | :------------: | :---: | :-------------: | :-------------------------------------------------------------------------------- | :------------ | :------------------------------------------------ |
 | Extends        |   ×   |      int[]      | 継承する親オブジェクトの ID (append で追加)<br>使うときは `function asset:object/extends` も併用 | `[]`     | `… append value 1001`                             |
 | ExtendsSafe    |   ×   |     boolean     | 他のオブジェクトから継承されることを許可するか                                    | `false`       | `… value true`                                    |
-| IsAbstract     |   ×   |     boolean     | 抽象クラスとして扱う (直接召喚不可、継承用)                                      | `false`       | `… value true`                                    |
+| IsAbstract     |   ×   |     boolean     | 抽象オブジェクトとして扱う (直接召喚不可、継承用)                                      | `false`       | `… value true`                                    |
 | IsTicking      |   ×   |     boolean     | tick を実行するか                                                                  | `false`       | `… value true`                                    |
 | ID             |   o   |       int       | オブジェクト ID                                                                    | -             | `… value 1009`                                    |
 | Field          |   ×   |    compound     | カスタムフィールド (tick 等で `asset:context this.<キー>` で参照可能)              | `{}`          | `… value {Speed:4,Damage:1.0d}`                   |
