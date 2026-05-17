@@ -60,7 +60,7 @@
 
 神器名を入力すると生成するテンプレートを選ぶメニューが出るから、神器に合わせたトリガーにチェックを付けて`OK`を押してね。
 
-![image](https://user-images.githubusercontent.com/46134240/100609016-abf08900-3350-11eb-824e-6d15a3d20237.png)
+![image](images/template-trigger-select.png)
 
 これでテンプレートが`Asset/data/asset/functions/artifact/<神器名>/~`に生成されてるはずだよ。
 

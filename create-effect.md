@@ -331,9 +331,7 @@ tick の中で Field の値をコマンド引数として使いたい時 (例: `
 #> asset:effect/0999.colored_light/tick/
 
 # Field の値をマクロ引数として渡す
-data modify storage asset:context Args.Intensity set from storage asset:context this.Intensity
-function asset:effect/0999.colored_light/tick/m with storage asset:context Args
-data remove storage asset:context Args
+function asset:effect/0999.colored_light/tick/m with storage asset:context this
 ```
 
 ```mcfunction
