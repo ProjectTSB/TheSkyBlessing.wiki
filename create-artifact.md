@@ -7,9 +7,9 @@
     - [信仰のリスト](#信仰のリスト)
     - [消費アイテムの設定 (ConsumeItem)](#消費アイテムの設定-consumeitem)
     - [攻撃情報の書式](#攻撃情報の書式)
-    - [Cooldown の種類](#cooldown-の種類)
+    - [クールダウンの種類](#クールダウンの種類)
     - [AttributeModifiers の UUID の形式](#attributemodifiers-の-uuid-の形式)
-    - [Equipment.Effects / Equipment.Modifiers (装備時効果)](#equipmenteffects-equipmentmodifiers-装備時効果)
+    - [装備時効果](#装備時効果)
     - [DisabledFlag (各種チェックの無効化)](#disabledflag-各種チェックの無効化)
 - [4. 神器の処理の記述](#4-神器の処理の記述)
   - [4.1. トリガーのイベントを受け取る](#41-トリガーのイベントを受け取る)
@@ -249,7 +249,7 @@ data modify storage asset:artifact ConsumeItem.Extra set value '"25%"'
 ```
 
 ##### 実際の消費処理
-`ConsumeItem` は **Lore 表示専用** だよ。実際にプレイヤーのインベントリからアイテムを引く処理は `3.main` 側で [`api:inventory/clear`](api#inventoryapi) を呼んで自分で行う必要がある。
+`ConsumeItem` は **Lore 表示専用** だよ。実際にプレイヤーのインベントリからアイテムを引く処理は `3.main` 側で `api:inventory/clear` を呼んで自分で行う必要がある。
 
 ```mcfunction
 # 骨粉を 8 個消費する
@@ -344,7 +344,7 @@ Slot 指定なし(Any)は干渉するから**使わないでね**。
 
 複数のスロットに効果を適用したい場合は、**個別にスロット指定してね**。
 
-#### Equipment.Effects / Equipment.Modifiers (装備時効果)
+#### 装備時効果
 `Equipment`フィールドを定義した神器は、トリガーの種類に関係なく、神器が対象スロットに置かれている間ずっと Effects と Modifiers が自動で適用されるよ。対象スロットは `Equipment.Slot` で指定する (省略時は `Slot` の値が使われる)。詳しい使い方は[装備系神器・フルセット防具の作り方](#6-装備系神器フルセット防具の作り方)を見てね。ここではフィールドの形式だけ紹介。
 
 ##### Equipment.Effects
@@ -376,7 +376,7 @@ data modify storage asset:artifact Equipment.Modifiers append value {Type:"defen
 |   `Operation`    | string |   o   | `"add"` / `"multiply_base"` / `"multiply"` のいずれか               |
 | `StackReduction` | double |   ×   | スタック時の減衰率<br>フルセット時に補正が単純 4 倍になるのを抑制する用 |
 
-`Type`に指定できる値は[ModifierAPI](api#modifierapi)の「補正対象」と同じだよ。例: `attack/base`、`attack/physical`、`defense/thunder`、`heal`、`mp_heal`、`max_health`、`max_mp` 等。
+`Type`に指定できる値は[ModifierAPI](api#modifierapi)の「補正対象」と同じだよ。例: `attack/base`、`attack/physical`、`defense/thunder`、`heal`、`mp_heal`、`max_mp` 等。
 
 `Operation`の使い分けは[Operationの注意点](#63-modifier-の注意点)を参照。
 
@@ -1160,19 +1160,19 @@ A. PullRequest を master に merge するときにこっちでつけるから�
 
 ### Q. この音だけ Playsound で鳴らないんだけど？
 A. 一部の SoundEvent はリソースパックで無効化されています。  
-代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。(装備音は variant が複数あって、リソパ側で 1 〜 N の中からランダム選択される)
+代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。
 
-|     無効化されている SoundEvent      | 置き換え先                                                    |
-| :----------------------------------- | :------------------------------------------------------------ |
-| minecraft:entity.player.levelup      | ogg:random.levelup                                            |
-| minecraft:item.armor.equip_chain     | ogg:item.armor.equip_chain1 〜 equip_chain6 (ランダム)        |
-| minecraft:item.armor.equip_diamond   | ogg:item.armor.equip_diamond1 〜 equip_diamond6 (ランダム)    |
-| minecraft:item.armor.equip_elytra    | ogg:item.armor.equip_leather1 〜 equip_leather6 (※leather と共通) |
-| minecraft:item.armor.equip_gold      | ogg:item.armor.equip_gold1 〜 equip_gold6 (ランダム)          |
-| minecraft:item.armor.equip_iron      | ogg:item.armor.equip_iron1 〜 equip_iron6 (ランダム)          |
-| minecraft:item.armor.equip_leather   | ogg:item.armor.equip_leather1 〜 equip_leather6 (ランダム)    |
-| minecraft:item.armor.equip_netherite | ogg:item.armor.equip_netherite1 〜 equip_netherite4 (ピッチ違い含む計 8 variant) |
-| minecraft:item.armor.equip_turtle    | ogg:mob.turtle.armor (ピッチ違い計 3 variant)                 |
+|     無効化されている SoundEvent      | 置き換え先                                                |
+| :----------------------------------- | :-------------------------------------------------------- |
+| minecraft:entity.player.levelup      | ogg:random.levelup                                        |
+| minecraft:item.armor.equip_chain     | ogg:item.armor.equip_chain1 〜 equip_chain6               |
+| minecraft:item.armor.equip_diamond   | ogg:item.armor.equip_diamond1 〜 equip_diamond6           |
+| minecraft:item.armor.equip_elytra    | ogg:item.armor.equip_leather1 〜 equip_leather6           |
+| minecraft:item.armor.equip_gold      | ogg:item.armor.equip_gold1 〜 equip_gold6                 |
+| minecraft:item.armor.equip_iron      | ogg:item.armor.equip_iron1 〜 equip_iron6                 |
+| minecraft:item.armor.equip_leather   | ogg:item.armor.equip_leather1 〜 equip_leather6           |
+| minecraft:item.armor.equip_netherite | ogg:item.armor.equip_netherite1 〜 equip_netherite4       |
+| minecraft:item.armor.equip_turtle    | ogg:mob.turtle.armor                                      |
 
 ### Q. 情報が足りないんだけど
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。

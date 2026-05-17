@@ -434,7 +434,7 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
 
 > **重要 (reset)**: 上記 3 つ (`give` / `remove/from_id` / `remove/from_level`) は **複数対象への連続適用** を想定して内部で Argument を消さない設計なので、呼び出し後に **`api:entity/mob/effect/reset`** を呼ぶ責任がある (1 回 set → 複数対象に execute as で適用 → 最後に reset、という流れ)。一方 `get/*` は内部で自動 remove するので reset 不要。
 
-神器の`Equipment.Effects`で指定したエフェクトは、装備時に自動で `api:entity/mob/effect/give` 経由で付与される。詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
+神器の`Equipment.Effects`で指定したエフェクトは、装備時に自動で `api:entity/mob/effect/give` 経由で付与される。詳細は [神器の作り方 - 装備時効果](create-artifact#装備時効果) を参照。
 
 ## 8. ハマりポイント
 * **given と re-given を取り違える** → 初回付与は`given`、再付与・スタック変化は`re-given`。両方で同じ処理が必要な場合は共通処理を別ファイルに切り出して両方から呼ぶ

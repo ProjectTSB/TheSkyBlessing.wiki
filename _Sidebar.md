@@ -16,7 +16,7 @@
 * [API](api)
 * [ライブラリ](libraries)
 * [コーディング規則](convetion)
-* [Animated-Javaを使う際は](animated_java)
+* [Animated-Javaを使う際は](Animated-Javaを使う歳の注意)
 
 #### 高度な情報
 * [EntityStorageの構造について](StorageStructure)

@@ -56,7 +56,7 @@ compound SlotItems {
 }
 
 compound AttackEvent {
-   /// 攻撃対象の MobUUID 配列 (※攻撃者は常に神器使用者 @s なので From は無い)
+   /// 攻撃対象の MobUUID 配列
    To: [int],
    /// 各対象に与えるダメージ
    Amounts: [double],
@@ -71,14 +71,14 @@ compound AttackEvent {
 }
 
 compound DamageEvent {
-   /// 攻撃元の MobUUID (Mob 起因の時のみ存在。奈落・落下等の source なしダメージでは未設定)
+   /// 攻撃元の MobUUID (Mob から受けたダメージの時のみ)
    From?: int,
    /// "vanilla_melee" | "vanilla_drowning" | "vanilla_projectile" | "vanilla_explosion"
    /// | "vanilla_fire" | "vanilla_freezing" | "vanilla_lightning" | "vanilla_other"
    Type: string,
    /// 受けたダメージ量
    Amount: double,
-   /// シールド等でブロックしたか
+   /// 盾でブロックしたか
    Blocked: boolean,
    /// バニラ起因か (api:damage/ 経由なら false)
    IsVanilla: boolean,
@@ -86,7 +86,7 @@ compound DamageEvent {
 }
 
 compound HealEvent {
-   /// 回復対象の UserID 配列 (※回復元は常に神器使用者 @s なので From は無い)
+   /// 回復対象の UserID 配列
    To: [int],
    /// 各対象への回復量
    Amounts: [double],
@@ -97,7 +97,7 @@ compound HealEvent {
 }
 
 compound ReceiveHealEvent {
-   /// 回復元プレイヤーの UserID (プレイヤー間の回復時のみ存在)
+   /// 回復元プレイヤーの UserID (プレイヤーからの回復のみ)
    From?: int,
    Amount: double,
    IsHoT: boolean

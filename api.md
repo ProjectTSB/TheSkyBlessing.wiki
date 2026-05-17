@@ -290,7 +290,6 @@ execute as <player> run function api:mp/update_max
 * Heal (`heal`)
 * Receive Heal (`receive_heal`)
 * MP Heal (`mp_heal`)
-* Max Health (`max_health`)
 * Max MP (`max_mp`)
 * Fall Resistance (`fall_resistance`)
 
