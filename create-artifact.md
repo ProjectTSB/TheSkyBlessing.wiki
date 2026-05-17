@@ -475,20 +475,20 @@ data modify storage asset:artifact DisabledFlag set value {Check:{Believe:true,B
 各チェックを個別に無効化したい時は[DisabledFlag](#disabledflag-各種チェックの無効化)を参照。
 
 #### 追加のチェックを書きたい時
-信仰・クールダウン・MP 以外の独自の発動条件 (例: 雨が降ってる時のみ、特定アイテムを持っている時のみ等) を加えたい場合は、テンプレートのコメント `# 他にアイテム等確認する場合はここに書く` の下に書いていく。
+信仰・クールダウン・MP 以外の独自の発動条件 (例: 晴れの時のみ、特定アイテムを持っている時のみ等) を加えたい場合は、テンプレートのコメント `# 他にアイテム等確認する場合はここに書く` の下に書いていく。
 
 書き方の鉄則 :
 * `common/check_condition/<slot>`の**後**に書く (= 既に `CanUsed` タグが付いている前提で動かす)
 * 追加条件を満たさない場合は `tag @s remove CanUsed` で `CanUsed` タグを剥がす
 * `execute if entity @s[tag=CanUsed] ...` で条件を絞ることで、すでに失敗判定されている時の余計な検査を避けられる
 
-例: 雨が降ってる時しか使えない神器
+例: 晴れの時しか使えない神器
 ```mcfunction
 # 基本チェック (信仰・クールダウン・MP)
     function asset:artifact/common/check_condition/mainhand
 
-# 追加チェック: 雨が降ってないなら CanUsed をはがす
-    execute if entity @s[tag=CanUsed] unless predicate lib:weather/is_raining run tag @s remove CanUsed
+# 追加チェック: 晴れていないなら CanUsed をはがす
+    execute if entity @s[tag=CanUsed] unless predicate lib:weather/is_sunny run tag @s remove CanUsed
 
 # CanUsedが残っていれば3.mainへ
     execute if entity @s[tag=CanUsed] run function asset:artifact/<神器名>/trigger/3.main
