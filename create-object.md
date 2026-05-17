@@ -342,23 +342,7 @@ scoreboard players reset @s ObjectID
 
 または `kill @s` で即座に削除してもいい。ただし OhMyDat スロットの解放が遅れるので、通常は `ObjectID` リセット推奨。
 
-## 8. 実装例の参照
-オブジェクトの実装は数百個あるから、似た挙動のものを参考にすると早いよ。
-
-| ID    | 名前                       | 用途・特徴                                       |
-| :---: | :------------------------- | :----------------------------------------------- |
-| 1001  | abstract_projectile        | 射撃体の抽象基底クラス (IsAbstract:true)         |
-| 1009  | arrow                      | 矢 (シンプルな射撃体、 1001 を継承)               |
-| 1010  | fire_magic                 | 火の玉                                           |
-| 1022  | shaking_bullet             | 揺れる弾                                         |
-| 1027  | rain_area                  | 範囲エフェクト                                   |
-| 1044  | thunder_storm              | 雷の演出                                         |
-| 1062  | azure_wave                 | 波の演出                                         |
-| 2077  | distortion_teleporter      | テレポーター                                     |
-
-`Asset/data/asset/functions/object/<番号>.<名前>/` で直接読める。
-
-## 9. ハマりポイント
+## 8. ハマりポイント
 * **alias/ を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
 * **召喚時に Tags:["ObjectInit"] を付け忘れる** → init/.mcfunction が呼ばれない。さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
 * **IsAbstract:true を直接召喚しようとする** → エラーになる。派生クラス (`IsAbstract:false`) を作って召喚する
