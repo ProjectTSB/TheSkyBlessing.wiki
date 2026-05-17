@@ -30,10 +30,10 @@
   - [7.2. トリガーで使えるタグ (Victim/Attacker/Healer/Receiver)](#72-トリガーで使えるタグ-victimattackerhealerreceiver)
   - [7.3. IsDoT / IsHoT のルール](#73-isdot-ishot-のルール)
 - [8. Q & A](#8-q-a)
-  - [Q. 神器が動かないんだけど:anger:](#q-神器が動かないんだけどanger)
-  - [Q. GitEmoji の使い方わからない><](#q-gitemoji-の使い方わからない)
+  - [Q. 神器が動かないんだけど](#q-神器が動かないんだけど)
+  - [Q. GitEmoji の使い方わからない](#q-gitemoji-の使い方わからない)
   - [Q. この音だけ Playsound で鳴らないんだけど？](#q-この音だけ-playsound-で鳴らないんだけど)
-  - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
+  - [Q. 情報が足りないんだけど](#q-情報が足りないんだけど)
 
 ## 1. 事前に済ませてね
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
@@ -622,12 +622,10 @@ asset:context
 
 `asset:context Items.…`を書き換えることで、プレイヤーが装備中の神器の情報を変更できるよ。必要に応じて使用してね。
 
-#### トリガー別の追加情報
+#### トリガー別の情報
 該当トリガーが発火している間だけ存在するフィールド。
 
 ##### `attack/*` トリガー
-攻撃者は常に神器を使用したプレイヤー (`@s`) なので、`From` フィールドは存在しない。
-
 ```
 asset:context Attack : {
     To        : int[],        # 攻撃対象の MobUUID 配列
@@ -641,24 +639,20 @@ asset:context Attack : {
 `IsDoT` の詳細は [IsDoT / IsHoT のルール](#73-isdot-ishot-のルール) を参照。
 
 ##### `damage/*` トリガー
-`From` は **Mob 起因の被ダメージ時のみ** 存在する。奈落・落下・自然ダメージ等の source なしダメージでは未設定。
-
 ```
 asset:context Damage : {
-    From?     : int,          # 攻撃元の MobUUID (Mob 起因の時のみ存在)
+    From?     : int,          # 攻撃元の MobUUID (Mob から受けたダメージの時のみ)
     Type      : string,       # "vanilla_melee" / "vanilla_drowning" / "vanilla_projectile"
                               # "vanilla_explosion" / "vanilla_fire" / "vanilla_freezing"
                               # "vanilla_lightning" / "vanilla_other"
     Amount    : double,       # 受けたダメージ量
-    Blocked   : boolean,      # シールド等でブロックしたか
+    Blocked   : boolean,      # 盾でブロックしたか
     IsVanilla : boolean,      # バニラ起因か (api:damage/ 経由なら false)
     IsDoT     : boolean
 }
 ```
 
 ##### `heal` トリガー
-回復元は常に神器を使用したプレイヤー (`@s`) なので、`From` フィールドは存在しない。
-
 ```
 asset:context Heal : {
     To      : int[],          # 回復対象の UserID 配列
@@ -669,11 +663,9 @@ asset:context Heal : {
 ```
 
 ##### `receive_heal` トリガー
-`From` は **ヒール元プレイヤーの UserID**。プレイヤー間の回復時に入る。
-
 ```
 asset:context ReceiveHeal : {
-    From?   : int,            # 回復元プレイヤーの UserID
+    From?   : int,            # 回復元プレイヤーの UserID (プレイヤーからの回復のみ)
     Amount  : double,
     IsHoT   : boolean
 }
@@ -1120,7 +1112,7 @@ attack / damage / heal / receive_heal の各トリガーが発火している時
 ```
 
 これにより:
-* `asset:context.Attack.IsDoT` (or `Damage.IsDoT`) が`true`にセットされる
+* `asset:context Attack.IsDoT` (or `Damage.IsDoT`) が`true`にセットされる
 * 神器側の`2.check_condition`で`IsDoT:true`を弾く処理が一般的
 
 #### 神器側で除外する書き方
@@ -1149,7 +1141,7 @@ HoT 側も同じ要領。`Heal{IsHoT:true}` / `ReceiveHeal{IsHoT:true}` で判�
 → つまり、神器側で`IsDoT`を見て弾く設計にすれば、自前で立てた DoT だけを除外できる。
 
 ## 8. Q & A
-### Q. 神器が動かないんだけど:anger:
+### Q. 神器が動かないんだけど
 A. いろいろな理由があるけど、とりあえず game output を確認してみて
 
 game output はランチャーの設定から`ゲーム開始時に出力ログを開く(en: Open output log when games start)`にチェックをつけることで確認できるよ。
@@ -1163,7 +1155,7 @@ game output はランチャーの設定から`ゲーム開始時に出力ログ�
 * **DoT で神器が連発される** → `2.check_condition`で`IsDoT:true`/`IsHoT:true`を弾く ([IsDoT / IsHoT のルール](#73-isdot-ishot-のルール)参照)
 * **副トリガーの神器が誤発動する** → `1.trigger`の`id{<slot>:<id>}`が正しいか、副トリガー用の`2.check_condition`で`DisabledCheckFlag`を意図通りに設定しているか
 
-### Q. GitEmoji の使い方わからない><
+### Q. GitEmoji の使い方わからない
 A. PullRequest を master に merge するときにこっちでつけるから使わなくても大丈夫。
 
 ### Q. この音だけ Playsound で鳴らないんだけど？
@@ -1182,5 +1174,5 @@ A. 一部の SoundEvent はリソースパックで無効化されています�
 | minecraft:item.armor.equip_netherite | ogg:item.armor.equip_netherite1 〜 equip_netherite4 (ピッチ違い含む計 8 variant) |
 | minecraft:item.armor.equip_turtle    | ogg:mob.turtle.armor (ピッチ違い計 3 variant)                 |
 
-### Q. 情報が足りないんだけど:anger:
+### Q. 情報が足りないんだけど
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。

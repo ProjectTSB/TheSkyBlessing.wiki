@@ -17,10 +17,10 @@
   - [汎用能力タグについて](#汎用能力タグについて)
   - [AttributeのUUIDの形式](#attributeのuuidの形式)
 - [6. Q & A](#6-q--a)
-  - [Q. MOBがうまく動かないんだけど:anger:](#q-mobがうまく動かないんだけどanger)
-  - [Q. GitEmojiの使い方わからない><](#q-gitemojiの使い方わからない)
+  - [Q. MOBがうまく動かないんだけど](#q-mobがうまく動かないんだけど)
+  - [Q. GitEmojiの使い方わからない](#q-gitemojiの使い方わからない)
   - [Q. この音だけPlaysoundで鳴らないんだけど？](#q-この音だけplaysoundで鳴らないんだけど)
-  - [Q. 情報が足りないんだけど:anger:](#q-情報が足りないんだけどanger)
+  - [Q. 情報が足りないんだけど](#q-情報が足りないんだけど)
 
 ## 1. 事前に済ませてね
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
@@ -206,14 +206,14 @@ UUID:[I;1,2,MOBID,任意]の形式で書いてね
 16進数にする方法は[Minecraft UUID Converter](https://www.soltoder.com/mc-uuid-converter/)を使えばいいよ
 
 ## 6. Q & A
-### Q. MOBがうまく動かないんだけど:anger:
+### Q. MOBがうまく動かないんだけど
 A. いろいろな理由があるけど、とりあえずgame outputを確認してみて
 
 game outputはランチャーの設定から`ゲーム開始時に出力ログを開く(en: Open output log when games start)`にチェックをつけることで確認できるよ。
 
 エラーが出てたらそれの通りに従ってみてね。エラーが出てなかったり、エラーの意味が分からないときはちぇんにメンション飛ばして聞いてみてね。
 
-### Q. GitEmojiの使い方わからない><
+### Q. GitEmojiの使い方わからない
 A. PullRequestをmasterにmergeするときにこっちでつけるから使わなくても大丈夫。
 
 ### Q. この音だけPlaysoundで鳴らないんだけど？
@@ -223,5 +223,5 @@ A. 一部のSoundEventはリソースパックで無効化されています。
 | :-----------------------------: | :----------------: |
 | minecraft:entity.player.levelup | ogg:random.levelup |
 
-### Q. 情報が足りないんだけど:anger:
+### Q. 情報が足りないんだけど
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。

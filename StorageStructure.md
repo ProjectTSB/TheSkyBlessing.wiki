@@ -5,7 +5,7 @@ Write In Progress...
 
 
 ## asset:context
-神器・モブ・オブジェクトの各トリガー処理中に参照される一時コンテキスト。 トリガーが終わると自動でリセットされる。
+神器・モブ・オブジェクトの各トリガー処理中に参照される一時コンテキスト。トリガーが終わると自動でリセットされる。
 
 神器側で実用する場合の使い方詳細は [神器の作り方 - asset:contextに入っている情報](create-artifact#storage-assetcontextに入っている情報) を参照。
 
@@ -16,10 +16,10 @@ compound Context {
    id: SlotIdMap | int,
    /// 装備中アイテム情報 (神器処理時のみ)
    Items?: SlotItems,
-   /// インベントリ全部 (読み取り専用、 神器処理時のみ)
+   /// インベントリ全部 (読み取り専用、神器処理時のみ)
    Inventory?: [Item],
 
-   // 以下、 該当トリガー発火中のみ存在
+   // 以下、該当トリガー発火中のみ存在
    Attack?: AttackEvent,
    Damage?: DamageEvent,
    Heal?: HealEvent,
@@ -41,7 +41,7 @@ compound SlotIdMap {
    chest?: int,
    legs?: int,
    feet?: int,
-   /// equip/dis_equip トリガー時のみ。 変化前後両方のIDを保持
+   /// equip/dis_equip トリガー時のみ。変化前後両方のIDを保持
    all?: SlotIdMap
 }
 
@@ -71,7 +71,7 @@ compound AttackEvent {
 }
 
 compound DamageEvent {
-   /// 攻撃元の MobUUID (Mob 起因の時のみ存在。 奈落・落下等の source なしダメージでは未設定)
+   /// 攻撃元の MobUUID (Mob 起因の時のみ存在。奈落・落下等の source なしダメージでは未設定)
    From?: int,
    /// "vanilla_melee" | "vanilla_drowning" | "vanilla_projectile" | "vanilla_explosion"
    /// | "vanilla_fire" | "vanilla_freezing" | "vanilla_lightning" | "vanilla_other"

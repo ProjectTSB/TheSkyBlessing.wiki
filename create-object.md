@@ -19,9 +19,9 @@
 - [8. 実装例の参照](#8-実装例の参照)
 - [9. ハマりポイント](#9-ハマりポイント)
 
-オブジェクトは、矢・弾・演出のマーカーみたいに **一瞬だけ場に出して消えるエンティティ** をまとめて作るための仕組みだよ。 ギミックにも使える。
+オブジェクトは、矢・弾・演出のマーカーみたいに **一瞬だけ場に出して消えるエンティティ** をまとめて作るための仕組みだよ。ギミックにも使える。
 
-神器・モブと違って、 オブジェクトは「召喚 → 毎 tick 動く → 命中や時間切れで消える」 という流れで使い捨てるのが基本。 既に作ったオブジェクトを土台にして派生 (例: 「矢」 から「炎付き矢」) を作れる仕組みもあるから、 似た挙動のオブジェクトをまとめて書けるよ。
+神器・モブと違って、オブジェクトは「召喚 → 毎 tick 動く → 命中や時間切れで消える」 という流れで使い捨てるのが基本。既に作ったオブジェクトを土台にして派生 (例: 「矢」 から「炎付き矢」) を作れる仕組みもあるから、似た挙動のオブジェクトをまとめて書けるよ。
 
 ## 1. 事前に済ませてね
 * [TSBリポジトリのクローン, ブランチを切っている状態](How-to-use-Git)
@@ -64,9 +64,9 @@ asset/functions/object/alias/<ID>/
     (任意のメソッド).mcfunction
 ```
 
-`alias/` は **ID → 実装パスの間接参照層** だよ。 オブジェクトは ID で呼ばれるから、 alias がないと実体のパスが見つけられないって仕組み。 中身はだいたい `function asset:object/<実装パス>/<メソッド>` を呼ぶだけ。
+`alias/` は **ID → 実装パスの間接参照層** だよ。オブジェクトは ID で呼ばれるから、 alias がないと実体のパスが見つけられないって仕組み。中身はだいたい `function asset:object/<実装パス>/<メソッド>` を呼ぶだけ。
 
-note: alias は MCDatapackUtility のテンプレート生成時に自動で作られるので、 基本的に手動で作る必要はないよ。 カスタムメソッドを後から追加する時だけ、 自分で alias を書き足す必要がある (詳細は[4.5節](#45-カスタムメソッド))。
+note: alias は MCDatapackUtility のテンプレート生成時に自動で作られるので、基本的に手動で作る必要はないよ。カスタムメソッドを後から追加する時だけ、自分で alias を書き足す必要がある (詳細は[4.5節](#45-カスタムメソッド))。
 
 ## 3. オブジェクトの基本情報の設定
 > 注: ここから先基本的に function 名は下記のような省略した形で記載するよ
@@ -80,13 +80,13 @@ note: alias は MCDatapackUtility のテンプレート生成時に自動で作�
 | :------------: | :---: | :-------------: | :-------------------------------------------------------------------------------- | :------------ | :------------------------------------------------ |
 | Extends        |   ×   |      int[]      | 継承する親オブジェクトの ID (append で追加)<br>使うときは `function asset:object/extends` も併用 | `[]`     | `… append value 1001`                             |
 | ExtendsSafe    |   ×   |     boolean     | 他のオブジェクトから継承されることを許可するか                                    | `false`       | `… value true`                                    |
-| IsAbstract     |   ×   |     boolean     | 抽象クラスとして扱う (直接召喚不可、 継承用)                                      | `false`       | `… value true`                                    |
+| IsAbstract     |   ×   |     boolean     | 抽象クラスとして扱う (直接召喚不可、継承用)                                      | `false`       | `… value true`                                    |
 | IsTicking      |   ×   |     boolean     | tick を実行するか                                                                  | `false`       | `… value true`                                    |
 | ID             |   o   |       int       | オブジェクト ID                                                                    | -             | `… value 1009`                                    |
-| Field          |   ×   |    compound     | カスタムフィールド (tick 等で `asset:context.this.<キー>` で参照可能)              | `{}`          | `… value {Speed:4,Damage:1.0d}`                   |
+| Field          |   ×   |    compound     | カスタムフィールド (tick 等で `asset:context this.<キー>` で参照可能)              | `{}`          | `… value {Speed:4,Damage:1.0d}`                   |
 
 ### Field について
-オブジェクト個体ごとに持つカスタムデータ。 召喚時に値が割り当てられて、 tick 等から `asset:context.this.<キー>` で参照できる。
+オブジェクト個体ごとに持つカスタムデータ。召喚時に値が割り当てられて、 tick 等から `asset:context this.<キー>` で参照できる。
 
 実例: `1009.arrow` の Field
 ```mcfunction
@@ -99,11 +99,11 @@ data modify storage asset:object Field.AttackType set value "Physical"
 data modify storage asset:object Field.ElementType set value "None"
 ```
 
-召喚 API 側で`Argument.FieldOverride`を指定すれば、 個別の召喚時に Field を上書きできる。 例: 「速度 2 倍の矢」「魔法の矢」 みたいな個別調整。
+召喚 API 側で`Argument.FieldOverride`を指定すれば、個別の召喚時に Field を上書きできる。例: 「速度 2 倍の矢」「魔法の矢」 みたいな個別調整。
 
 ### IsAbstract / IsTicking について
-* **IsAbstract:true** = 「抽象クラス」 として扱う。 直接召喚しようとするとエラー。 継承用の親クラス (例: `1001.abstract_projectile`) で使う
-* **IsTicking:true** = 毎 tick の処理を実行する。 tick 処理が必要なオブジェクト (= ほぼ全てのオブジェクト) で `true` にする。 静的な装飾オブジェクトなら `false`
+* **IsAbstract:true** = 「抽象クラス」 として扱う。直接召喚しようとするとエラー。継承用の親クラス (例: `1001.abstract_projectile`) で使う
+* **IsTicking:true** = 毎 tick の処理を実行する。 tick 処理が必要なオブジェクト (= ほぼ全てのオブジェクト) で `true` にする。静的な装飾オブジェクトなら `false`
 
 ## 4. オブジェクトの処理を記述する
 ### 4.1. 処理一覧
@@ -123,9 +123,9 @@ data modify storage asset:object Field.ElementType set value "None"
 * `tag @s this` = 自分自身であることを示すタグ
 
 ### 4.2. summon (召喚時)
-新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`、 別名 `commonMarker`) をテンプレートに使うと、 座標・向きの引き継ぎが楽。
+新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`、別名 `commonMarker`) をテンプレートに使うと、座標・向きの引き継ぎが楽。
 
-> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 overworld 以外で素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が実行 dimension 側に飛ばされて、 以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。 後述のコード例の `in minecraft:overworld` はこのためのもの。
+> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 overworld 以外で素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が実行 dimension 側に飛ばされて、以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。後述のコード例の `in minecraft:overworld` はこのためのもの。
 
 #### 例: 矢の召喚 (`1009.arrow`)
 ```mcfunction
@@ -156,11 +156,11 @@ $summon item_display ~ ~ ~ {Rotation:$(Rotation),Tags:["ObjectInit"],item:{id:"m
 ```
 
 ポイント :
-* 召喚するエンティティに必ず `Tags:["ObjectInit"]` を付与。 これで `init` フェーズが呼ばれる
-* `item_display` や `area_effect_cloud` など、 軽量なエンティティを使うのが基本
+* 召喚するエンティティに必ず `Tags:["ObjectInit"]` を付与。これで `init` フェーズが呼ばれる
+* `item_display` や `area_effect_cloud` など、軽量なエンティティを使うのが基本
 
 ### 4.3. init (初期化)
-召喚されたエンティティの初期化処理。 `ObjectInit` タグが付いている間に呼ばれる。 ObjectID スコアの設定や OhMyDat スロットの確保はシステム側で自動でやってくれるので、 自分で書くのは個別の初期化だけで OK 。
+召喚されたエンティティの初期化処理。 `ObjectInit` タグが付いている間に呼ばれる。 ObjectID スコアの設定や OhMyDat スロットの確保はシステム側で自動でやってくれるので、自分で書くのは個別の初期化だけで OK 。
 
 ```mcfunction
 #> asset:object/<name>/init/
@@ -172,7 +172,7 @@ scoreboard players set @s LifeTime 200
 ```
 
 ### 4.4. tick (毎 tick)
-オブジェクトの本体処理。 移動・衝突判定・寿命管理など。
+オブジェクトの本体処理。移動・衝突判定・寿命管理など。
 
 実行コンテキストの仕組み (覚えておくと役に立つ) :
 1. `asset_manager:object/triggers/tick` から呼ばれる
@@ -200,7 +200,7 @@ scoreboard players set @s LifeTime 200
 ```
 
 #### tick の中で Field を書き換える
-`asset:context.this.<キー>` を `data modify` で書き換えると、 tick 終了時に自動で OhMyDat に保存される。 だから tick 中は普通の storage 操作として扱える。
+`asset:context this.<キー>` を `data modify` で書き換えると、 tick 終了時に自動で OhMyDat に保存される。だから tick 中は普通の storage 操作として扱える。
 
 ```mcfunction
 # 残り射程を減らす
@@ -211,7 +211,7 @@ execute store result storage asset:context this.RemainingRange int 1 run scorebo
 ```
 
 ### 4.5. カスタムメソッド
-任意のメソッドを定義して、 他のところから呼び出せる。 ボス戦の演出オブジェクトに「攻撃メソッド」 「リセットメソッド」 を持たせる、 みたいな使い方。
+任意のメソッドを定義して、他のところから呼び出せる。ボス戦の演出オブジェクトに「攻撃メソッド」 「リセットメソッド」 を持たせる、みたいな使い方。
 
 #### メソッド定義
 ```mcfunction
@@ -234,18 +234,18 @@ function asset:object/<name>/attack/
 ```
 
 #### 呼び出し側
-オブジェクト自身、 または別の場所からメソッドを呼ぶときは `asset:object/call.m` をマクロ呼び出しする。 `as <対象 entity>` で対象を指定すれば、 そのオブジェクトの ID が自動で取得されて該当の alias 経由でメソッドが実行される。
+オブジェクト自身、または別の場所からメソッドを呼ぶときは `asset:object/call.m` をマクロ呼び出しする。 `as <対象 entity>` で対象を指定すれば、そのオブジェクトの ID が自動で取得されて該当の alias 経由でメソッドが実行される。
 
 ```mcfunction
 # 自分自身のメソッドを呼ぶ (オブジェクト内部から)
 function asset:object/call.m {method:attack}
 
-# 別のオブジェクトのメソッドを呼ぶ (外部から、 例: ボスの本体が分身に attack させる)
+# 別のオブジェクトのメソッドを呼ぶ (外部から、例: ボスの本体が分身に attack させる)
 execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {method:attack}
 ```
 
 ## 5. オブジェクトの召喚 (API から呼ぶ側)
-詳細は [API](api#object-api) を参照。 基本的な使い方:
+詳細は [API](api#object-api) を参照。基本的な使い方:
 
 ```mcfunction
 # 引数: ID
@@ -258,10 +258,10 @@ execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {met
     execute at @s anchored eyes positioned ^ ^ ^ rotated ~ ~ run function api:object/summon
 ```
 
-`Argument.FieldOverride` を渡せば、 register で定義したデフォルト値の一部を上書きできる。 「弱い矢」「強い矢」「色違いの矢」 みたいなバリエーションを `register` を増やさず作るのに便利だよ。
+`Argument.FieldOverride` を渡せば、 register で定義したデフォルト値の一部を上書きできる。「弱い矢」「強い矢」「色違いの矢」 みたいなバリエーションを `register` を増やさず作るのに便利だよ。
 
 ## 6. 継承 (extends) の仕組み
-オブジェクトは疑似 OOP で継承が使える。 共通処理を親に集約して、 個別の挙動だけ子で書く設計ができる。 射撃体や弾系の「共通の移動・衝突判定」 を作る時にはほぼ必須。
+オブジェクトは疑似 OOP で継承が使える。共通処理を親に集約して、個別の挙動だけ子で書く設計ができる。射撃体や弾系の「共通の移動・衝突判定」 を作る時にはほぼ必須。
 
 ### 親オブジェクトの作り方
 継承される親は `IsAbstract:true` (直接召喚させない) と `ExtendsSafe:true` (継承を許可) を明示する。
@@ -313,7 +313,7 @@ execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {met
     data modify storage asset:object Field.Damage set value 1
 ```
 
-これで `Field` は親の値で初期化されて、 子側で書いた行で上書きされる。 ID と IsAbstract は子の値が優先される。
+これで `Field` は親の値で初期化されて、子側で書いた行で上書きされる。 ID と IsAbstract は子の値が優先される。
 
 ### super.* で親メソッドを呼ぶ
 tick 等の実装ファイルで親のメソッドも実行したい時は、 `function asset:object/super.<method>` を呼ぶ。
@@ -328,22 +328,22 @@ particle crit ~ ~ ~ 0 0 0 0.05 1
 function asset:object/super.tick
 ```
 
-`super.tick` を呼ぶと、 親側の `tick/.mcfunction` が `asset:context.id` を親 ID に切り替えた状態で実行される。 自動で context が戻されるから後片付けは不要。
+`super.tick` を呼ぶと、親側の `tick/.mcfunction` が `asset:context id` を親 ID に切り替えた状態で実行される。自動で context が戻されるから後片付けは不要。
 
-`super.method` は任意のメソッド名版で、 `asset:context.method` にメソッド名をセットしてから呼ぶ。
+`super.method` は任意のメソッド名版で、 `asset:context method` にメソッド名をセットしてから呼ぶ。
 
 ## 7. オブジェクトの削除
-オブジェクトを削除したい時は、 `ObjectID` スコアをリセットすれば OK 。 システムが次 tick で自動的にエンティティを片付ける。
+オブジェクトを削除したい時は、 `ObjectID` スコアをリセットすれば OK 。システムが次 tick で自動的にエンティティを片付ける。
 
 ```mcfunction
 # オブジェクトを削除
 scoreboard players reset @s ObjectID
 ```
 
-または `kill @s` で即座に削除してもいい。 ただし OhMyDat スロットの解放が遅れるので、 通常は `ObjectID` リセット推奨。
+または `kill @s` で即座に削除してもいい。ただし OhMyDat スロットの解放が遅れるので、通常は `ObjectID` リセット推奨。
 
 ## 8. 実装例の参照
-オブジェクトの実装は数百個あるから、 似た挙動のものを参考にすると早いよ。
+オブジェクトの実装は数百個あるから、似た挙動のものを参考にすると早いよ。
 
 | ID    | 名前                       | 用途・特徴                                       |
 | :---: | :------------------------- | :----------------------------------------------- |
@@ -359,9 +359,9 @@ scoreboard players reset @s ObjectID
 `Asset/data/asset/functions/object/<番号>.<名前>/` で直接読める。
 
 ## 9. ハマりポイント
-* **alias/ を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、 必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
-* **召喚時に Tags:["ObjectInit"] を付け忘れる** → init/.mcfunction が呼ばれない。 さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
-* **IsAbstract:true を直接召喚しようとする** → エラーになる。 派生クラス (`IsAbstract:false`) を作って召喚する
-* **IsTicking を false のまま tick を書く** → tick 関数があっても呼ばれない。 動かしたいなら必ず `true` にする
-* **super.tick の呼び出し位置を間違える** → 子の tick の中で呼ぶと「子の処理 → 親の処理」 の順で実行される。 親 → 子 にしたいなら子 tick の先頭で super を呼ぶ
-* **重い処理を tick で書く** → 同時に数百個のオブジェクトが存在することもあるから、 1 個あたりの tick コストには気を配ること。 寿命カウンタで早めに削除するのも大事
+* **alias/ を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
+* **召喚時に Tags:["ObjectInit"] を付け忘れる** → init/.mcfunction が呼ばれない。さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
+* **IsAbstract:true を直接召喚しようとする** → エラーになる。派生クラス (`IsAbstract:false`) を作って召喚する
+* **IsTicking を false のまま tick を書く** → tick 関数があっても呼ばれない。動かしたいなら必ず `true` にする
+* **super.tick の呼び出し位置を間違える** → 子の tick の中で呼ぶと「子の処理 → 親の処理」 の順で実行される。親 → 子 にしたいなら子 tick の先頭で super を呼ぶ
+* **重い処理を tick で書く** → 同時に数百個のオブジェクトが存在することもあるから、 1 個あたりの tick コストには気を配ること。寿命カウンタで早めに削除するのも大事

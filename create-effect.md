@@ -66,7 +66,7 @@ asset/functions/effect/<エフェクト名>/
     re-given/.mcfunction         # 実装本体 (再付与)
 ```
 
-`_/*.mcfunction`はテンプレート生成時に自動で作られて、`asset:context.id`が自分の ID と一致するかチェックして本体を呼ぶ仕組み。基本的に触る必要はないよ。
+`_/*.mcfunction`はテンプレート生成時に自動で作られて、`asset:context id`が自分の ID と一致するかチェックして本体を呼ぶ仕組み。基本的に触る必要はないよ。
 
 ## 3. エフェクトの基本情報の設定
 > 注: ここから先基本的に function 名は下記のような省略した形で記載するよ
@@ -82,7 +82,7 @@ asset/functions/effect/<エフェクト名>/
 |        ID           |   o   |        int        | エフェクトの ID<br>スプレッドシートの ID 欄の物                                          | -                   | `… value 31`                                    |
 |        Name         |   o   |  TextComponent    | エフェクトの名前                                                                      | -                   | `… value '{"text":"低速落下"}'`                 |
 |     Description     |   o   | TextComponent[]   | エフェクトの説明文                                                                    | -                   | `… value ['{"text":"落下速度が低下する"}']`     |
-|      Duration       |   o*  |        int        | 効果時間 (tick)。 -1 で永続<br>*API 呼び出し側で指定するなら省略可能                    | -                   | `… value 200`                                   |
+|      Duration       |   o*  |        int        | 効果時間 (tick)。<br>*API 呼び出し側で指定するなら省略可能                    | -                   | `… value 200`                                   |
 |        Stack        |   ×   |        int        | 初期スタック数                                                                        | `1`                 | `… value 3`                                     |
 |  DurationOperation  |   ×   |      string       | 再付与時の効果時間の計算方法<br>"replace"/"add"/"forceReplace"                        | `"replace"`         | `… value "add"`                                 |
 |   StackOperation    |   ×   |      string       | 再付与時のスタックの計算方法<br>"replace"/"add"/"forceReplace"                        | `"replace"`         | `… value "forceReplace"`                        |
@@ -93,7 +93,7 @@ asset/functions/effect/<エフェクト名>/
 |   RequireClearLv    |   ×   |        int        | 解除難易度 (運用上は 1 〜 3 、 4 は未使用領域)                                            | `1`                 | `… value 3`                                     |
 |       Visible       |   ×   |      boolean      | エフェクト一覧 UI に表示するか                                                          | `true`              | `… value false`                                 |
 |    StackVisible     |   ×   |      boolean      | スタック数を UI に表示するか                                                            | `true`              | `… value false`                                 |
-|        Field        |   ×   |     compound      | カスタムフィールド (given/tick 時に`asset:context.this.<key>`で参照可能)               | `{}`                | `… value {Power:3,Color:16777215}`              |
+|        Field        |   ×   |     compound      | カスタムフィールド (given/tick 時に`asset:context this.<key>`で参照可能)               | `{}`                | `… value {Power:3,Color:16777215}`              |
 
 ### DurationOperation / StackOperation について
 再付与時 (= 既に同じエフェクトが付いてる状態で再度付与された時) の値の決め方を指定する。
@@ -107,40 +107,40 @@ asset/functions/effect/<エフェクト名>/
 例: `Duration:"add"`を指定したエフェクトに、 Duration=100 で 2 回付与すると、合計 200tick になる。
 
 ### ProcessOnDied について
-プレイヤーや Mob が死亡した時、 そのエフェクトをどう扱うかを決める。
+プレイヤーや Mob が死亡した時、そのエフェクトをどう扱うかを決める。
 
 | 値          | 動作                                                                |
 | :---------- | :------------------------------------------------------------------ |
 | `"remove"`  | 死亡時に即座に削除 (デフォルト)                                    |
-| `"keep"`    | 死亡しても継続。 リスポーン後もそのまま残る                       |
+| `"keep"`    | 死亡しても継続。リスポーン後もそのまま残る                       |
 
 フルセット防具用の EffectAsset は`"keep"`にすることが多いよ (装備が外れない限り効果を維持したいので)。
 
 ### RequireClearLv について
-エフェクトの「解除難易度」。 `api:entity/mob/effect/remove/from_level` で `Argument.ClearLv` を指定したエフェクト削除 API でのみ消える (= `RequireClearLv <= Argument.ClearLv` のエフェクトが削除対象)。 牛乳 (`UsedMilk` スコアが立つ操作) で消えるのは `RequireClearLv:1` のみ。
+エフェクトの「解除難易度」。 `api:entity/mob/effect/remove/from_level` で `Argument.ClearLv` を指定したエフェクト削除 API でのみ消える (= `RequireClearLv <= Argument.ClearLv` のエフェクトが削除対象)。牛乳 (`UsedMilk` スコアが立つ操作) で消えるのは `RequireClearLv:1` のみ。
 
 | 値  | 解除条件                                                  | デバフの想定                                       | バフの想定                              |
 | :-: | :-------------------------------------------------------- | :------------------------------------------------- | :-------------------------------------- |
 | 1   | 牛乳 or レベル 1 以上の解除 API で消える                  | 雑に敵から付与される一般デバフ                     | (未使用領域)                            |
 | 2   | レベル 2 以上の解除 API でのみ消える                      | 雑魚の中でも強い敵や天使から付与されるデバフ       | (未使用領域)                            |
-| 3   | レベル 3 以上の解除 API でのみ消える (基本的に解除されない) | 解除不可デバフ (主に神器で付与、 解除されない想定) | バフはすべて Lv3 固定 (解除されない想定) |
-| 4   | (内部対応はあるが、 運用上未使用)                         | -                                                  | -                                       |
+| 3   | レベル 3 以上の解除 API でのみ消える (基本的に解除されない) | 解除不可デバフ (主に神器で付与、解除されない想定) | バフはすべて Lv3 固定 (解除されない想定) |
+| 4   | (内部対応はあるが、運用上未使用)                         | -                                                  | -                                       |
 
 #### 運用上のポイント
-* **Lv3 はバフ・デバフ共に「解除されない」 想定** : デバフ側は神器付与の解除不可デバフ、 バフ側は装備中ずっと続くもの (フルセット効果等)。 どちらも Lv3 で書く
+* **Lv3 はバフ・デバフ共に「解除されない」 想定** : デバフ側は神器付与の解除不可デバフ、バフ側は装備中ずっと続くもの (フルセット効果等)。どちらも Lv3 で書く
 * **Lv1 / Lv2 のバフは未使用領域** : バフは Lv3 固定運用
 * **Lv1 デバフも実質解除困難** : 牛乳は TSB の世界で Asset 内のものしか入手できないため、 Lv1 でも普通には消えない (= 通常プレイで「牛乳で解除可能」 という想定は成立しにくい)
-* **Lv4 は使わない** : 内部実装上は `ClearLv:4` の API 呼び出しで消せるが、 運用では使用しない領域
-* 専用の解除アイテム・解除イベント等で `api:entity/mob/effect/remove/from_level` を呼ぶ設計にする時は、 対象 Lv を考えて呼び出す
+* **Lv4 は使わない** : 内部実装上は `ClearLv:4` の API 呼び出しで消せるが、運用では使用しない領域
+* 専用の解除アイテム・解除イベント等で `api:entity/mob/effect/remove/from_level` を呼ぶ設計にする時は、対象 Lv を考えて呼び出す
 
 ## 4. エフェクトの処理を記述する
-処理ごとに実装ファイル (`given/.mcf`, `tick/.mcf` 等) を書いていくよ。 実行コンテキストは全部 `as 対象エンティティ at @s`。 必要なデータは `asset:context` 経由で参照する。
+処理ごとに実装ファイル (`given/.mcf`, `tick/.mcf` 等) を書いていくよ。実行コンテキストは全部 `as 対象エンティティ at @s`。必要なデータは `asset:context` 経由で参照する。
 
 ### 4.1. 処理一覧
 | イベント   | 呼ばれるタイミング                                            | 実装ファイル                |
 | :--------- | :------------------------------------------------------------ | :-------------------------- |
 | `given`    | 初回付与時 (まだそのエフェクトを持っていない状態からの付与)   | `given/.mcfunction`         |
-| `re-given` | 再付与時 (既に持っている状態に再付与、 スタック変化を含む)    | `re-given/.mcfunction`      |
+| `re-given` | 再付与時 (既に持っている状態に再付与、スタック変化を含む)    | `re-given/.mcfunction`      |
 | `tick`     | 毎 tick (持っている間ずっと)                                   | `tick/.mcfunction`          |
 | `end`      | 効果時間が 0 になった時                                         | `end/.mcfunction`           |
 | `remove`   | 外部から削除された時 (`api:entity/mob/effect/remove/*` 等)    | `remove/.mcfunction`        |
@@ -153,7 +153,7 @@ asset/functions/effect/<エフェクト名>/
 * `storage asset:context PreviousField` = re-given 時のみ、 1 つ前の Field の状態
 
 ### 4.2. given (付与時)
-初回付与時の処理。 主にバニラエフェクトの付与や、 状態の初期化に使う。
+初回付与時の処理。主にバニラエフェクトの付与や、状態の初期化に使う。
 
 #### 例: 低速落下エフェクト
 ```mcfunction
@@ -167,13 +167,13 @@ asset/functions/effect/<エフェクト名>/
     effect give @s slow_falling 1 0 true
 ```
 
-エフェクトに合わせて、 バニラエフェクトの付与 / particle での初期演出 / scoreboard の初期化 などを書く。
+エフェクトに合わせて、バニラエフェクトの付与 / particle での初期演出 / scoreboard の初期化 などを書く。
 
 ### 4.3. re-given (再付与時)
-スタックが変化したり、 効果時間が更新された時に呼ばれる。 フルセット効果のように「スタック数によって挙動を変える」 タイプの実装で重要。
+既に付与された状態で再度同じエフェクトが付与された時に呼ばれる。
 
 #### 例: フルセット防具 (4 部位そろった瞬間にフルセット効果を発動)
-re-given で「直前の状態」 と「今の状態」 を比較するために、 Field に `PrevStack` を持たせて手動で記録するパターン。 これを動かすには **given 側でも同じ記録処理**が必要なので、 セットで書く。
+re-given で「直前の状態」 と「今の状態」 を比較するために、 Field に `PrevStack` を持たせて手動で記録するパターン。これを動かすには **given 側でも同じ記録処理**が必要なので、セットで書く。
 
 ```mcfunction
 #> asset:effect/0233.flame_armor/given/
@@ -198,10 +198,10 @@ re-given で「直前の状態」 と「今の状態」 を比較するために
     data modify storage asset:context this.PrevStack set from storage asset:context Stack
 ```
 
-`storage asset:context PreviousField` には、 1 つ前の Field の中身 (このエフェクトが直前に持っていた状態) が入ってる。 これと現在の `Stack` を比較することで、 「フルセット成立」 「フルセット崩壊」 のエッジを検出できる。
+`storage asset:context PreviousField` には、 1 つ前の Field の中身 (このエフェクトが直前に持っていた状態) が入ってる。これと現在の `Stack` を比較することで、「フルセット成立」 「フルセット崩壊」 のエッジを検出できる。
 
 ### 4.4. tick (毎 tick)
-持っている間毎 tick で呼ばれる処理。 重い処理を書きすぎると負荷源になるので注意。
+該当エフェクトが付与されている間、毎 tick で呼ばれる処理。重い処理を書きすぎると負荷が重くなるので注意。
 
 #### 例: 低速落下 (バニラ効果を付け直し続ける)
 ```mcfunction
@@ -233,7 +233,7 @@ re-given で「直前の状態」 と「今の状態」 を比較するために
 ```
 
 ### 4.5. end (効果時間終了時)
-`Duration`が 0 になって効果時間が終了した時の処理。バニラエフェクトの解除など、 後片付けを書く。
+`Duration`が 0 になって効果時間が終了した時の処理。バニラエフェクトの解除など、後片付けを書く。
 
 ```mcfunction
 #> asset:effect/0031.slow_falling/end/
@@ -248,10 +248,10 @@ API や牛乳等で外部から削除された時の処理。
     effect clear @s slow_falling
 ```
 
-`end`と`remove`で同じ処理を書きたい場合、 一方からもう一方を `function asset:effect/<name>/end/` で呼んでも OK 。
+`end`と`remove`で同じ処理を書きたい場合、共通処理を別の mcfunction に切り出して、 `end/.mcf` と `remove/.mcf` の両方からそれを `function` で呼ぶ設計にしてね。
 
 ### 4.7. 補正 (Modifier) の付与
-Attribute 補正 (攻撃力、 魔法耐性 等) を付けたい場合、 `given` で `api:modifier/<カテゴリ>/<種類>/add` を呼んで補正を加え、 `remove` (および必要なら `end`) で対応する remove API を呼んで取り除く。 識別は `Argument.UUID` で行うよ。
+Attribute 補正 (攻撃力、魔法耐性 等) を付けたい場合、 `given` で `api:modifier/<カテゴリ>/<種類>/add` を呼んで補正を加え、 `remove` (および必要なら `end`) で対応する remove API を呼んで取り除く。識別は `Argument.UUID` で行うよ。
 
 #### エフェクト modifier の UUID 形式
 ```
@@ -261,14 +261,14 @@ Attribute 補正 (攻撃力、 魔法耐性 等) を付けたい場合、 `given
 | 位置 | 値 | 意味 |
 | :-: | :--------------: | :-- |
 | 1   | `1`              | 固定 |
-| 2   | `3`              | エフェクト由来を示すマーカー (神器は `1` 、 モブは `2`) |
+| 2   | `3`              | エフェクト由来を示すマーカー|
 | 3   | `<エフェクトID>` | このエフェクトの ID |
 | 4   | `0`              | 固定 |
 
 つまり ID 272 のエフェクトなら `[I;1,3,272,0]` 。
 
 #### 実装パターン
-慣例として `modifier/add.mcfunction` と `modifier/remove.mcfunction` をエフェクト直下に切り出して、 各処理側からは `function` 呼びにする。
+慣例として `modifier/add.mcfunction` と `modifier/remove.mcfunction` をエフェクト直下に切り出して、各処理側からは `function` 呼びにする。
 
 例: `0272.inspiration` (物理攻撃 +20%)
 ```mcfunction
@@ -311,7 +311,7 @@ modifier API を複数並べる。 UUID は **全部同じ `[I;1,3,<エフェク
 `remove` 側もペアで両方の API を順番に呼ぶ。 UUID は付与時と同じ。
 
 ## 5. Field を使ったカスタムデータ
-`register.mcf`で`Field`を定義しておくと、 各エフェクト個体に固有のデータを持たせられるよ。 tick などから`asset:context.this.<キー>`で参照可能。
+`register.mcf`で`Field`を定義しておくと、各エフェクト個体に固有のデータを持たせられるよ。 tick などから`asset:context this.<キー>`で参照可能。
 
 #### 例: 色付きの灯火エフェクト
 ```mcfunction
@@ -325,7 +325,7 @@ data modify storage asset:effect IsBadEffect set value false
 data modify storage asset:effect Field set value {Color:16777215, Intensity:5}
 ```
 
-tick の中で Field の値をコマンド引数として使いたい時は、 マクロ関数化する必要があるよ。 scoreboard の score holder (`$Intensity` 等) はコマンド引数として直接展開できないから、 マクロ展開 (`$(Intensity)`) を使うのがルール。
+tick の中で Field の値をコマンド引数として使いたい時 (例: `particle ... <個数>` の `<個数>` に Field の値を入れたい等) は、そのままでは書けないから **マクロ関数** にしてね。マクロ関数の中では `$(Intensity)` のような書き方で値を差し込めるよ。
 
 ```mcfunction
 #> asset:effect/0999.colored_light/tick/
@@ -342,29 +342,29 @@ data remove storage asset:context Args
 # @input args
 #   Intensity: int
 
-# Intensity 個の particle を出す (マクロ展開で個数を埋め込む)
+# Intensity 個の particle を出す ($(Intensity) で個数を差し込む)
 $particle dust 1.0 0.5 0.2 ~ ~1 ~ 0.3 0.3 0.3 0 $(Intensity) force @a
 ```
 
 マクロ関数の決まりごと :
 * ファイル名末尾を `m.mcfunction` または `.m.mcfunction` にする (例: `tick/m.mcfunction`、 `summon/m.mcfunction`)
-* マクロ展開を使う行の **冒頭** に `$` を付ける
-* マクロ引数は `$(<キー>)` で展開
+* 値を差し込みたい行の **冒頭** に `$` を付ける
+* 差し込む値は `$(<キー>)` の形で書く
 * 呼び出し側は `function <パス> with storage <storage> <パス>` で引数 storage を渡す
 
 #### Field を付与時に上書きする
-`api:entity/mob/effect/give`の`Argument.FieldOverride`で、 個別の付与時に Field を上書きできる。
+`api:entity/mob/effect/give`の`Argument.FieldOverride`で、個別の付与時に Field を上書きできる。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 999
 data modify storage api: Argument.Duration set value 100
-data modify storage api: Argument.FieldOverride set value {Color:16711680, Intensity:10}    # 赤色、 強度10
+data modify storage api: Argument.FieldOverride set value {Color:16711680, Intensity:10}    # 赤色、強度10
 execute as <target> run function api:entity/mob/effect/give
 function api:entity/mob/effect/reset    # 必須
 ```
 
 ### PreviousField で前状態と比較する
-re-given 時には、`storage asset:context PreviousField`に「直前の Field の内容」が自動で入る。 これを使って、 状態遷移の検出ができるよ。
+re-given 時には、`storage asset:context PreviousField`に「直前の Field の内容」が自動で入る。これを使って、状態遷移の検出ができるよ。
 
 ```mcfunction
 # 直前のStackが3未満で、今回4以上になった → 何か発動
@@ -374,7 +374,7 @@ execute if data storage asset:context PreviousField{Stack:3} if data storage ass
 フルセット防具やシナジー系のエフェクトで多用するパターン。
 
 ## 6. 継承 (extends) の仕組み
-他のエフェクトを継承して、 共通処理を親に集約できる。 神器のシリーズ (例: 同じ陣営の装備全部) で共通効果を持たせたい時に便利。
+他のエフェクトを継承して、共通処理を親に集約できる。神器のシリーズ (例: 同じ陣営の装備全部) で共通効果を持たせたい時に便利。
 
 #### 親エフェクト側 (継承される側)
 ```mcfunction
@@ -432,16 +432,16 @@ particle flame ~ ~1.5 ~ 0.3 0.3 0.3 0.05 5
     function api:entity/mob/effect/reset    # 必須
 ```
 
-> **重要 (reset)**: 上記 3 つ (`give` / `remove/from_id` / `remove/from_level`) は **複数対象への連続適用** を想定して内部で Argument を消さない設計なので、 呼び出し後に **`api:entity/mob/effect/reset`** を呼ぶ責任がある (1 回 set → 複数対象に execute as で適用 → 最後に reset、 という流れ)。 一方 `get/*` は内部で自動 remove するので reset 不要。
+> **重要 (reset)**: 上記 3 つ (`give` / `remove/from_id` / `remove/from_level`) は **複数対象への連続適用** を想定して内部で Argument を消さない設計なので、呼び出し後に **`api:entity/mob/effect/reset`** を呼ぶ責任がある (1 回 set → 複数対象に execute as で適用 → 最後に reset、という流れ)。一方 `get/*` は内部で自動 remove するので reset 不要。
 
-神器の`Equipment.Effects`で指定したエフェクトは、 装備時に自動で `api:entity/mob/effect/give` 経由で付与される。 詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
+神器の`Equipment.Effects`で指定したエフェクトは、装備時に自動で `api:entity/mob/effect/give` 経由で付与される。詳細は [神器の作り方](create-artifact#equipmenteffects-equipmentmodifiers-装備時効果) を参照。
 
 ## 8. ハマりポイント
-* **given と re-given を取り違える** → 初回付与は`given`、 再付与・スタック変化は`re-given`。 両方で同じ処理が必要な場合、 `_/re-given.mcfunction`から`given`を呼ぶか、 共通処理を別ファイルに切り出す
-* **end と remove の片方しか書かない** → 効果時間終了 (end) と外部からの削除 (remove) のうち、 書いてない方のケースで後片付けが走らない。 通常は両方で同じ処理を書く (片方からもう片方を `function` で呼ぶのでも OK)
-* **modifier の UUID を間違える / 揃え忘れる** → 形式は `[I;1,3,<エフェクトID>,0]` 固定。 付与時と削除時で UUID がズレると remove API が「対象なし」 で何もせず、 補正が残り続ける。 共通化のために `modifier/remove.mcfunction` に切り出すのが定型
-* **`give` / `remove/*` の `reset` を呼び忘れる** → これらは複数対象への連続適用を想定して内部で Argument を自動 remove しない設計。 呼び出し後に `function api:entity/mob/effect/reset` を必ず実行する。 忘れると次の呼び出しに `Duration`/`Stack`/`FieldOverride` などの前回値が混ざる (`get/*` は自動 remove なので reset 不要)
+* **given と re-given を取り違える** → 初回付与は`given`、再付与・スタック変化は`re-given`。両方で同じ処理が必要な場合は共通処理を別ファイルに切り出して両方から呼ぶ
+* **end と remove の片方しか書かない** → 効果時間終了 (end) と外部からの削除 (remove) のうち、書いてない方のケースで後片付けが走らない。
+* **modifier の UUID を間違える / 揃え忘れる** → 形式は `[I;1,3,<エフェクトID>,0]` 固定。付与時と削除時で UUID がズレると remove API が「対象なし」 で何もせず、補正が残り続ける。共通化のために `modifier/remove.mcfunction` に切り出すのが定型
+* **`give` / `remove/*` の `reset` を呼び忘れる** → これらは複数対象への連続適用を想定して内部で Argument を自動 remove しない設計。呼び出し後に `function api:entity/mob/effect/reset` を必ず実行する。忘れると次の呼び出しに `Duration`/`Stack`/`FieldOverride` などの前回値が混ざる (`get/*` は自動 remove なので reset 不要)
 * **tick で重い処理を書く** → 全プレイヤー × 持ってるエフェクト数だけ毎 tick 実行される。 1 秒に 1 回でいい処理は scoreboard カウンタで間引く
 * **DoT で神器が連発される** → `api:damage/`を呼ぶ前に `Argument.ApplyTrigger:false` で IsDoT 扱いに ([神器の作り方 - IsDoT / IsHoT のルール](create-artifact#73-isdot-ishot-のルール)参照)
-* **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、 フルセット効果がうまく動かない原因に
+* **PreviousField を見ずに re-given を書く** → Stack が変化したことを検出できず、フルセット効果がうまく動かない原因に
 * **ProcessOnDied を指定し忘れる** → 死亡で消えるのが嫌なエフェクトは `"keep"` を明示する
