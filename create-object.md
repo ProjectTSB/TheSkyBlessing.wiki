@@ -102,7 +102,7 @@ data modify storage asset:object Field.ElementType set value "None"
 召喚 API 側で`Argument.FieldOverride`を指定すれば、個別の召喚時に Field を上書きできる。例: 「速度 2 倍の矢」「魔法の矢」 みたいな個別調整。
 
 ### IsAbstract / IsTicking について
-* **IsAbstract:true** = 「抽象クラス」 として扱う。直接召喚しようとするとエラー。継承用の親クラス (例: `1001.abstract_projectile`) で使う
+* **IsAbstract:true** = 「抽象オブジェクト」 として扱う。直接召喚しようとするとエラー。継承用の親クラス (例: `1001.abstract_projectile`) で使う
 * **IsTicking:true** = 毎 tick の処理を実行する。 tick 処理が必要なオブジェクト (= ほぼ全てのオブジェクト) で `true` にする。静的な装飾オブジェクトなら `false`
 
 ## 4. オブジェクトの処理を記述する
@@ -269,7 +269,7 @@ execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {met
 ```mcfunction
 #> asset:object/1001.abstract_projectile/register
 
-# 抽象クラスとして
+# 抽象オブジェクトとして
     data modify storage asset:object IsAbstract set value true
     data modify storage asset:object ExtendsSafe set value true
     data modify storage asset:object IsTicking set value true
