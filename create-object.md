@@ -172,12 +172,7 @@ scoreboard players set @s LifeTime 200
 
 ### 4.4. tick (毎 tick)
 オブジェクトの本体処理。移動・衝突判定・寿命管理など。
-
-実行コンテキストの仕組み (覚えておくと役に立つ) :
-1. `asset_manager:object/triggers/tick` から呼ばれる
-2. `@s` = AssetObject タグ付きエンティティ
-3. `tag @s this` で「自分自身」 タグが付く (selector で `tag=this` が使える)
-4. OhMyDat スロットが自動で解決され、 `storage oh_my_dat: _[-4][-4][-4][-4][-4][-4][-4][-4].ObjectField` が `storage asset:context this` にロード済み
+`asset:context this` にオブジェクト毎のストレージが用意されているので、活用するといい感じの設計ができるよ。
 
 #### 例: 矢の tick (move → 衝突判定 → 寿命チェック)
 ```mcfunction
