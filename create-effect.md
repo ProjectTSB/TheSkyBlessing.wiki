@@ -373,6 +373,7 @@ execute if data storage asset:context PreviousField{Stack:3} if data storage ass
 
 ## 6. 継承 (extends) の仕組み
 他のエフェクトを継承して、共通処理を親に集約できる。神器のシリーズ (例: 同じ陣営の装備全部) で共通効果を持たせたい時に便利。
+ただし `ExtendsSafe: true`、要するに継承元はスコアボードを使わない設計にしなければならない（これはコアシステムの都合によるもの）。
 
 #### 親エフェクト側 (継承される側)
 ```mcfunction
