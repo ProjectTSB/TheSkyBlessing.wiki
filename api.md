@@ -165,11 +165,7 @@ TextComponent をダブルクォート `""` で囲うとエスケープが必要
 注: 実装の都合上、 function `api:heal/`を呼び出しても Argument はリセットされないから、実行後に `api:heal/reset` を呼んでね。
 
 ### 使い方
-```mcfunction
-function api:heal/
-```
-
-### 例
+範囲回復させたい場合
 ```mcfunction
     data modify storage api: Argument.Heal set value 7.5f
     function api:heal/modifier
@@ -177,11 +173,11 @@ function api:heal/
     function api:heal/reset
 ```
 
-HoT (継続回復) として神器トリガーを発火させない
+HoT (継続回復) であるため、神器トリガーを発火させたくない場合
 ```mcfunction
     data modify storage api: Argument.Heal set value 1.0f
     data modify storage api: Argument.ApplyTrigger set value false
-    execute as @s run function api:heal/
+    function api:heal/
     function api:heal/reset
 ```
 
@@ -387,7 +383,7 @@ function api:entity/mob/effect/reset    # 必須
 RequireClearLv が指定レベル以下の Effect をまとめて削除する。
 
 ```mcfunction
-data modify storage api: Argument.ClearLv set value 3
+data modify storage api: Argument.ClearLv set value 1    # 基本的に 1 or 2 で指定
 execute as <target> run function api:entity/mob/effect/remove/from_level
 function api:entity/mob/effect/reset    # 必須
 ```
@@ -396,13 +392,14 @@ function api:entity/mob/effect/reset    # 必須
 get 系は内部で Argument を自動 remove するので、呼び出し側で reset を呼ぶ必要はないよ。
 
 ```mcfunction
-# 特定IDのEffect情報を取得
+# 特定 ID の Effect 情報を取得
 data modify storage api: Argument.ID set value <ID>
 execute as <target> run function api:entity/mob/effect/get/from_id
 # Return.Effect に格納される
 
-# Bad Effectの個数
-execute as <target> store result score $Bad Temporary run function api:entity/mob/effect/get/size/bad
+# Bad_Effect の個数を取得
+execute as <target> run function api:entity/mob/effect/get/size/bad
+execute store result score $Bad Temporary run data get storage api: Return.EffectSize.Bad
 ```
 
 ### Effect リセット
@@ -430,11 +427,11 @@ execute at <pos> run function api:mob/core/summon
 
 ### Mob 除去・キル
 ```mcfunction
-# remove (静かに消す)
-execute as <Mob> run function api:mob/core/remove
+# remove (Remove トリガーを発火させる形式、主にボスとかに使うことが多い)
+execute as <Mob> run function api:mob/remove
 
-# kill (death trigger経由で殺す)
-execute as <Mob> run function api:mob/core/kill
+# kill (Death トリガーを発火させる形式)
+execute as <Mob> run function api:mob/kill
 ```
 
 ### MobHP 操作
