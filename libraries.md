@@ -12,6 +12,7 @@
 - [回転可能dxyz](#回転可能-dxyz)
 - [円柱型当たり判定](#円柱型当たり判定)
 - [扇型当たり判定](#扇型当たり判定)
+- [直線当たり判定](#直線当たり判定)
 - [反射弾](#反射弾)
 - [ブロックに引っかかる移動](#ブロックに引っかかる移動)
 - [距離測定](#距離測定)
@@ -313,6 +314,35 @@ function lib:bounding_fan/
 
 # tagリセット
     tag @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingFan] remove BoundingFan
+```
+
+## 直線当たり判定
+ヒットボックスが直線に重なるエンティティに"CollisionLine"という tag を付けます。
+#### 使い方
+ストレージ引数に各引数を指定して、 lib:collision_line/を実行
+```mcfunction
+function lib:collision_line/
+```
+**引数**
+| 要求データ | 必須 | 型 | 説明 | デフォルト |
+|-----------|------|-----|------|-----------|
+| 実行座標 | o | Pos | 直線の始点 | — |
+| 実行方向 | o | Rotation | 直線の方向 | — |
+| lib: Argument.CollisionLine.Length | o | double | 直線の長さ | — |
+| lib: Argument.CollisionLine.Selector | o | string | 対象とするエンティティのセレクタ | — |
+
+**例**
+```
+# 長さ10の直線に重なるプレイヤにtag付け
+data modify storage lib: Argument.CollisionLine.Length set value 10
+data modify storage lib: Argument.CollisionLine.Selector set value "@a[tag=!PlayerShouldInvulnerable]"
+function lib:collision_line/
+    
+# tag付けされたプレイヤを表示
+    say @a[tag=!PlayerShouldInvulnerable,tag=CollisionLine]
+
+# tagリセット
+    tag @a[tag=!PlayerShouldInvulnerable,tag=CollisionLine] remove CollisionLine
 ```
 
 ## 反射弾
