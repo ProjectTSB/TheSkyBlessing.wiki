@@ -65,11 +65,6 @@
 
 Note: 実装の都合上、 function `api:damage/`を呼び出しても Argument はリセットされないから、実行後に`api:damage/reset`を呼んでね。
 
-### 使い方
-```mcfunction
-function api:damage/
-```
-
 ### 補正 function について
 補正 function(`api:damage/modifier`)を実行することで、実行者 (= `as` で指定したエンティティ) の信仰補正等のダメージ補正値が Argument.Damage に適用されるよ。  
 通常はダメージを与える場合はこれを使用するんだけど、必ず決まったダメージを与えたい場合とかは実行者の補正値で値が変動するから使用しないようにしてね。  
