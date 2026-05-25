@@ -65,7 +65,7 @@ asset/functions/object/alias/<ID>/
 
 `alias/` は **ID → 実装パスの間接参照層** だよ。オブジェクトは ID で呼ばれるから、 alias がないと実体のパスが見つけられないって仕組み。中身はだいたい `function asset:object/<実装パス>/<メソッド>` を呼ぶだけ。
 
-note: alias は MCDatapackUtility のテンプレート生成時に自動で作られるので、基本的に手動で作る必要はないよ。カスタムメソッドを後から追加する時だけ、自分で alias を書き足す必要がある (詳細は[4.5節](#45-カスタムメソッド))。
+note: alias は MCDatapackUtility のテンプレート生成時に自動で作られるので、基本的に手動で作る必要はないよ。カスタムメソッドを後から追加する時も基本的にはテンプレートからで大丈夫 (詳細は[4.5節](#45-カスタムメソッド))。
 
 ## 3. オブジェクトの基本情報の設定
 > 注: ここから先基本的に function 名は下記のような省略した形で記載するよ
@@ -124,7 +124,7 @@ data modify storage asset:object Field.ElementType set value "None"
 ### 4.2. summon (召喚時)
 新規エンティティを実際に生成する処理。 TSB が常駐させているマーカーエンティティ (UUID `0-0-0-0-0`、別名 `commonMarker`) をテンプレートに使うと、座標・向きの引き継ぎが楽。
 
-> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 overworld 以外で素朴に `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が実行 dimension 側に飛ばされて、以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。後述のコード例の `in minecraft:overworld` はこのためのもの。
+> **注意:** `0-0-0-0-0` は overworld の `0 0 0` に常駐する前提のマーカーだよ。 tp する時は **必ず `in minecraft:overworld` を挟んで** overworld 内で動かすこと。 overworld 以外で `tp 0-0-0-0-0 ~ ~ ~` してしまうと、 0-0-0-0-0 自身が実行 dimension 側に飛ばされて、以降のシステム参照 (`core:tick` 内の存在チェック等) が壊れる。後述のコード例の `in minecraft:overworld` はこのためのもの。
 
 #### 例: 矢の召喚 (`1009.arrow`)
 ```mcfunction
@@ -232,10 +232,10 @@ function asset:object/<name>/attack/
 
 ```mcfunction
 # 自分自身のメソッドを呼ぶ (オブジェクト内部から)
-function asset:object/call.m {method:attack}
+function asset:object/call.m {method: "attack"}
 
 # 別のオブジェクトのメソッドを呼ぶ (外部から、例: ボスの本体が分身に attack させる)
-execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {method:attack}
+execute as @e[tag=Asset.Object.<ID>] at @s run function asset:object/call.m {method: "attack"}
 ```
 
 ## 5. オブジェクトの召喚 (API から呼ぶ側)
@@ -326,19 +326,8 @@ function asset:object/super.tick
 
 `super.method` は任意のメソッド名版で、 `asset:context method` にメソッド名をセットしてから呼ぶ。
 
-## 7. オブジェクトの削除
-オブジェクトを削除したい時は、 `ObjectID` スコアをリセットすれば OK 。システムが次 tick で自動的にエンティティを片付ける。
-
-```mcfunction
-# オブジェクトを削除
-scoreboard players reset @s ObjectID
-```
-
-または `kill @s` で即座に削除してもいい。ただし OhMyDat スロットの解放が遅れるので、通常は `ObjectID` リセット推奨。
-
-## 8. ハマりポイント
+## 7. ハマりポイント
 * **alias/ を作り忘れる** → 召喚しても何も起きない。 alias は ID → 実装パスの間接参照で、必ず register / summon / tick / その他カスタムメソッドの分を `alias/<ID>/` に置く必要があるよ
-* **召喚時に Tags:["ObjectInit"] を付け忘れる** → init/.mcfunction が呼ばれない。さらに後続の自動初期化 (ObjectID 割り当て等) もスキップされる
 * **IsAbstract:true を直接召喚しようとする** → エラーになる。派生クラス (`IsAbstract:false`) を作って召喚する
 * **IsTicking を false のまま tick を書く** → tick 関数があっても呼ばれない。動かしたいなら必ず `true` にする
 * **super.tick の呼び出し位置を間違える** → 子の tick の中で呼ぶと「子の処理 → 親の処理」 の順で実行される。親 → 子 にしたいなら子 tick の先頭で super を呼ぶ
