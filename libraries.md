@@ -11,8 +11,7 @@
 - [スコア分移動Lib](#スコア分移動-lib)
 - [回転可能dxyz](#回転可能-dxyz)
 - [円柱型当たり判定](#円柱型当たり判定)
-- [扇型当たり判定](#扇型当たり判定)
-- [直線当たり判定](#直線当たり判定)
+- [扇型当たり判定](#扇型当たり判定)<!-- - [直線当たり判定](#直線当たり判定) -->
 - [反射弾](#反射弾)
 - [ブロックに引っかかる移動](#ブロックに引っかかる移動)
 - [距離測定](#距離測定)
@@ -316,7 +315,7 @@ function lib:bounding_fan/
     tag @a[tag=!PlayerShouldInvulnerable,distance=..6,tag=BoundingFan] remove BoundingFan
 ```
 
-## 直線当たり判定
+<!-- ## 直線当たり判定
 ヒットボックスが直線に重なるエンティティに"CollisionLine"という tag を付けます。
 #### 使い方
 ストレージ引数に各引数を指定して、 lib:collision_line/を実行
@@ -343,7 +342,7 @@ function lib:collision_line/
 
 # tagリセット
     tag @a[tag=!PlayerShouldInvulnerable,tag=CollisionLine] remove CollisionLine
-```
+``` -->
 
 ## 反射弾
 実行者をブロックに反射する軌道で前進させます。\
