@@ -1158,21 +1158,21 @@ game output はランチャーの設定から`ゲーム開始時に出力ログ�
 ### Q. GitEmoji の使い方わからない
 A. PullRequest を master に merge するときにこっちでつけるから使わなくても大丈夫。
 
-### Q. この音だけ Playsound で鳴らないんだけど？
-A. 一部の SoundEvent はリソースパックで無効化されています。  
-代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。
+### Q. この音だけ playsound で鳴らないんだけど？
+A. 自動で鳴ってしまう一部のサウンドはリソースパックで無効化しています。  
+playsound で使う場合は`minecraft:`を`disabled_sounds:`に置き換えてください。
 
-|     無効化されている SoundEvent      | 置き換え先                                                |
-| :----------------------------------- | :-------------------------------------------------------- |
-| minecraft:entity.player.levelup      | ogg:random.levelup                                        |
-| minecraft:item.armor.equip_chain     | ogg:item.armor.equip_chain1 〜 equip_chain6               |
-| minecraft:item.armor.equip_diamond   | ogg:item.armor.equip_diamond1 〜 equip_diamond6           |
-| minecraft:item.armor.equip_elytra    | ogg:item.armor.equip_leather1 〜 equip_leather6           |
-| minecraft:item.armor.equip_gold      | ogg:item.armor.equip_gold1 〜 equip_gold6                 |
-| minecraft:item.armor.equip_iron      | ogg:item.armor.equip_iron1 〜 equip_iron6                 |
-| minecraft:item.armor.equip_leather   | ogg:item.armor.equip_leather1 〜 equip_leather6           |
-| minecraft:item.armor.equip_netherite | ogg:item.armor.equip_netherite1 〜 equip_netherite4       |
-| minecraft:item.armor.equip_turtle    | ogg:mob.turtle.armor                                      |
+|     無効化されている SoundEvent      |
+| :----------------------------------- |
+| minecraft:entity.player.levelup      |
+| minecraft:item.armor.equip_chain     |
+| minecraft:item.armor.equip_diamond   |
+| minecraft:item.armor.equip_elytra    |
+| minecraft:item.armor.equip_gold      |
+| minecraft:item.armor.equip_iron      |
+| minecraft:item.armor.equip_leather   |
+| minecraft:item.armor.equip_netherite |
+| minecraft:item.armor.equip_turtle    |
 
 ### Q. 情報が足りないんだけど
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。
