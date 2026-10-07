@@ -216,12 +216,21 @@ game outputはランチャーの設定から`ゲーム開始時に出力ログ�
 ### Q. GitEmojiの使い方わからない
 A. PullRequestをmasterにmergeするときにこっちでつけるから使わなくても大丈夫。
 
-### Q. この音だけPlaysoundで鳴らないんだけど？
-A. 一部のSoundEventはリソースパックで無効化されています。  
-代わりに音源ファイルを指定できるようになっているので、そちらに置き換えてください。
-|   無効化されているSoundEvent    |     置き換え先     |
-| :-----------------------------: | :----------------: |
-| minecraft:entity.player.levelup | ogg:random.levelup |
+### Q. この音だけplaysoundで鳴らないんだけど？
+A. 自動で鳴ってしまう一部のサウンドはリソースパックで無効化しています。  
+playsoundで使う場合は`minecraft:`を`disabled_sounds:`に置き換えてください。
+
+|     無効化されている SoundEvent      |
+| :----------------------------------- |
+| minecraft:entity.player.levelup      |
+| minecraft:item.armor.equip_chain     |
+| minecraft:item.armor.equip_diamond   |
+| minecraft:item.armor.equip_elytra    |
+| minecraft:item.armor.equip_gold      |
+| minecraft:item.armor.equip_iron      |
+| minecraft:item.armor.equip_leather   |
+| minecraft:item.armor.equip_netherite |
+| minecraft:item.armor.equip_turtle    |
 
 ### Q. 情報が足りないんだけど
 A. いや本当にごめんなさい。足りない部分教えてくれたら優先して記述します。
