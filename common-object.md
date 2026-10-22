@@ -1,16 +1,16 @@
 # 汎用演出Objectの召喚例
 
-各例はmcfunction内で使用します。召喚位置・向きは、`api:object/summon`の実行位置・向きで指定します。
+各例はmcfunction内で使用する。召喚位置・向きは、`api:object/summon`の実行位置・向きで指定する。
 
-`Argument.ID`にObjectのID、`Argument.FieldOverride`の各Fieldに変更したい設定を指定します。省略したFieldには既定値が使われます。表示には対応するリソースパックが必要です。
+`Argument.ID`にObjectのID、`Argument.FieldOverride`の各Fieldに変更したい設定を指定する。省略したFieldには既定値が使われる。表示には対応するリソースパックが必要となる。
 
-2001・2168・2256・2257・2279を汎用演出として掲載し、Mob専用の2063・2113は別枠にまとめています。以下のObjectはいずれも演出・予告表示を担当し、ダメージ処理は呼出側で実装します。
+2001・2168・2256・2257・2279を汎用演出として掲載し、Mob専用の2063・2113は別枠にまとめている。以下のObjectはいずれも演出・予告表示を担当し、ダメージ処理は呼出側で実装する。
 
 ## 2001 `custom_effect`
 
-CustomModelDataをフレームごとに切り替えて、アニメーションを表示します。
+CustomModelDataをフレームごとに切り替えて、アニメーションを表示する。
 
-CustomModelDataの対応表・対応アイテム・フレーム順は後日追記します。
+CustomModelDataの対応表・対応アイテム・フレーム順は後日追記する。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2001
@@ -30,11 +30,11 @@ function api:object/summon
 | `LockRotation` | `false`で召喚時の実行向きに合わせる。既定`false` |
 | `Transformation` | 必要に応じて表示の回転・位置などを指定 |
 
-`Frames`は1tickにつき1要素ずつ再生します。同じ値を繰り返すと、そのフレームを長く表示できます。再生終了後は自動で消滅します。上の例は既定のフレーム列を使用しています。
+`Frames`は1tickにつき1要素ずつ再生する。同じ値を繰り返すと、そのフレームを長く表示できる。再生終了後は自動で消滅する。上の例は既定のフレーム列を使用している。
 
 ## 2168 `general_long_laser`
 
-召喚時の向きに沿ってレーザーを表示します。以下は実行者の目の前に水色のレーザーを出す例です。
+召喚時の向きに沿ってレーザーを表示する。以下は実行者の目の前に水色のレーザーを出す例となる。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2168
@@ -57,13 +57,13 @@ execute anchored eyes positioned ^ ^ ^1 run function api:object/summon
 | `LifeTime` | 消滅を判定する経過tick数 | `20` |
 | `CustomModelData` | レーザー用モデル | `20381` |
 
-出現開始はObjectの2tick目、縮小開始は`DisappearTick + 2`tick目です。`LifeTime`を超えると消滅するため、縮小が終わる時間まで残るよう設定します。
+出現開始はObjectの2tick目、縮小開始は`DisappearTick + 2`tick目となる。`LifeTime`を超えると消滅するため、縮小が終わる時間まで残るよう設定する。
 
-向きは召喚時に決まり、生成後の旋回には追従しません。`CustomModelData`を変更する場合は、このObjectの変形に対応するモデルを指定する必要があります。
+向きは召喚時に決まり、生成後の旋回には追従しない。`CustomModelData`を変更する場合は、このObjectの変形に対応するモデルを指定する必要がある。
 
 ## 2256 `water_column`
 
-指定位置に水柱のアニメーションを表示します。
+指定位置に水柱のアニメーションを表示する。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2256
@@ -75,11 +75,11 @@ function api:object/summon
 |---|---|---|
 | `Scale` | 水柱全体の大きさ。単一の数値で指定 | `4f` |
 
-フレームは設定済みで、再生終了後に自動で消滅します。2001と異なり、`Scale`は配列ではなく単一の数値です。
+フレームは設定済みで、再生終了後に自動で消滅する。2001と異なり、`Scale`は配列ではなく単一の数値となる。
 
 ## 2257 `thunder_object`
 
-指定位置に短い雷のアニメーションを表示します。
+指定位置に短い雷のアニメーションを表示する。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2257
@@ -91,11 +91,11 @@ function api:object/summon
 |---|---|---|
 | `Scale` | 雷の表示サイズ。単一の数値で指定 | `3f` |
 
-表示は見る側に対して水平方向に向き合います。途中のフレームをランダムで飛ばすため、再生時間にはわずかな差があり、終了後は自動で消滅します。
+表示は見る側に対して水平方向に向き合う。途中のフレームをランダムで飛ばすため、再生時間にはわずかな差があり、終了後は自動で消滅する。
 
 ## 2279 `magic_circle`
 
-召喚時の向きに合わせて、両面の魔法陣を表示します。出現・回転・消失をまとめて設定できます。
+召喚時の向きに合わせて、両面の魔法陣を表示する。出現・回転・消失をまとめて設定できる。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2279
@@ -126,23 +126,23 @@ function api:object/summon
 | `DisappearDuration` | 消失にかけるtick数 | `12` |
 | `Tick` | 初回待機・出現・消失を含む寿命 | `59` |
 
-各Durationは1以上、`Tick`は`3 + AppearDuration + DisappearDuration`以上にします。通常回転の区切りに合わせる場合は、次の式で指定できます。
+各Durationは1以上、`Tick`は`3 + AppearDuration + DisappearDuration`以上にする。通常回転の区切りに合わせる場合は、次の式で指定できる。
 
 ```text
 Tick = 3 + AppearDuration + SpinDuration × 通常回転回数 + DisappearDuration
 ```
 
-例の`59`は、初回待機3tick・出現12tick・通常回転2回32tick・消失12tickです。
+例の`59`は、初回待機3tick・出現12tick・通常回転2回32tick・消失12tickとなる。
 
-`Char`と`BackChar`には、指定したフォントが提供する画像に対応した文字を指定します。`BackChar`を空文字列にすると、表面の文字はコピーされません。
+`Char`と`BackChar`には、指定したフォントが提供する画像に対応した文字を指定する。`BackChar`を空文字列にすると、表面の文字はコピーされない。
 
 ## Mob専用
 
-以下の2つはMobの攻撃予告用として扱います。予告完了に合わせた攻撃の実行は呼出側で管理します。
+以下の2つはMobの攻撃予告用として扱う。予告完了に合わせた攻撃の実行は呼出側で管理する。
 
 ### 2063 `damage_area`
 
-外円の内側を徐々に満たす円形予告を表示します。
+外円の内側を徐々に満たす円形予告を表示する。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2063
@@ -158,13 +158,13 @@ execute positioned ~ ~0.01 ~ run function api:object/summon
 | `Scale` | 表示サイズを`[X,Y,Z]`で指定 | `[5f,5f,0.01f]` |
 | `Tick` | 内円が満ちるまでのtick数 | `20` |
 
-`Tick`は正の整数にします。内円の拡大は`Scale[0]`を基準とするため、通常はX・Yを同じ値にします。予告完了の2tick後に消滅します。
+`Tick`は正の整数にする。内円の拡大は`Scale[0]`を基準とするため、通常はX・Yを同じ値にする。予告完了の2tick後に消滅する。
 
-例では地面との表示の重なりを避けるため、召喚位置を0.01ブロック上げています。
+例では地面との表示の重なりを避けるため、召喚位置を0.01ブロック上げている。
 
 ### 2113 `rectangle_announce`
 
-実行向きの水平角に合わせて、地面に長方形の予告を表示します。
+実行向きの水平角に合わせて、地面に長方形の予告を表示する。
 
 ```mcfunction
 data modify storage api: Argument.ID set value 2113
@@ -184,6 +184,6 @@ execute positioned ~ ~0.01 ~ run function api:object/summon
 | `Interpolation` | 長方形が伸びる変化にかけるtick数 | `0` |
 | `Tick` | 消滅を判定する経過tick数 | `50` |
 
-3tick目から指定した長さへ伸び、`Tick`を超えると消滅します。縦方向の視線角は使わず、水平面に表示します。
+3tick目から指定した長さへ伸び、`Tick`を超えると消滅する。縦方向の視線角は使わず、水平面に表示する。
 
-例では地面との表示の重なりを避けるため、召喚位置を0.01ブロック上げています。
+例では地面との表示の重なりを避けるため、召喚位置を0.01ブロック上げている。
