@@ -1,11 +1,5 @@
 # 汎用演出Objectの召喚例
 
-各例はmcfunction内で使用する。召喚位置・向きは、`api:object/summon`の実行位置・向きで指定する。
-
-`Argument.ID`にObjectのID、`Argument.FieldOverride`の各Fieldに変更したい設定を指定する。省略したFieldには既定値が使われる。表示には対応するリソースパックが必要となる。
-
-2001・2168・2256・2257・2279を汎用演出として掲載し、Mob専用の2063・2113は別枠にまとめている。以下のObjectはいずれも演出・予告表示を担当し、ダメージ処理は呼出側で実装する。
-
 ## 2001 `custom_effect`
 
 CustomModelDataをフレームごとに切り替えて、アニメーションを表示する。
