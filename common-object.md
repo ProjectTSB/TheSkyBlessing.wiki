@@ -4,14 +4,40 @@
 
 CustomModelDataをフレームごとに切り替えて、アニメーションを表示する。
 
-CustomModelDataの対応表・対応アイテム・フレーム順は後日追記する。
+# Object 2001の演出一覧
 
-```mcfunction
+FramesにCustomModelDataを再生順で指定する。同じ値を繰り返すと、そのフレームの表示時間を延ばせる。再生終了後は自動で消滅する。
+
+召喚位置・向きはapi:object/summonの実行位置・向きで指定する。Colorは10進数RGBで、16777215は白を表す。Scaleは[X,Y,Z]の表示倍率を指定する。
+
+## 斬撃演出1
+
+# 既存の使用例: 神器0364 red_knights_sword、神器0976 brave_sword、Mob0365 frestchikaなど
 data modify storage api: Argument.ID set value 2001
 data modify storage api: Argument.FieldOverride.Item set value {id:"minecraft:leather_boots",Count:1b}
 data modify storage api: Argument.FieldOverride.Color set value 16777215
-data modify storage api: Argument.FieldOverride.Scale set value [5f,5f,0.1f]
-data modify storage api: Argument.FieldOverride.Frames set value [20335,20335,20335,20336,20337]
+data modify storage api: Argument.FieldOverride.Scale set value [4f,4f,0.1f]
+data modify storage api: Argument.FieldOverride.Frames set value [20335,20336,20337]
+function api:object/summon
+
+## 斬撃演出2
+
+# 既存の使用例: Mob0372 tutankhamen、Mob0391 axia_first、Mob0393 labyria_firstなど
+data modify storage api: Argument.ID set value 2001
+data modify storage api: Argument.FieldOverride.Item set value {id:"minecraft:leather_horse_armor",Count:1b}
+data modify storage api: Argument.FieldOverride.Color set value 16777215
+data modify storage api: Argument.FieldOverride.Scale set value [7f,7f,0.1f]
+data modify storage api: Argument.FieldOverride.Frames set value [20353,20354,20355]
+function api:object/summon
+
+## ソニックブーム
+
+# 既存の使用例: Mob0391 axia_first、Object2002 lighting_fast、Object2015 axia_shock_wave
+data modify storage api: Argument.ID set value 2001
+data modify storage api: Argument.FieldOverride.Item set value {id:"minecraft:leather_horse_armor",Count:1b}
+data modify storage api: Argument.FieldOverride.Color set value 16777215
+data modify storage api: Argument.FieldOverride.Scale set value [6f,6f,0.1f]
+data modify storage api: Argument.FieldOverride.Frames set value [20356,20357,20358,20359,20360,20361,20362]
 function api:object/summon
 ```
 
