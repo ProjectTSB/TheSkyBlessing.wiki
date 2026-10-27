@@ -53,7 +53,7 @@ data modify storage api: Argument.FieldOverride.Frames set value [20356,20357,20
 function api:object/summon
 ```
 
-## 2168 `general_long_laser`
+## 2168 レーザー
 
 召喚時の向きに沿ってレーザーを表示する。以下は実行者の目の前に水色のレーザーを出す例となる。
 
@@ -82,7 +82,7 @@ execute anchored eyes positioned ^ ^ ^1 run function api:object/summon
 
 向きは召喚時に決まり、生成後の旋回には追従しない。`CustomModelData`を変更する場合は、このObjectの変形に対応するモデルを指定する必要がある。
 
-## 2256 `water_column`
+## 2256 水柱
 
 指定位置に水柱のアニメーションを表示する。
 
@@ -98,7 +98,7 @@ function api:object/summon
 
 フレームは設定済みで、再生終了後に自動で消滅する。2001と異なり、`Scale`は配列ではなく単一の数値となる。
 
-## 2257 `thunder_object`
+## 2257 雷
 
 指定位置に短い雷のアニメーションを表示する。
 
@@ -114,7 +114,7 @@ function api:object/summon
 
 表示は見る側に対して水平方向に向き合う。途中のフレームをランダムで飛ばすため、再生時間にはわずかな差があり、終了後は自動で消滅する。
 
-## 2279 `magic_circle`
+## 2279 汎用魔法陣object
 
 召喚時の向きに合わせて、両面の魔法陣を表示する。出現・回転・消失をまとめて設定できる。
 
