@@ -20,7 +20,7 @@ CustomModelDataをフレームごとに切り替えて、アニメーション�
 ### 斬撃演出1
 
 ```mcfunction
-# 既存の使用例: 神器0364 red_knights_sword、神器0976 brave_sword、Mob0365 frestchikaなど
+# objectを召喚
 data modify storage api: Argument.ID set value 2001
 data modify storage api: Argument.FieldOverride.Item set value {id:"minecraft:leather_boots",Count:1b}
 data modify storage api: Argument.FieldOverride.Color set value 16777215
